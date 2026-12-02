@@ -1,5 +1,7 @@
 # Prioridades — Casa de hábitos
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 14, que mandan donde haya contradicción.
+
 Backlog ordenado para las 48 h. Regla: **no se empieza un P1 hasta que todos los P0 funcionan de punta a punta**, aunque sea feo.
 
 Leyenda de dueño: **C** = Claude (diseño + módulo compartido) · **S** = dueño de Sueño · **Ce** = dueño de Celular · **F** = dueño de Fumar · **Todos** = el equipo.

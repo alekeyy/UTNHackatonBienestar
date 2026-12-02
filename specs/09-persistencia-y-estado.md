@@ -1,5 +1,7 @@
 # Spec 09 — Persistencia y estado de las habitaciones
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 12 (§5b no se implementa), que mandan donde haya contradicción.
+
 Estado: **diseño**, sin implementar. Une el módulo de datos de la rama `claude/determined-lovelace-p8wk3x` (`src/datos/`, con tests) con la app de `dev` (`app/`, carrusel isométrico). Cubre P0.1, P0.2, P0.8 y P0.9 de [PRIORIDADES](PRIORIDADES.md).
 
 ## Problema hoy en `dev`

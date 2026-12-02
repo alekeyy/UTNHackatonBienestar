@@ -1,5 +1,7 @@
 # Spec 01 — Módulo compartido de datos
 
+> **Actualizado (2026-12-02):** ver [spec 12](12-computadora-y-datos.md): dirección del objetivo, declaración fija y reinicio.
+
 Dueño: Claude. Prioridad: **P0**. Fuente: [diseño original](00-diseno-original.md) § Reglas de datos, Cálculo del estado, Módulo compartido.
 
 Un único módulo que todas las habitaciones usan. Cada integrante **no** toca este código: solo aporta la config de su hábito (textos y conversiones).

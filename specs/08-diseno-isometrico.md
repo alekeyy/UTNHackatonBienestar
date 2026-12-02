@@ -1,5 +1,7 @@
 # Spec 08 — Diseño base propuesto: habitaciones isométricas en carrusel
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 11, que mandan donde haya contradicción.
+
 Estado: **propuesta de diseño base**, implementada como prueba en `app/`. Reemplaza, para la vista principal, la primera persona de [07-prototipo-visual](07-prototipo-visual.md) (que queda como vista alternativa de debug).
 
 ## La idea

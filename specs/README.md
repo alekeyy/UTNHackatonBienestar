@@ -1,8 +1,8 @@
-# Specs — Casa de hábitos (Hackatón UTN, bienestar)
+# Specs — Bene Stare (Hackatón UTN, bienestar)
 
 Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la habitación refleja la evolución del usuario (estado 1 mal / 2 normal / 3 bien).
 
-**Empezá por [07-prototipo-visual.md](07-prototipo-visual.md)** (prototipo antes de repartir trabajo). Después, [PRIORIDADES.md](PRIORIDADES.md) (a reescribir para ~10 h).
+**Empezá por [10-cambios-grill-2026-12-02.md](10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](14-plan-implementacion.md).
 
 | Archivo | Contenido | Prioridad |
 |---|---|---|
@@ -17,5 +17,10 @@ Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la ha
 | [07-prototipo-visual.md](07-prototipo-visual.md) | Prototipo: landing + habitación Fumar en primera persona + transición de estados. Decisiones del grill del 2026-12-02 | **Primero** |
 | [08-diseno-isometrico.md](08-diseno-isometrico.md) | Diseño base propuesto: habitaciones isométricas en corte, carrusel con deslizamiento, candado sin datos, pop-up de carga, humo | Propuesta |
 | [09-persistencia-y-estado.md](09-persistencia-y-estado.md) | Diseño: localStorage con el módulo de datos, estado 1/2/3 por habitación derivado de los datos, override de debug | Diseño |
+| [10-cambios-grill-2026-12-02.md](10-cambios-grill-2026-12-02.md) | **Bene Stare: cambios acordados** (manda sobre 00 a 09) | **Leer primero** |
+| [11-entrada-y-mundo.md](11-entrada-y-mundo.md) | Entrada, mundo isométrico, controles, cámara | P0 |
+| [12-computadora-y-datos.md](12-computadora-y-datos.md) | Declaración, carga, reinicio, localStorage | P0 |
+| [13-personajes-y-cuadro.md](13-personajes-y-cuadro.md) | Personajes, frases, cuadro de monitoreo | P1 |
+| [14-plan-implementacion.md](14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo | — |
 
-Si un spec contradice al diseño original, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
+Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.

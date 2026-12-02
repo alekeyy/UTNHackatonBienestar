@@ -1,5 +1,7 @@
 # Spec 02 — Flujo y pantallas
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y las specs 11 y 12, que mandan donde haya contradicción.
+
 Prioridades: pasillo y carga **P0**, curva y resumen **P1**, onboarding **P2**. Fuente: [diseño original](00-diseno-original.md) § Flujo.
 
 Stack: web con Three.js. Persistencia: localStorage (ver [01-modulo-datos](01-modulo-datos.md)). Sin login.
