@@ -1,35 +1,23 @@
-import type { ConfigHabitacion } from '../habitacion/tipos'
+import type { AmbienteEstado, ConfigHabitacion } from '../habitacion/tipos'
 import { P } from '../habitacion/paleta'
 
 const T = 0.75 // altura de la mesa
 const todos = [1, 2, 3] as const
 
+// Luz y colores iguales en los 3 estados: el estado se comunica con la capa de humo (habitacion/Humo.tsx) y con los props.
+const ambiente: AmbienteEstado = {
+  paredes: P.pared, piso: P.piso,
+  luzAmbiente: { color: '#fff6e8', intensidad: 1.7 },
+  luzPrincipal: { color: '#ffe9c4', intensidad: 9, posicion: [0, 2.0, 0] },
+  niebla: { color: '#fff1d6', densidad: 0 },
+  ventana: { apertura: 1, cielo: '#8fd3ff' },
+}
+
 export const fumar: ConfigHabitacion = {
   id: 'fumar',
   dimensiones: { ancho: 5, alto: 2.8, profundidad: 5 },
-  ambiente: {
-    1: {
-      paredes: '#6b6e73', piso: '#4a4744',
-      luzAmbiente: { color: '#8a94a6', intensidad: 0.35 },
-      luzPrincipal: { color: '#9fb0c8', intensidad: 6, posicion: [0, 2.0, 0] },
-      niebla: { color: '#7d8084', densidad: 0.2 },
-      ventana: { apertura: 0, cielo: '#4b4f55' },
-    },
-    2: {
-      paredes: '#b8b2a6', piso: '#8a7a68',
-      luzAmbiente: { color: '#d8d4cc', intensidad: 0.7 },
-      luzPrincipal: { color: '#f3e6cc', intensidad: 12, posicion: [0, 2.0, 0] },
-      niebla: { color: '#c9c6c0', densidad: 0.05 },
-      ventana: { apertura: 0.35, cielo: '#b8cbd8' },
-    },
-    3: {
-      paredes: P.pared, piso: P.piso,
-      luzAmbiente: { color: '#fff6e8', intensidad: 1.7 },
-      luzPrincipal: { color: '#ffe9c4', intensidad: 9, posicion: [0, 2.0, 0] },
-      niebla: { color: '#fff1d6', densidad: 0 },
-      ventana: { apertura: 1, cielo: '#8fd3ff' },
-    },
-  },
+  ambiente: { 1: ambiente, 2: ambiente, 3: ambiente },
+  humo: { 1: 1, 2: 0.4, 3: 0 },
   props: [
     { id: 'alfombra', modelo: 'primitiva:alfombra', posicion: [0, 0, 0.2], estados: [...todos] },
     { id: 'mesa', modelo: 'primitiva:mesa', posicion: [0, 0, -0.8], estados: [...todos] },

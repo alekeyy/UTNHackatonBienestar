@@ -3,16 +3,20 @@ import { Canvas } from '@react-three/fiber'
 import { NeutralToneMapping } from 'three'
 import { Landing } from './landing/Landing'
 import { Habitacion } from './habitacion/Habitacion'
-import { PrimeraPersona, TeclasMovimiento } from './habitacion/PrimeraPersona'
+import { PrimeraPersona, TeclasMovimiento, ID_LIENZO_PRIMERA } from './habitacion/PrimeraPersona'
 import { SelectorEstado, useAjustes } from './debug/SelectorEstado'
 import { fumar } from './habitaciones/fumar'
 import { useDemo } from './demo/estado'
 import { ESCENA_REFERENCIA } from './demo/objetos/registro'
 import { Muebles } from './demo/Muebles'
+import type { Vista } from './demo/Vista'
+import { Carrusel } from './demo/Carrusel'
+import { Bloqueo } from './demo/Bloqueo'
+import { SALAS } from './demo/salas'
+import { useSalas } from './demo/useSalas'
 import { Piso } from './demo/Piso'
 import { PanelObjetos } from './demo/PanelObjetos'
-import { PanelDatos } from './demo/datos/PanelDatos'
-import { repositorioDemo } from './demo/datos/repositorio'
+import { ModalDatos } from './demo/datos/ModalDatos'
 import type { Estado } from './habitacion/tipos'
 
 const fumarSinBase = { ...fumar, props: [] }
@@ -21,20 +25,42 @@ function Sala({ estado, onEstado, onSalir }: { estado: Estado; onEstado: (e: Est
   const { velocidad, caminata, brillo } = useAjustes()
   const { ancho, profundidad } = fumar.dimensiones
   const [demo, dispatch] = useDemo()
+  const [vista, setVista] = useState<Vista>(hash.includes('primera') ? 'primera' : 'iso')
+  const salas = useSalas()
   useEffect(() => { if (hash.includes('escena')) dispatch({ t: 'escena', ids: ESCENA_REFERENCIA }) }, [dispatch])
+
+  // primera persona solo existe para la sala de fumar; el carrusel es solo isométrico
+  const activa = vista === 'iso' ? SALAS[salas.indice] : SALAS[0]
+  const datosActiva = salas.datos[activa.id]
+  const cambiarVista = (v: Vista) => { document.exitPointerLock?.(); setVista(v) }
+  const cargar = () => salas.setModal(true)
+
   return (
     <div style={{ position: 'fixed', inset: 0 }}>
-      <TeclasMovimiento>
-        <Canvas gl={{ toneMapping: NeutralToneMapping }} shadows="percentage" camera={{ position: [0, 1.6, 1.8], rotation: [0, giro, 0], fov: 70 }}>
-          <Habitacion config={demo.ocultarBase ? fumarSinBase : fumar} estado={estado} velocidad={velocidad} brillo={brillo} />
-          <Piso id={demo.piso} />
-          <Muebles items={demo.items} />
-          <PrimeraPersona ancho={ancho} profundidad={profundidad} velocidad={caminata} />
-        </Canvas>
-      </TeclasMovimiento>
+      {vista === 'iso' ? (
+        <Carrusel indice={salas.indice} onIndice={salas.setIndice} estado={estado} demo={demo} velocidad={velocidad} brillo={brillo}
+          bloqueadas={salas.bloqueadas} onCargar={cargar} />
+      ) : (
+        <div id={ID_LIENZO_PRIMERA} style={{ position: 'absolute', inset: 0 }}>
+          <TeclasMovimiento>
+            <Canvas gl={{ toneMapping: NeutralToneMapping }} shadows="percentage" camera={{ position: [0, 1.6, 1.8], rotation: [0, giro, 0], fov: 70 }}>
+              <Habitacion config={demo.ocultarBase ? fumarSinBase : fumar} estado={estado} velocidad={velocidad} brillo={brillo} ventana={!demo.ocultarBase} />
+              <Piso id={demo.piso} />
+              <Muebles items={demo.items} />
+              <PrimeraPersona ancho={ancho} profundidad={profundidad} velocidad={caminata} />
+            </Canvas>
+          </TeclasMovimiento>
+          <Bloqueo visible={salas.bloqueadas.fumar} sala={SALAS[0]} onCargar={cargar} />
+        </div>
+      )}
       <SelectorEstado estado={estado} onEstado={onEstado} onSalir={onSalir} />
-      <PanelObjetos estado={demo} dispatch={dispatch} />
-      <PanelDatos repo={repositorioDemo} />
+      <PanelObjetos estado={demo} dispatch={dispatch} vista={vista} onVista={cambiarVista} activa={activa} onReiniciar={() => salas.reiniciar(activa.id)} />
+      <div className="hud" style={{ bottom: 12, right: 12 }}>
+        <button onClick={cargar}>Cargar datos</button>
+      </div>
+      {salas.modal && (
+        <ModalDatos key={activa.id} sala={activa} registros={datosActiva.registros ?? []} onGuardar={datosActiva.guardar} onCerrar={() => salas.setModal(false)} />
+      )}
     </div>
   )
 }

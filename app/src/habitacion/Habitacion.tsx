@@ -3,6 +3,7 @@ import { BackSide, DoubleSide, MeshBasicMaterial, MeshStandardMaterial } from 't
 import type { AmbientLight, FogExp2, Group, PointLight } from 'three'
 import type { ConfigHabitacion, Estado } from './tipos'
 import { primitivas } from './Primitivas'
+import { Humo } from './Humo'
 import { useTransicion } from './useTransicion'
 
 const Marco = ({ p, s }: { p: [number, number, number]; s: [number, number, number] }) => (
@@ -12,8 +13,8 @@ const Marco = ({ p, s }: { p: [number, number, number]; s: [number, number, numb
   </mesh>
 )
 
-export function Habitacion({ config, estado, velocidad, brillo }: {
-  config: ConfigHabitacion; estado: Estado; velocidad: number; brillo: number
+export function Habitacion({ config, estado, velocidad, brillo, ventana = true }: {
+  config: ConfigHabitacion; estado: Estado; velocidad: number; brillo: number; ventana?: boolean
 }) {
   const { ancho, alto, profundidad } = config.dimensiones
   const inicial = useRef(estado).current // estado con el que se monta: sin animación de entrada
@@ -53,6 +54,7 @@ export function Habitacion({ config, estado, velocidad, brillo }: {
       </mesh>
 
       {/* ventana en la pared del fondo */}
+      {ventana && <>
       <mesh position={[0, wy, zv + 0.02]} material={mats.cielo}>
         <planeGeometry args={[1.8, 1.2]} />
       </mesh>
@@ -69,6 +71,9 @@ export function Habitacion({ config, estado, velocidad, brillo }: {
         </mesh>
         <Marco p={[0, wy - 0.03, 0.01]} s={[1.85, 0.05, 0.05]} />
       </group>
+      </>}
+
+      {config.humo && <Humo dimensiones={config.dimensiones} nivel={config.humo[estado]} />}
 
       {config.props.map((p) => {
         // shortcut: solo primitivas; GLB con useGLTF cuando haya modelos

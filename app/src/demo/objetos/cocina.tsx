@@ -3,12 +3,12 @@ import { P } from '../../habitacion/paleta'
 import { slot } from './tipos'
 import type { DefinicionObjeto } from './tipos'
 
-const D = Math.PI / 2
+const D = Math.PI / 2 // (rot de cajas de adorno)
 
 // Heladera retro menta de dos puertas con manijas y imanes.
 export const heladera: DefinicionObjeto = {
   id: 'heladera', nombre: 'Heladera',
-  slots: [slot(2.15, 0, -1.9, -D), slot(2.15, 0, 1.9, -D)],
+  partes: [slot(-2.1, 0, -2.15)], // pared derecha de la vista isométrica (-z): heladera en la esquina
   dibujar: () => (
     <>
       <Caja p={[0, 0.9, 0]} s={[0.7, 1.8, 0.7]} c={P.menta} r={0.07} />
@@ -26,7 +26,7 @@ export const heladera: DefinicionObjeto = {
 // Mueble crema con cajones, mesada lima con pileta y hornallas con sartén, alacena de terracota y campana.
 export const cocina: DefinicionObjeto = {
   id: 'cocina', nombre: 'Cocina',
-  slots: [slot(2.2, 0, -0.7, -D), slot(2.2, 0, 1.2, -D)],
+  partes: [slot(-0.9, 0, -2.2)], // pegada a la heladera
   dibujar: () => (
     <>
       <Caja p={[0, 0.43, 0]} s={[1.6, 0.86, 0.6]} c={P.crema} r={0.015} />
@@ -45,11 +45,11 @@ export const cocina: DefinicionObjeto = {
       <Cil p={[0.6, 0.94, 0.12]} r={0.12} h={0.04} c={P.negro} />
       <Caja p={[0.6, 0.945, 0.3]} s={[0.04, 0.02, 0.2]} c={P.negro} />
       {/* alacena + campana */}
-      <Caja p={[0.5, 1.78, -0.145]} s={[1.0, 0.6, 0.31]} c={P.terracota} r={0.015} />
-      <Caja p={[0.5, 1.78, 0.012]} s={[0.012, 0.56, 0.008]} c={P.terracotaOsc} r={0.003} />
-      <Cil p={[0.42, 1.78, 0.02]} r={0.012} h={0.012} c={P.negro} rot={[D, 0, 0]} seg={8} />
-      <Cil p={[0.58, 1.78, 0.02]} r={0.012} h={0.012} c={P.negro} rot={[D, 0, 0]} seg={8} />
-      <Caja p={[0.6, 1.4, -0.1]} s={[0.8, 0.05, 0.4]} c={P.gris} r={0.015} />
+      <Caja p={[0.3, 1.78, -0.145]} s={[1.0, 0.6, 0.31]} c={P.terracota} r={0.015} />
+      <Caja p={[0.3, 1.78, 0.012]} s={[0.012, 0.56, 0.008]} c={P.terracotaOsc} r={0.003} />
+      <Cil p={[0.22, 1.78, 0.02]} r={0.012} h={0.012} c={P.negro} rot={[D, 0, 0]} seg={8} />
+      <Cil p={[0.38, 1.78, 0.02]} r={0.012} h={0.012} c={P.negro} rot={[D, 0, 0]} seg={8} />
+      <Caja p={[0.35, 1.4, -0.1]} s={[0.7, 0.05, 0.4]} c={P.gris} r={0.015} />
     </>
   ),
 }

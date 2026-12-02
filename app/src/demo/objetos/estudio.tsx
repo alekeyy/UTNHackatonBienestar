@@ -9,7 +9,7 @@ const LIBROS = [P.verde, P.mentaOsc, P.azul, P.durazno, P.rojoLibro, P.teal, P.h
 // Escritorio largo de madera oscura con bloque de cajones. 1.8 × 0.6, tapa a 0.75 m
 export const escritorio: DefinicionObjeto = {
   id: 'escritorio', nombre: 'Escritorio',
-  slots: [slot(0, 0, -2.15), slot(0, 0, 2.15, Math.PI)],
+  partes: [slot(1.7, 0, 0.4, H)], // suelto en primer plano, cajones hacia la cámara
   dibujar: () => (
     <>
       <Caja p={[0, 0.725, 0]} s={[1.84, 0.055, 0.62]} c={P.maderaOscura} r={0.02} />
@@ -47,7 +47,7 @@ const Libros = ({ y, off }: { y: number; off: number }) => (
 // 3 tablas con libros, 1.6 m de ancho, entre 1.2 y 1.8 m. Con macetita arriba y apoyalibros.
 export const estante: DefinicionObjeto = {
   id: 'estante', nombre: 'Estante',
-  slots: [slot(-2.39, 0, 0.8, H), slot(0.8, 0, 2.39, Math.PI)],
+  partes: [slot(-2.39, 0, 0.8, H)],
   dibujar: () => (
     <>
       {[1.2, 1.5, 1.8].map((y, n) => (
@@ -72,8 +72,8 @@ const POSTERS = [
   { fondo: P.hoja, forma: P.verde, lados: 6 },
 ]
 export const cuadro: DefinicionObjeto = {
-  id: 'cuadro', nombre: 'Cuadro',
-  slots: [slot(-1.9, 1.3, -2.46), slot(1.9, 1.3, -2.46), slot(0, 1.3, 2.46, Math.PI), slot(-2.46, 1.3, -1.4, H)],
+  id: 'cuadros', nombre: 'Cuadros', // grupo de 3 pósters, uno por pared libre
+  partes: [slot(-2.46, 1.45, -1.5, H), slot(1.7, 1.3, -2.46), slot(-2.46, 2.12, 0.4, H)],
   dibujar: (v) => {
     const p = POSTERS[v % POSTERS.length]
     return (

@@ -23,4 +23,5 @@ export interface ConfigHabitacion {
   dimensiones: { ancho: number; alto: number; profundidad: number } // metros
   ambiente: Record<Estado, AmbienteEstado>
   props: PropConfig[]
+  humo?: Record<Estado, number> // densidad de la capa de humo por estado, 0 = nada .. 1 = máxima
 }

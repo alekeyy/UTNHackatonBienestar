@@ -1,4 +1,4 @@
-// Puerto de datos: el modal solo conoce esta interfaz. Conectar la base = escribir otro adaptador.
+// Puerto de datos: la UI solo conoce esta interfaz. Conectar la base = escribir otro adaptador.
 export interface Registro {
   fecha: string // YYYY-MM-DD, un número por día
   valor: number
@@ -18,8 +18,3 @@ export function crearRepositorioMemoria(inicial: Registro[] = []): RepositorioDa
     guardar: async (r) => void filas.set(r.fecha, r),
   }
 }
-
-// datos de mentira para ver cómo queda la lista
-export const repositorioDemo = crearRepositorioMemoria(
-  [12, 10, 11, 8, 9, 6, 5].map((valor, i) => ({ fecha: hoy(i + 1), valor })),
-)

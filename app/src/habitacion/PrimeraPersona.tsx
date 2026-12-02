@@ -18,6 +18,9 @@ export const TeclasMovimiento = ({ children }: { children: ReactNode }) => (
 const MARGEN = 0.3
 const ALTURA_OJOS = 1.6
 
+// Contenedor del <Canvas> de primera persona: PointerLockControls solo bloquea al hacer click ahí (por defecto escucha todo el documento y un click en cualquier botón del HUD bloqueaba el mouse).
+export const ID_LIENZO_PRIMERA = 'lienzo-primera'
+
 export function PrimeraPersona({ ancho, profundidad, velocidad }: { ancho: number; profundidad: number; velocidad: number }) {
   const [, get] = useKeyboardControls()
   const camera = useThree((s) => s.camera)
@@ -43,5 +46,5 @@ export function PrimeraPersona({ ancho, profundidad, velocidad }: { ancho: numbe
     camera.position.y = ALTURA_OJOS
   })
 
-  return <PointerLockControls />
+  return <PointerLockControls selector={`#${ID_LIENZO_PRIMERA} canvas`} />
 }

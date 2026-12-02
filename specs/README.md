@@ -15,5 +15,6 @@ Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la ha
 | [05-retencion.md](05-retencion.md) | Trofeo, galería, sin rachas, visión futura | P1 / P2 |
 | [06-demo.md](06-demo.md) | Guión de 3 min y datos precargados | P0 |
 | [07-prototipo-visual.md](07-prototipo-visual.md) | Prototipo: landing + habitación Fumar en primera persona + transición de estados. Decisiones del grill del 2026-12-02 | **Primero** |
+| [08-diseno-isometrico.md](08-diseno-isometrico.md) | Diseño base propuesto: habitaciones isométricas en corte, carrusel con deslizamiento, candado sin datos, pop-up de carga, humo | Propuesta |
 
 Si un spec contradice al diseño original, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.

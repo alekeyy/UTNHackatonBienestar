@@ -10,7 +10,7 @@ const H = Math.PI / 2
 // 1.6 × 2.1 m, cabecera en -z.
 export const cama: DefinicionObjeto = {
   id: 'cama', nombre: 'Cama',
-  slots: [slot(-1.4, 0, 0.8, H), slot(-1.4, 0, -1.3, H)],
+  partes: [slot(-1.4, 0, 0.8, H)],
   dibujar: (v) => {
     const edredon = EDREDON[v % EDREDON.length]
     return (
@@ -31,7 +31,7 @@ export const cama: DefinicionObjeto = {
 
 export const mesita: DefinicionObjeto = {
   id: 'mesita', nombre: 'Mesita',
-  slots: [slot(-2.25, 0, -0.35, H), slot(-2.25, 0, 1.95, H)],
+  partes: [slot(-2.25, 0, -0.35, H)],
   dibujar: () => (
     <>
       <Caja p={[0, 0.24, 0]} s={[0.45, 0.48, 0.4]} c={P.azul} r={0.025} />

@@ -1,25 +1,25 @@
 import { useReducer } from 'react'
-import { aleatorio, enSlots } from './colocacion'
+import { aleatorio, enPartes } from './colocacion'
+import type { Colocador } from './colocacion'
 import { porId } from './objetos/registro'
 import type { Colocacion } from './objetos/tipos'
 
 export interface Item {
   uid: number
   tipo: string
-  variante: number
+  variante: number // n.º de parte dentro del grupo
   col: Colocacion
 }
 
 export interface EstadoDemo {
   items: Item[]
   piso: string // id de PISOS
-  ocultarBase: boolean // oculta los props originales de la habitación
+  ocultarBase: boolean // oculta los props originales de la habitación (y la ventana)
   siguiente: number
 }
 
 export type Accion =
-  | { t: 'agregar'; tipo: string }
-  | { t: 'quitarUltimo' }
+  | { t: 'alternar'; tipo: string } // pone el objeto si no está, lo saca si está: nunca hay dos del mismo tipo
   | { t: 'vaciar' }
   | { t: 'escena'; ids: string[] }
   | { t: 'aleatorizar'; azar: () => number }
@@ -28,18 +28,27 @@ export type Accion =
 
 export const inicial: EstadoDemo = { items: [], piso: 'original', ocultarBase: true, siguiente: 1 } // base oculta: sus objetos se agregan desde el panel
 
+// Items de los tipos dados (todas sus partes), con uid desde `desde`. Pura: sirve también para las salas de prueba.
+export function armarItems(ids: string[], desde = 1, colocar: Colocador = enPartes): Item[] {
+  let uid = desde
+  return ids.flatMap((tipo) => {
+    const def = porId(tipo)
+    return def ? def.partes.map((_, variante) => ({ uid: uid++, tipo, variante, col: colocar(def, variante) })) : []
+  })
+}
+
 export function reducir(s: EstadoDemo, a: Accion): EstadoDemo {
   switch (a.t) {
-    case 'agregar': {
-      const def = porId(a.tipo)
-      if (!def) return s
-      const variante = s.items.filter((i) => i.tipo === a.tipo).length
-      const item: Item = { uid: s.siguiente, tipo: a.tipo, variante, col: enSlots(def, variante) }
-      return { ...s, items: [...s.items, item], siguiente: s.siguiente + 1 }
+    case 'alternar': {
+      if (s.items.some((i) => i.tipo === a.tipo)) return { ...s, items: s.items.filter((i) => i.tipo !== a.tipo) }
+      const nuevos = armarItems([a.tipo], s.siguiente)
+      return { ...s, items: [...s.items, ...nuevos], siguiente: s.siguiente + nuevos.length }
     }
-    case 'quitarUltimo': return { ...s, items: s.items.slice(0, -1) }
     case 'vaciar': return { ...s, items: [] }
-    case 'escena': return a.ids.reduce<EstadoDemo>((acc, tipo) => reducir(acc, { t: 'agregar', tipo }), { ...s, items: [] })
+    case 'escena': {
+      const items = armarItems(a.ids)
+      return { ...s, items, siguiente: items.length + 1 }
+    }
     case 'aleatorizar': {
       const al = aleatorio(a.azar)
       return { ...s, items: s.items.map((i) => ({ ...i, col: al(porId(i.tipo)!, i.variante) })) }

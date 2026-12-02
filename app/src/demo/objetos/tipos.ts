@@ -12,8 +12,8 @@ export interface Colocacion {
 export interface DefinicionObjeto {
   id: string
   nombre: string
-  dibujar: (variante: number) => ReactNode // variante = n.º de instancia: permite variar color
-  slots: Colocacion[] // posiciones fijas, se usan en orden y dan la vuelta
+  dibujar: (variante: number) => ReactNode // variante = n.º de parte: permite variar color
+  partes: Colocacion[] // se colocan todas juntas (1 parte = objeto suelto; varias = grupo, p. ej. 3 cuadros)
 }
 
 export const slot = (x: number, y: number, z: number, rotY = 0, escala = 1): Colocacion => ({ pos: [x, y, z], rotY, escala })

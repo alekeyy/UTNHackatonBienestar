@@ -6,20 +6,21 @@ import { legado } from './legado'
 import { slot } from './tipos'
 import type { DefinicionObjeto } from './tipos'
 
-const taza: DefinicionObjeto = {
-  id: 'taza', nombre: 'Taza', dibujar: primitivas.taza,
-  slots: [slot(-0.5, 0.75, -2.15), slot(-2.39, 1.215, 0.3), slot(0.6, 0.75, -2.2), slot(-2.25, 0.5, -0.35)],
+// Grupos: un botón coloca todas las partes juntas (nunca hay dos del mismo tipo).
+const tazas: DefinicionObjeto = {
+  id: 'tazas', nombre: 'Tazas', dibujar: primitivas.taza,
+  partes: [slot(1.7, 0.75, 0.6), slot(-2.39, 1.2175, 0.3)], // escritorio + estante
 }
 
-const planta: DefinicionObjeto = {
-  id: 'planta', nombre: 'Planta', dibujar: primitivas.planta,
-  slots: [slot(2.0, 0, 2.0), slot(-2.0, 0, -2.0), slot(0.2, 0.75, -2.15, 0, 0.3), slot(-2.0, 0, 2.0, 0, 0.8)],
+const plantas: DefinicionObjeto = {
+  id: 'plantas', nombre: 'Plantas', dibujar: primitivas.planta,
+  partes: [slot(2.0, 0, -1.9), slot(-2.1, 0, 2.1), slot(1.7, 0.75, 1.1, 0, 0.3)], // esquina, esquina y escritorio
 }
 
 // Para sumar un objeto: crear su DefinicionObjeto y agregarlo acá. UI, estado y render no cambian.
-export const OBJETOS: DefinicionObjeto[] = [cama, mesita, estante, escritorio, cuadro, taza, planta, heladera, cocina, ...legado]
+export const OBJETOS: DefinicionObjeto[] = [cama, mesita, estante, escritorio, cuadro, tazas, plantas, heladera, cocina, ...legado]
 
 // Una escena armada para comparar con la imagen de referencia.
-export const ESCENA_REFERENCIA = ['alfombra', 'cama', 'mesita', 'estante', 'escritorio', 'cuadro', 'cuadro', 'cuadro', 'taza', 'taza', 'planta', 'planta', 'heladera', 'cocina', 'libro']
+export const ESCENA_REFERENCIA = ['alfombra', 'cama', 'mesita', 'estante', 'escritorio', 'cuadros', 'tazas', 'plantas', 'heladera', 'cocina', 'libro']
 
 export const porId = (id: string) => OBJETOS.find((o) => o.id === id)

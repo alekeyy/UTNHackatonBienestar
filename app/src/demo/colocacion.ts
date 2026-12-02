@@ -1,9 +1,9 @@
 import type { Colocacion, DefinicionObjeto } from './objetos/tipos'
 
-// Estrategia de colocación: dado un objeto y cuántos de su tipo ya hay, decide dónde va.
-export type Colocador = (def: DefinicionObjeto, indice: number) => Colocacion
+// Estrategia de colocación: dado un objeto y el n.º de parte, decide dónde va.
+export type Colocador = (def: DefinicionObjeto, parte: number) => Colocacion
 
-export const enSlots: Colocador = (def, indice) => def.slots[indice % def.slots.length]
+export const enPartes: Colocador = (def, parte) => def.partes[parte]
 
 // Al azar sobre el piso, dentro de la sala (margen 0.5 m). `azar` inyectable para poder testear.
 export const aleatorio = (azar: () => number): Colocador => () => ({
