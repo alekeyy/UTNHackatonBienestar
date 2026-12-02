@@ -1,4 +1,5 @@
 import type { ConfigHabitacion } from '../habitacion/tipos'
+import { P } from '../habitacion/paleta'
 
 const T = 0.75 // altura de la mesa
 const todos = [1, 2, 3] as const
@@ -22,9 +23,9 @@ export const fumar: ConfigHabitacion = {
       ventana: { apertura: 0.35, cielo: '#b8cbd8' },
     },
     3: {
-      paredes: '#efe3c8', piso: '#b98a5a',
-      luzAmbiente: { color: '#fff1d6', intensidad: 1.1 },
-      luzPrincipal: { color: '#ffd9a0', intensidad: 22, posicion: [0, 2.0, 0] },
+      paredes: P.pared, piso: P.piso,
+      luzAmbiente: { color: '#fff6e8', intensidad: 1.7 },
+      luzPrincipal: { color: '#ffe9c4', intensidad: 9, posicion: [0, 2.0, 0] },
       niebla: { color: '#fff1d6', densidad: 0 },
       ventana: { apertura: 1, cielo: '#8fd3ff' },
     },

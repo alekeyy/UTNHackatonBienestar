@@ -44,10 +44,11 @@ export function Habitacion({ config, estado, velocidad, brillo }: {
       <fogExp2 ref={niebla} attach="fog" args={[a0.niebla.color, a0.niebla.densidad]} />
       <ambientLight ref={ambiente} color={a0.luzAmbiente.color} intensity={a0.luzAmbiente.intensidad * brillo} />
       <pointLight ref={principal} color={a0.luzPrincipal.color} intensity={a0.luzPrincipal.intensidad * brillo}
-        position={a0.luzPrincipal.posicion} decay={1.2} />
+        position={a0.luzPrincipal.posicion} decay={1.2} castShadow
+        shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} shadow-normalBias={0.03} shadow-radius={4} />
 
       {/* caja: +x, -x, techo, piso, +z, -z */}
-      <mesh position={[0, alto / 2, 0]} material={[mats.paredes, mats.paredes, mats.techo, mats.piso, mats.paredes, mats.paredes]}>
+      <mesh position={[0, alto / 2, 0]} receiveShadow material={[mats.paredes, mats.paredes, mats.techo, mats.piso, mats.paredes, mats.paredes]}>
         <boxGeometry args={[ancho, alto, profundidad]} />
       </mesh>
 
