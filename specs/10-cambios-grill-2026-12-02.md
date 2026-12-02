@@ -1,6 +1,6 @@
 # Spec 10 — Cambios acordados: Bene Stare (grill del 2026-12-02)
 
-**Este archivo y las specs 11 a 14 mandan sobre las specs 00 a 09 donde se contradigan.** Las specs 02, 04, 07, 08 y PRIORIDADES se borraron por quedar reemplazadas (están en el historial de git).
+**Este archivo y las specs 11 a 14 mandan sobre las specs 00 a 09 donde se contradigan. La [spec 15](15-navegacion-y-recomendaciones.md) manda sobre todas.** Las specs 02, 04, 07, 08 y PRIORIDADES se borraron por quedar reemplazadas (están en el historial de git).
 
 El producto pasa a llamarse **Bene Stare**. Se reemplaza la intro de la casa y el carrusel por un único mundo low-poly con una sala de gestión en el centro y tres habitaciones a lo lejos.
 
@@ -24,7 +24,7 @@ El producto pasa a llamarse **Bene Stare**. Se reemplaza la intro de la casa y e
 | 14 | Persistencia | localStorage. El estado 1/2/3 **no se guarda**: se calcula cada vez |
 | 15 | Se elimina | Intro de la casa, carrusel y vista en primera persona |
 | 16 | Cambio de estado | La cámara viaja a la habitación, muestra la transición y vuelve |
-| 17 | Habitación sin datos | Niebla y candado; puente bloqueado con "cargá tu primer día" |
+| 17 | Habitación sin datos | Humo y candado; no se puede ir hasta cargar el primer día |
 | 18 | Reporte visual | Un **cuadro** en cada habitación con el gráfico de monitoreo |
 | 19 | Personajes | Uno especial por habitación. Al interactuar, sus frases salen en un **pop-up** |
 | 20 | Frases | 10 por estado. Las conversiones de **dinero y tiempo** forman parte de esas 10 |
@@ -36,7 +36,7 @@ El producto pasa a llamarse **Bene Stare**. Se reemplaza la intro de la casa y e
 | Nombre "Casa de hábitos" | Bene Stare | 11 |
 | Landing con fachada (07) | Nombre + Ingresar | 11 |
 | Pasillo con 3 puertas (00, 02) | Mundo con sala de gestión | 11 |
-| Carrusel sin caminar (08) y primera persona (07) | Un mundo isométrico que se recorre | 11 |
+| Carrusel sin caminar (08) y primera persona (07) | Un mundo isométrico; se viaja desde la computadora | 11 |
 | Onboarding opcional (02) y primer día sin configurar (09 §5b) | Declaración obligatoria en la computadora | 12 |
 | Meta sugerida y punto de partida derivado (09 §5b) | No existen | 12 |
 | Personaje compartido y tarjetas (04) | Un personaje por habitación con 30 frases | 13 |

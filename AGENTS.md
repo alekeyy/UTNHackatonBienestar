@@ -15,24 +15,28 @@ Antes de escribir una función, componente o tipo, buscá si ya existe. Elegí l
 3. Usar la plataforma (JavaScript, navegador) o una dependencia ya instalada.
 4. Escribir lo mínimo.
 
-Dónde está lo que más se repite (buscá el nombre si el archivo se movió):
+Dónde está lo que más se repite (dentro de `app/src/`):
 
 | Necesitás | Usá |
 |---|---|
-| Nombre, unidad, rango o validación de un hábito | `HABITOS` y `validar*` en `app/src/datos/catalogo.js` |
-| Fechas | `app/src/datos/fechas.js` |
-| Progreso, estado, tendencia | `app/src/datos/calculo.js` |
-| Leer o guardar datos | `crearAlmacen` en `app/src/datos/almacen.js` |
-| Datos de demo | `app/src/datos/demo.js` |
-| Un objeto nuevo en una habitación | Una entrada en `OBJETOS` |
-| Dibujar formas y colores | `formas.tsx` y la paleta `P` de `paleta.ts` |
-| Cómo se ve una habitación | Su entrada en `SALAS` |
+| Nombre, unidad, rango o validación de un hábito | `HABITOS` y `validar*` (`datos/catalogo.js`) |
+| Fechas | `datos/fechas.js` |
+| Progreso, estado, tendencia | `datos/calculo.js` |
+| Objetivos recomendados | `recomendar` (`datos/recomendaciones.js`) |
+| Guardar datos | `almacen` (`datos/instancia.ts`) |
+| Leer datos en un componente | `useHabitos` (`datos/useHabitos.ts`) |
+| Cómo se ve una habitación en cada estado | Su entrada en `SALAS` (`mundo/salas.ts`) |
+| Un objeto 3D nuevo | Una entrada en `OBJETOS` (`mundo/objetos.tsx`), hecha con `Caja` y `Piramide` |
+| Un color | `P` (`mundo/paleta.ts`). Los colores nuevos van también en `PALETA.md`: un test lo revisa |
+| Mover y chocar | `mundo/movimiento.ts` |
+| Elegir un número, volver atrás | `Contador` y `Volver` (`ui/`) |
+| Textos de un hábito | `frases/<id>.js` |
 
 ## Código
 
 - **Nombres descriptivos, en español:** una función dice qué hace (`calcularProgreso`, `borrarHabito`); un booleano se lee como pregunta (`estaCerrada`). Vale también para los textos de la interfaz.
 - **Una función, una tarea.** Si para nombrarla hace falta una "y", son dos.
-- **Cada capa en su lugar:** `datos/` calcula y guarda, sin React ni Three.js. La parte 3D dibuja y recibe todo por props o config. Los componentes conectan las dos.
+- **Cada capa en su lugar:** `datos/` calcula y guarda, sin Three.js; React solo en `useHabitos`. `mundo/` dibuja en 3D y recibe todo por props o config. `ui/` son los pop-ups y botones. `frases/` son textos. `Juego.tsx` los conecta.
 - **Una sola fuente por dato:** lo que se puede calcular no se guarda. La excepción es el trofeo, porque es permanente.
 - **Abstraer con el segundo uso real**, no antes.
 - **Comentarios:** solo el porqué que el código no muestra, en una línea.
@@ -42,9 +46,9 @@ Dónde está lo que más se repite (buscá el nombre si el archivo se movió):
 
 Estos cambios se proponen y se aplican recién con el OK del equipo:
 
-- `AGENTS.md`, `CONTEXT.md` y cualquier decisión de `specs/`.
+- `AGENTS.md`, `CONTEXT.md`, `PALETA.md` y cualquier decisión de `specs/`.
 - Crear, mover o renombrar carpetas, y dónde va un archivo nuevo que no encaja en las existentes.
-- Contratos compartidos: el tipo de `SALAS`, la API de `crearAlmacen` y el formato de `casa-habitos:v1`.
+- Contratos compartidos: los tipos `Sala` y `ObjetoSala`, la API de `crearAlmacen` y el formato de `casa-habitos:v1`.
 - Dependencias nuevas.
 - Archivos fuera de lo que nombra tu tarea.
 
@@ -64,9 +68,8 @@ Desde `app/`, todo esto pasa:
 
 ```bash
 npm run build
-npm run lint                          # sin errores ni avisos nuevos
-node --test tests/*.test.js           # llega con el módulo de datos
-npx tsx src/demo/estado.check.ts      # mientras exista el archivo
+npm run lint      # sin errores ni avisos
+npm test
 ```
 
 La lógica nueva tiene al menos un test. Se cumple cada criterio de aceptación de la spec, y lo que no probaste lo decís.

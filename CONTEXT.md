@@ -32,7 +32,11 @@ _Avoid_: avance, score, puntaje
 
 **Habitación**:
 El espacio de un hábito que ve la persona: una plataforma del mundo isométrico que cambia según su estado.
-_Avoid_: sala (salvo "sala de gestión"), cuarto, room
+_Avoid_: sala (salvo "sala de gestión" y `SALAS` en el código), cuarto, room
+
+**Sala de gestión**:
+El lugar central, con la computadora donde se declara, se carga y se viaja a las habitaciones.
+_Avoid_: pasillo, lobby
 
 **Estado**:
 Cómo se ve una habitación según el progreso: 1 (mal), 2 (normal) o 3 (bien).
@@ -51,7 +55,7 @@ Cuando la persona vuelve a cargar después de varios días sin dato.
 _Avoid_: reactivación, vuelta tras abandono
 
 **Objeto**:
-Un mueble o elemento que se puede poner o sacar de una habitación.
+Un mueble o elemento de una habitación; puede aparecer, desaparecer o crecer según el estado.
 _Avoid_: prop, ítem, mueble
 
 ## Demo

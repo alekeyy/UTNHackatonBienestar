@@ -12,12 +12,7 @@ Declaración, carga y reinicio: [spec 12](12-computadora-y-datos.md).
 
 ## 2. Dónde vive el módulo
 
-Mover `src/datos/*.js` → `app/src/datos/` y `tests/*.test.js` → `app/tests/`.
-
-- Se queda en JS (ya tiene tests con `node --test`, sin dependencias). En `app/tsconfig.app.json` agregar `"allowJs": true`: TypeScript infiere los tipos de los JSDoc y de los `return`.
-- `app/package.json`: `"test": "node --test tests/*.test.js"`.
-- `app/src/demo/datos/repositorio.ts` y `useRegistros.ts` se borran. El "puerto" para conectar una base real pasa a ser el parámetro `storage` de `crearAlmacen` (o un almacén con la misma API).
-- `salas.ts` deja solo lo visual (config, fondo, objetos, piso, `paso` del selector). Nombre, unidad, rangos y validación salen de `HABITOS` en `catalogo.js`; `datosIniciales` desaparece.
+`app/src/datos/`, en JavaScript con tests en `app/tests/`. Para conectar una base real se cambia el parámetro `storage` de `crearAlmacen`. Lo visual está en `mundo/salas.ts`; nombre, unidad, rangos y validación salen de `HABITOS`.
 
 ## 3. Conexión con React
 

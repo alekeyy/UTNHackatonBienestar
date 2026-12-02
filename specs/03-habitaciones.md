@@ -6,17 +6,17 @@ Cada integrante es dueño de una habitación. Todas reciben `estado` (1/2/3) cal
 
 ## Reglas comunes
 
-- Los 3 estados se logran con paleta, objetos y ambiente (no hace falta modelar 3 habitaciones distintas). En Fumar cambian el humo y los objetos; la luz es la misma en los 3.
+- Los 3 estados se logran con color, objetos y humo (no hace falta modelar 3 habitaciones distintas). La luz es la misma en todas ([spec 15](15-navegacion-y-recomendaciones.md)).
 - **Transición animada** (~1,5–2 s), sin saltos. Es el momento central de la demo ([spec 11](11-entrada-y-mundo.md)).
-- Assets: 1 unidad = 1 metro, origen del modelo en la base, licencia libre anotada en `app/public/assets/CREDITOS.md`.
+- Assets: bloques de pocas cajas, 1 unidad = 1 metro, origen en la base. Si es de otra persona, licencia libre anotada en `app/public/assets/CREDITOS.md`.
 
 ## Sueño — dueño: S
 
 | Estado | Idea de ambientación (a definir por el dueño) |
 |---|---|
-| 1 | Luz fría/dura, cama desordenada, pantallas encendidas |
-| 2 | Luz neutra, algo de orden |
-| 3 | Luz cálida tenue, cama hecha, ambiente de descanso |
+| 1 | Cama desordenada, pantallas encendidas |
+| 2 | Algo de orden, una vela |
+| 3 | Cama hecha, ambiente de descanso |
 
 ## Pantalla (`celular`) — dueño: Ce
 

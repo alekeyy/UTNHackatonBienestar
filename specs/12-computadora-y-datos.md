@@ -5,7 +5,7 @@ Prioridad: **P0**. Contexto: [10-cambios](10-cambios-grill-2026-12-02.md).
 ## Flujo del pop-up
 
 1. "¿Qué hábito querés tratar?": tres tarjetas (Fumar, Pantalla, Sueño).
-2. **Sin declarar:** promedio actual y objetivo, y una confirmación que avisa que no se pueden cambiar.
+2. **Sin declarar:** promedio actual y objetivo, con objetivos recomendados ([spec 15](15-navegacion-y-recomendaciones.md)), y una confirmación que avisa que no se pueden cambiar.
 3. **Declarado:** carga diaria (fecha y valor), con el declarado y el objetivo en solo lectura y el botón **Reiniciar hábito**.
 
 ## Declaración
@@ -29,21 +29,10 @@ Pide confirmación y borra declaración, registros y trofeo de ese hábito. La h
 
 ## Persistencia
 
-Base: módulo `src/datos/` de la rama `claude/determined-lovelace-p8wk3x`, movido a `app/src/datos/` como dice la [spec 09](09-persistencia-y-estado.md) §1 a §3.
+Módulo: `app/src/datos/` (ver [spec 09](09-persistencia-y-estado.md)).
 
 - Clave `casa-habitos:v1`: `{ version, habitos: { id: { puntoDePartida, meta, trofeoObtenido, registros } } }`.
 - localStorage es la única fuente de verdad. Estado, progreso y promedios se calculan con `evaluarHabito`.
-
-### Cambios en el módulo
-
-| Dónde | Cambio |
-|---|---|
-| `catalogo.js` `validarConfiguracion` | Exigir la dirección según `mejorEs` |
-| `almacen.js` `configurarHabito` | Rechazar si el hábito ya está declarado |
-| `almacen.js` | Nuevo `borrarHabito(id)`, que borra y notifica |
-| `almacen.js` `guardarRegistro` | Sin cambios: ya exige declaración previa |
-| `tests/` | Casos de dirección, redeclaración y borrado; ajustar los que redeclaran |
-| `app/src/demo/datos/repositorio.ts`, `useRegistros.ts` | Se borran |
 
 ## Estados
 

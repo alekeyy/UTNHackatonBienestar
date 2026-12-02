@@ -2,7 +2,8 @@
 
 Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la habitación refleja la evolución del usuario (estado 1 mal / 2 normal / 3 bien).
 
-**Empezá por [10-cambios-grill-2026-12-02.md](10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](14-plan-implementacion.md).
+**Empezá por [10-cambios-grill-2026-12-02.md](10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](15-navegacion-y-recomendaciones.md). Colores: [`../PALETA.md`](../PALETA.md).
+
 Palabras del proyecto: [CONTEXT.md](../CONTEXT.md). Reglas para agentes: [AGENTS.md](../AGENTS.md).
 
 | Archivo | Contenido | Prioridad |
@@ -18,5 +19,6 @@ Palabras del proyecto: [CONTEXT.md](../CONTEXT.md). Reglas para agentes: [AGENTS
 | [12-computadora-y-datos.md](12-computadora-y-datos.md) | Declaración, carga, reinicio, localStorage | P0 |
 | [13-personajes-y-cuadro.md](13-personajes-y-cuadro.md) | Personajes, frases, cuadro de monitoreo | P1 |
 | [14-plan-implementacion.md](14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo | — |
+| [15-navegacion-y-recomendaciones.md](15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado |
 
-Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
+La spec 15 manda sobre todas. Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
