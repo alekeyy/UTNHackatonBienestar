@@ -6,6 +6,7 @@ import { Mundo } from './mundo/Mundo'
 import type { VistaSala } from './mundo/Mundo'
 import { SALAS } from './mundo/salas'
 import type { Estado, Lugar } from './mundo/salas'
+import { AvisoGuardado } from './ui/AvisoGuardado'
 import { Cita } from './ui/Cita'
 import { Computadora } from './ui/Computadora'
 import { Volver } from './ui/Volver'
@@ -85,6 +86,7 @@ export function Juego() {
       <header className="cabecera">
         <h1>{titulo}</h1>
         {enSala && <Volver a="Sala de gestión" tecla="Esc" onClick={() => { if (!bloqueado) ir('gestion') }} />}
+        {!panel && <AvisoGuardado />}
       </header>
       {foco !== 'gestion' && <p className="insignia">{salas[foco].abierta ? `Estado ${salas[foco].estado} de 3` : 'Cerrada'}</p>}
       <footer className="ayuda">

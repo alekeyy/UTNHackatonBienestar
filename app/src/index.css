@@ -106,6 +106,7 @@ kbd { font: inherit; padding: .2rem .6rem; border: 1px solid var(--borde); borde
 .resumen { font-size: 1.25rem; }
 .nota { font-size: .9rem; color: var(--texto-suave); }
 .error { color: var(--torso); font-weight: 600; }
+.aviso-guardado { max-width: 24rem; }
 .ok { min-height: 1.3em; color: var(--acento); }
 
 @media (max-width: 560px) {

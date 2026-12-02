@@ -2,10 +2,11 @@
 // Ver specs/01-modulo-datos.md.
 
 import { IDS_HABITOS, obtenerHabito, validarValor, validarConfiguracion, ErrorDeDatos } from './catalogo.js';
-import { hoyISO, validarFecha } from './fechas.js';
+import { deFechaISO, hoyISO, validarFecha } from './fechas.js';
 import { evaluarHabito, ordenarRegistros } from './calculo.js';
 
 export const CLAVE_STORAGE = 'casa-habitos:v1';
+export const CLAVE_RESPALDO = `${CLAVE_STORAGE}:respaldo`; // copia de lo último que no se pudo leer bien
 export const VERSION = 1;
 
 export function datosVacios() {
@@ -31,8 +32,45 @@ function storagePorDefecto() {
     return s;
   } catch {
     // Modo privado, bloqueado, o Node: seguimos en memoria.
-    return crearStorageEnMemoria();
+    return { ...crearStorageEnMemoria(), temporal: true };
   }
+}
+
+const esValido = (validar) => {
+  try {
+    validar();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Se queda solo con lo que está bien de un hábito leído del storage. Devuelve null si no sirve la declaración. */
+function limpiarHabito(id, h) {
+  if (!esValido(() => validarConfiguracion(id, h))) return null;
+  const registros = Object.entries(h.registros ?? {}).filter(([fecha, valor]) =>
+    esValido(() => deFechaISO(fecha) && validarValor(id, valor)));
+  return {
+    ...validarConfiguracion(id, h),
+    trofeoObtenido: esValido(() => deFechaISO(h.trofeoObtenido)) ? h.trofeoObtenido : null,
+    registros: Object.fromEntries(registros.map(([fecha, valor]) => [fecha, validarValor(id, valor)])),
+  };
+}
+
+/** Texto del storage -> datos que la app puede usar, aunque esté dañado. */
+function interpretar(crudo) {
+  const limpios = datosVacios();
+  try {
+    const d = JSON.parse(crudo);
+    if (d?.version !== VERSION) return limpios;
+    for (const id of Object.keys(d.habitos)) { // en el orden guardado, para poder comparar con el original
+      const h = limpiarHabito(id, d.habitos[id]);
+      if (h) limpios.habitos[id] = h;
+    }
+  } catch {
+    // No es JSON o no tiene hábitos: se arranca vacío.
+  }
+  return limpios;
 }
 
 /**
@@ -41,26 +79,43 @@ function storagePorDefecto() {
  * @param {() => string} [opciones.hoy]  devuelve "YYYY-MM-DD"; inyectable para tests/demo
  */
 export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO() } = {}) {
+  let sinGuardar = storage.temporal === true;
   let datos = leer();
   const oyentes = new Set();
 
   function leer() {
+    let crudo = null;
     try {
-      const crudo = storage.getItem(CLAVE_STORAGE);
-      if (!crudo) return datosVacios();
-      const d = JSON.parse(crudo);
-      if (d?.version !== VERSION || typeof d.habitos !== 'object') return datosVacios();
-      return d;
+      crudo = storage.getItem(CLAVE_STORAGE);
     } catch {
-      return datosVacios();
+      sinGuardar = true;
     }
+    if (!crudo) return datosVacios();
+    const leidos = interpretar(crudo);
+    if (JSON.stringify(leidos) !== crudo) respaldar(crudo); // se descartó algo
+    return leidos;
+  }
+
+  function respaldar(crudo) {
+    try {
+      storage.setItem(CLAVE_RESPALDO, crudo);
+    } catch {
+      // Sin espacio para la copia: igual se puede seguir usando la app.
+    }
+  }
+
+  /** Antes de cambiar algo, trae lo que haya guardado otra pestaña. */
+  function refrescar() {
+    // shortcut: si falló el guardado manda la memoria y se ignora a la otra pestaña; unir ambas si llega a pasar.
+    if (!sinGuardar) datos = leer();
   }
 
   function escribir() {
     try {
       storage.setItem(CLAVE_STORAGE, JSON.stringify(datos));
+      sinGuardar = storage.temporal === true;
     } catch {
-      // Sin espacio o bloqueado: la sesión sigue funcionando en memoria.
+      sinGuardar = true; // sin espacio o bloqueado: la sesión sigue en memoria
     }
   }
 
@@ -105,6 +160,7 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
   return {
     /** Declara punto de partida y meta, una sola vez: para cambiarlos hay que reiniciar el hábito. */
     configurarHabito(id, config) {
+      refrescar();
       const antes = evaluar(id);
       if (antes.configurado) throw new ErrorDeDatos('Este hábito ya está declarado. Para cambiarlo, reinicialo.');
       datos.habitos[id] = { ...validarConfiguracion(id, config), trofeoObtenido: null, registros: {} };
@@ -113,6 +169,7 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
 
     /** Borra declaración, registros y trofeo del hábito: la habitación vuelve a estar cerrada. */
     borrarHabito(id) {
+      refrescar();
       const antes = evaluar(id);
       delete datos.habitos[id];
       return guardarYNotificar(id, antes);
@@ -123,6 +180,7 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
      * para que la habitación decida si animar la transición.
      */
     guardarRegistro(id, fecha, valor) {
+      refrescar();
       const h = habitoCrudo(id);
       if (!h) throw new ErrorDeDatos('Primero definí tu punto de partida y tu meta.');
       validarFecha(fecha, hoy());
@@ -133,6 +191,7 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
     },
 
     borrarRegistro(id, fecha) {
+      refrescar();
       const h = habitoCrudo(id);
       if (!h || !(fecha in h.registros)) return null;
       const antes = evaluar(id);
@@ -176,6 +235,17 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
       datos = datosVacios();
       escribir();
       oyentes.forEach((fn) => fn({ habito: null, reemplazo: true }));
+    },
+
+    /** Trae lo que guardó otra pestaña y avisa. */
+    recargar() {
+      refrescar();
+      oyentes.forEach((fn) => fn({ habito: null, reemplazo: true }));
+    },
+
+    /** true si lo cargado no se pudo guardar en el navegador. */
+    sePierdeAlRecargar() {
+      return sinGuardar;
     },
 
     /** Escucha cambios. Devuelve una función para dejar de escuchar. */

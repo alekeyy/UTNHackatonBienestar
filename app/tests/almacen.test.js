@@ -4,6 +4,7 @@ import {
   crearAlmacen,
   crearStorageEnMemoria,
   CLAVE_STORAGE,
+  CLAVE_RESPALDO,
   ErrorDeDatos,
   sumarDias,
   deFechaISO,
@@ -162,4 +163,122 @@ test('borrarRegistro vuelve el día a "sin dato"', () => {
   a.borrarRegistro('fumar', HOY);
   assert.equal(a.obtenerRegistro('fumar', HOY), null);
   assert.equal(a.calcularEstado('fumar').desbloqueada, false);
+});
+
+const guardadoCrudo = (valor) => {
+  const storage = crearStorageEnMemoria();
+  storage.setItem(CLAVE_STORAGE, typeof valor === 'string' ? valor : JSON.stringify(valor));
+  return storage;
+};
+
+test('datos dañados: arranca, se puede guardar y queda una copia de lo dañado', () => {
+  const dañados = [
+    '{no es json',
+    'null',
+    { version: 1, habitos: null },
+    { version: 1, habitos: [] },
+    { version: 1, habitos: { fumar: null } },
+    { version: 1, habitos: { fumar: { puntoDePartida: 'x', meta: 3, registros: {} } } },
+    { version: 2, habitos: {} },
+  ];
+  for (const valor of dañados) {
+    const storage = guardadoCrudo(valor);
+    const crudo = storage.getItem(CLAVE_STORAGE);
+    const a = nuevo(storage);
+    assert.ok(a.resumen().every((h) => !h.configurado), crudo);
+    a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+    assert.equal(a.guardarRegistro('fumar', HOY, 10).despues.diasCargados, 1, crudo);
+    assert.equal(storage.getItem(CLAVE_RESPALDO), crudo);
+  }
+});
+
+test('datos dañados: se conserva todo lo que está bien', () => {
+  const storage = guardadoCrudo({
+    version: 1,
+    habitos: {
+      fumar: { puntoDePartida: 15, meta: 3, trofeoObtenido: 7, registros: { '2026-12-01': 9, '2026-02-30': 4, '2026-11-30': 'abc', '2026-11-29': null } },
+      celular: { puntoDePartida: 6, meta: 2 }, // sin registros
+      sueno: { puntoDePartida: 5, meta: 8, trofeoObtenido: '2026-11-01', registros: { '2026-12-01': 7 } },
+      cafe: { puntoDePartida: 1 },
+    },
+  });
+  const { habitos } = nuevo(storage).exportar();
+  assert.deepEqual(habitos.fumar, { puntoDePartida: 15, meta: 3, trofeoObtenido: null, registros: { '2026-12-01': 9 } });
+  assert.deepEqual(habitos.celular.registros, {});
+  assert.deepEqual(habitos.sueno, { puntoDePartida: 5, meta: 8, trofeoObtenido: '2026-11-01', registros: { '2026-12-01': 7 } });
+  assert.equal('cafe' in habitos, false);
+});
+
+test('datos sanos: no se crea copia de respaldo', () => {
+  const storage = crearStorageEnMemoria();
+  const a = nuevo(storage);
+  a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+  a.guardarRegistro('fumar', HOY, 2);
+  nuevo(storage);
+  assert.equal(storage.getItem(CLAVE_RESPALDO), null);
+});
+
+test('dos pestañas: ninguna borra lo que guardó la otra', () => {
+  const storage = crearStorageEnMemoria();
+  const a = nuevo(storage);
+  const b = nuevo(storage);
+  a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+  b.configurarHabito('sueno', { puntoDePartida: 5, meta: 8 });
+  a.guardarRegistro('fumar', '2026-12-01', 5);
+  b.guardarRegistro('fumar', HOY, 6);
+  b.borrarRegistro('fumar', HOY);
+  a.guardarRegistro('sueno', HOY, 7);
+  const { habitos } = nuevo(storage).exportar();
+  assert.deepEqual(habitos.fumar.registros, { '2026-12-01': 5 });
+  assert.deepEqual(habitos.sueno.registros, { [HOY]: 7 });
+});
+
+test('recargar trae lo de la otra pestaña y avisa', () => {
+  const storage = crearStorageEnMemoria();
+  const a = nuevo(storage);
+  const b = nuevo(storage);
+  let avisos = 0;
+  b.suscribir(() => avisos++);
+  a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+  b.recargar();
+  assert.equal(b.calcularEstado('fumar').configurado, true);
+  assert.equal(avisos, 1);
+});
+
+test('si no se puede guardar, se sabe y la sesión no pierde nada', () => {
+  const storage = crearStorageEnMemoria();
+  let lleno = true;
+  const a = nuevo({ ...storage, setItem: (k, v) => { if (lleno) throw new Error('lleno'); storage.setItem(k, v); } });
+  assert.equal(a.sePierdeAlRecargar(), false);
+  a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+  assert.equal(a.sePierdeAlRecargar(), true);
+  a.guardarRegistro('fumar', '2026-12-01', 5);
+  a.recargar();
+  lleno = false;
+  a.guardarRegistro('fumar', HOY, 6);
+  assert.equal(a.sePierdeAlRecargar(), false);
+  assert.equal(nuevo(storage).calcularEstado('fumar').diasCargados, 2);
+});
+
+test('sin localStorage disponible se sabe desde el principio', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('bloqueado'); } });
+  try {
+    const a = crearAlmacen({ hoy: () => HOY });
+    assert.equal(a.sePierdeAlRecargar(), true);
+    a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+    a.guardarRegistro('fumar', HOY, 5);
+    assert.equal(a.sePierdeAlRecargar(), true);
+    assert.equal(a.calcularEstado('fumar').diasCargados, 1);
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  }
+});
+
+test('un valor vacío no cuenta como 0', () => {
+  const a = nuevo();
+  a.configurarHabito('fumar', { puntoDePartida: 15, meta: 3 });
+  for (const v of ['', '  ']) assert.throws(() => a.guardarRegistro('fumar', HOY, v), ErrorDeDatos);
+  assert.equal(a.calcularEstado('fumar').diasCargados, 0);
 });
