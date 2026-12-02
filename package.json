@@ -1,0 +1,11 @@
+{
+  "name": "casa-de-habitos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Casa de hábitos — Hackatón UTN (bienestar)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "demo:datos": "node scripts/ver-demo.js"
+  }
+}

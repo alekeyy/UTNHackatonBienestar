@@ -23,7 +23,6 @@ Un único módulo que todas las habitaciones usan. Cada integrante **no** toca e
       puntoDePartida: 15,      // número, definido en onboarding
       meta: 3,                 // número, distinto del punto de partida
       trofeoObtenido: null,    // fecha ISO del primer 100%, o null
-      estadoAlcanzado: 1,      // máximo estado "pegajoso" (ver Reglas)
       registros: {             // un valor por día, clave = fecha local YYYY-MM-DD
         "2026-11-10": 14,
         "2026-11-11": 15
@@ -84,7 +83,9 @@ Estados por umbral:
 
 ### Zona de tolerancia (propuesta)
 
-Para que un solo mal día no cambie el estado, se aplica **histéresis de 5 puntos**: para **bajar** de estado, el progreso tiene que caer 5 puntos por debajo del umbral (p. ej. de 3 a 2 recién con < 75%; de 2 a 1 con < 35%). Para subir se usa el umbral normal. El estado previo se guarda para poder aplicarla.
+Para que un solo mal día no cambie el estado, se aplica **histéresis de 5 puntos**: para **bajar** de estado, el progreso tiene que caer 5 puntos por debajo del umbral (p. ej. de 3 a 2 recién con < 75%; de 2 a 1 con < 35%). Para subir se usa el umbral normal.
+
+**Implementación:** el estado no se guarda; se deriva reproduciendo todos los días cargados en orden cronológico y aplicando la histéresis paso a paso. Así el resultado es determinista aunque se carguen o editen días pasados, y de paso queda el historial de cambios de estado (`cambios`) para la galería.
 
 ### Estado 3 pegajoso
 
