@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #1b1f2a; color: #f4efe6; }
+.hero { position: relative; height: 100vh; }
+.hero canvas { position: absolute; inset: 0; }
+.hero-texto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 8vh; pointer-events: none; text-align: center; }
+.hero-texto h1 { color: #1f2d3a; font-size: clamp(2rem, 6vw, 4rem); margin: 0; text-shadow: 0 2px 12px #fff8; }
+.hero-texto p { margin: .5rem 0 0; font-size: 1.15rem; color: #1f2d3a; text-shadow: 0 1px 8px #fff8; }
+.boton { pointer-events: auto; margin-top: 1.5rem; padding: .8rem 2.2rem; font-size: 1.1rem; border: 0; border-radius: 999px; background: #f2b84b; color: #2a1d05; cursor: pointer; font-weight: 600; }
+.boton:hover { background: #ffd27a; }
+.seccion { max-width: 720px; margin: 0 auto; padding: 5rem 1.5rem; line-height: 1.6; }
+.seccion h2 { font-size: 2rem; }
+.negro { position: fixed; inset: 0; background: #000; pointer-events: none; transition: opacity .6s; z-index: 10; }
+.hud { position: fixed; z-index: 5; font-size: .9rem; background: #0009; padding: .5rem .8rem; border-radius: 8px; }
+.hud button { margin-right: .4rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid #fff5; background: #fff1; color: inherit; cursor: pointer; }
+.hud button.on { background: #f2b84b; color: #2a1d05; }
