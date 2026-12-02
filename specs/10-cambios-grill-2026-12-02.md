@@ -1,6 +1,6 @@
 # Spec 10 — Cambios acordados: Bene Stare (grill del 2026-12-02)
 
-**Este archivo y las specs 11 a 14 mandan sobre las specs 00 a 09 donde se contradigan.**
+**Este archivo y las specs 11 a 14 mandan sobre las specs 00 a 09 donde se contradigan.** Las specs 02, 04, 07, 08 y PRIORIDADES se borraron por quedar reemplazadas (están en el historial de git).
 
 El producto pasa a llamarse **Bene Stare**. Se reemplaza la intro de la casa y el carrusel por un único mundo low-poly con una sala de gestión en el centro y tres habitaciones a lo lejos.
 

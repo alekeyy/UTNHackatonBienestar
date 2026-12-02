@@ -1,23 +1,14 @@
 # Spec 03 — Habitaciones y estados visuales
 
-Prioridad: **P0** (3 habitaciones + 3 estados + transición). Fuente: [diseño original](00-diseno-original.md) § Idea, Pendientes.
+Prioridad: **P0** (3 habitaciones + 3 estados + transición). Fuente: [diseño original](00-diseno-original.md) § Idea.
 
-Cada integrante es dueño de una habitación. Todas comparten la misma interfaz: reciben `estado` (1/2/3) del módulo compartido y lo representan.
+Cada integrante es dueño de una habitación. Todas reciben `estado` (1/2/3) calculado desde los datos y lo representan.
 
-## Contrato común
+## Reglas comunes
 
-```js
-// Cada habitación exporta:
-crearHabitacion(scene) → {
-  aplicarEstado(estado, { animar: boolean }), // 1 | 2 | 3
-  mostrarTrofeo(),
-  destruir()
-}
-```
-
-- Los 3 estados se logran con **luz, paleta y props** (no hace falta modelar 3 habitaciones distintas).
-- **Transición animada** (~1,5–2 s): interpolar intensidad/color de luces y paleta, y hacer aparecer/desaparecer props (escala o fade). Es el momento central de la demo.
-- Modelos 3D **gratuitos** con licencia que permita uso (anotar fuente y licencia de cada asset en `assets/CREDITOS.md`).
+- Los 3 estados se logran con paleta, objetos y ambiente (no hace falta modelar 3 habitaciones distintas). En Fumar cambian el humo y los objetos; la luz es la misma en los 3.
+- **Transición animada** (~1,5–2 s), sin saltos. Es el momento central de la demo ([spec 11](11-entrada-y-mundo.md)).
+- Assets: 1 unidad = 1 metro, origen del modelo en la base, licencia libre anotada en `app/public/assets/CREDITOS.md`.
 
 ## Sueño — dueño: S
 
@@ -27,7 +18,7 @@ crearHabitacion(scene) → {
 | 2 | Luz neutra, algo de orden |
 | 3 | Luz cálida tenue, cama hecha, ambiente de descanso |
 
-## Celular — dueño: Ce
+## Pantalla (`celular`) — dueño: Ce
 
 | Estado | Idea de ambientación |
 |---|---|
@@ -39,9 +30,9 @@ crearHabitacion(scene) → {
 
 | Estado | Idea de ambientación |
 |---|---|
-| 1 | Ambiente gris/opaco, ventana cerrada |
-| 2 | Algo más de luz, ventana entreabierta |
-| 3 | Luz natural, ventana abierta, plantas |
+| 1 | Mucho humo |
+| 2 | Humo leve |
+| 3 | Sin humo, plantas |
 
 Reglas de tono (obligatorias):
 - Tono cuidadoso, sin culpa.
@@ -55,4 +46,4 @@ Reglas de tono (obligatorias):
 ## Criterio de aceptación
 
 - Cada habitación muestra los 3 estados claramente distinguibles a simple vista.
-- `aplicarEstado(n, { animar: true })` produce una transición fluida, sin saltos.
+- El cambio de estado se ve como una transición fluida, sin saltos.

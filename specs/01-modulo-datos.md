@@ -1,8 +1,6 @@
 # Spec 01 — Módulo compartido de datos
 
-> **Actualizado (2026-12-02):** ver [spec 12](12-computadora-y-datos.md): dirección del objetivo, declaración fija y reinicio.
-
-Dueño: Claude. Prioridad: **P0**. Fuente: [diseño original](00-diseno-original.md) § Reglas de datos, Cálculo del estado, Módulo compartido.
+Dueño: Claude. Prioridad: **P0**. Fuente: [diseño original](00-diseno-original.md) § Reglas de datos, Cálculo del estado.
 
 Un único módulo que todas las habitaciones usan. Cada integrante **no** toca este código: solo aporta la config de su hábito (textos y conversiones).
 
@@ -11,10 +9,12 @@ Un único módulo que todas las habitaciones usan. Cada integrante **no** toca e
 | id | Nombre | Unidad | Mejor es |
 |---|---|---|---|
 | `sueno` | Sueño | horas dormidas | más |
-| `celular` | Celular | horas de pantalla | menos |
+| `celular` | Pantalla | horas de pantalla | menos |
 | `fumar` | Fumar | cigarrillos | menos |
 
 ## Formato de datos
+
+Declaración, reinicio y validación: [spec 12](12-computadora-y-datos.md). La API está en `app/src/datos/`.
 
 ```js
 // Clave localStorage: "casa-habitos:v1"
@@ -22,10 +22,9 @@ Un único módulo que todas las habitaciones usan. Cada integrante **no** toca e
   version: 1,
   habitos: {
     fumar: {
-      puntoDePartida: 15,      // número, definido en onboarding
-      meta: 3,                 // número, distinto del punto de partida
+      puntoDePartida: 15,      // promedio declarado, no se cambia
+      meta: 3,                 // objetivo declarado, no se cambia
       trofeoObtenido: null,    // fecha ISO del primer 100%, o null
-      estadoAlcanzado: 1,      // máximo estado "pegajoso" (ver Reglas)
       registros: {             // un valor por día, clave = fecha local YYYY-MM-DD
         "2026-11-10": 14,
         "2026-11-11": 15
@@ -47,25 +46,6 @@ Un único módulo que todas las habitaciones usan. Cada integrante **no** toca e
 - Valores ≥ 0. Sueño ≤ 24, Celular ≤ 24.
 - Días sin dato = "sin dato": no se rellenan ni cuentan como malos.
 
-## API
-
-```js
-guardarRegistro(habito, fecha, valor)      // crea o edita; valida futuro y rango
-borrarRegistro(habito, fecha)
-configurarHabito(habito, { puntoDePartida, meta })
-calcularEstado(habito) → {
-  desbloqueada: boolean,     // ≥ 1 día cargado
-  diasCargados: number,
-  promedioReciente: number | null,
-  progreso: number,          // 0..1, ya recortado
-  estado: 1 | 2 | 3,
-  tendencia: 'mejora' | 'estable' | 'empeora' | null, // null si < 3 días
-  puedeMostrarCurva: boolean,// ≥ 3 días cargados
-  trofeo: boolean
-}
-serieParaCurva(habito) → [{ fecha, valor }]  // ordenada, solo días cargados
-```
-
 ## Cálculo
 
 ```
@@ -86,7 +66,7 @@ Estados por umbral:
 
 ### Zona de tolerancia (propuesta)
 
-Para que un solo mal día no cambie el estado, se aplica **histéresis de 5 puntos**: para **bajar** de estado, el progreso tiene que caer 5 puntos por debajo del umbral (p. ej. de 3 a 2 recién con < 75%; de 2 a 1 con < 35%). Para subir se usa el umbral normal. El estado previo se guarda para poder aplicarla.
+Para que un solo mal día no cambie el estado, se aplica **histéresis de 5 puntos**: para **bajar** de estado, el progreso tiene que caer 5 puntos por debajo del umbral (p. ej. de 3 a 2 recién con < 75%; de 2 a 1 con < 35%). Para subir se usa el umbral normal. El estado no se guarda: se recalcula recorriendo los días en orden.
 
 ### Estado 3 pegajoso
 
@@ -98,11 +78,11 @@ Con ≥ 3 días: comparar el promedio de la mitad más reciente de los últimos 
 
 ### Trofeo
 
-La primera vez que `progreso` llega a 1 se guarda `trofeoObtenido` con la fecha. Nunca se borra.
+La primera vez que `progreso` llega a 1 se guarda `trofeoObtenido` con la fecha. Solo se borra al reiniciar el hábito ([spec 12](12-computadora-y-datos.md)).
 
 ## Casos borde
 
-- `puntoDePartida === meta` → inválido, el onboarding no lo permite.
+- `puntoDePartida === meta` → inválido, la declaración no lo permite.
 - Promedio peor que el punto de partida → progreso 0 (estado 1), no negativo.
 - 1–2 días cargados → estado calculado igual, curva oculta con "cargá más días para ver tu curva".
 

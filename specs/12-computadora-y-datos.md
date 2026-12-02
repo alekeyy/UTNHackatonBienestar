@@ -33,7 +33,6 @@ Base: módulo `src/datos/` de la rama `claude/determined-lovelace-p8wk3x`, movid
 
 - Clave `casa-habitos:v1`: `{ version, habitos: { id: { puntoDePartida, meta, trofeoObtenido, registros } } }`.
 - localStorage es la única fuente de verdad. Estado, progreso y promedios se calculan con `evaluarHabito`.
-- La spec 09 **§5b no se implementa**.
 
 ### Cambios en el módulo
 

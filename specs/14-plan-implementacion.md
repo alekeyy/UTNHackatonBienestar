@@ -1,6 +1,6 @@
 # Spec 14 — Plan de implementación
 
-Reemplaza el orden de [PRIORIDADES](PRIORIDADES.md).
+Es la única lista de tareas.
 
 | # | Tarea | Prioridad | Depende de | Spec |
 |---|---|---|---|---|

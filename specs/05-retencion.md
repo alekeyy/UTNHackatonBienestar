@@ -2,7 +2,7 @@
 
 Prioridad: trofeo **P1**, galería **P2** (primero en cortarse). Fuente: [diseño original](00-diseno-original.md) § Retención, Idea.
 
-Tesis: que el usuario siga cargando datos **después** de lograr su meta, para sostener el cambio, evitar recaídas y apreciar el camino recorrido.
+Tesis: que el usuario siga cargando datos **después** de lograr su objetivo, para sostener el cambio, evitar recaídas y apreciar el camino recorrido.
 
 ## Decisiones
 
@@ -12,14 +12,14 @@ Tesis: que el usuario siga cargando datos **después** de lograr su meta, para s
 
 ## Trofeo (P1)
 
-- Aparece en la habitación la primera vez que el progreso llega al 100% de la meta.
+- Aparece en la habitación la primera vez que el progreso llega al 100% del objetivo.
 - Es permanente: no desaparece aunque el estado baje.
 - También figura en la galería.
 
 ## Galería / línea de tiempo (P2)
 
 - Recorrido cronológico por hábito: punto de partida, cambios de estado (con fecha), trofeos.
-- Datos derivables de los registros + `trofeoObtenido`; para registrar cambios de estado con fecha, guardar un historial `{ fecha, estado }` al recalcular.
+- Todo sale de los registros y de `trofeoObtenido`; los cambios de estado con fecha se calculan, no se guardan.
 
 ## Visión futura (solo pitch)
 
