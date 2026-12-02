@@ -12,6 +12,8 @@ Tesis: que el usuario siga cargando datos **después** de lograr su objetivo, pa
 
 ## Trofeo (P1)
 
+> **A decidir por el equipo:** la idea del trofeo no está cerrada. Propuesta: un solo día no alcanza para ganarlo (hoy en el código sí alcanza).
+
 - Aparece en la habitación la primera vez que el progreso llega al 100% del objetivo.
 - Es permanente: no desaparece aunque el estado baje.
 - También figura en la galería.

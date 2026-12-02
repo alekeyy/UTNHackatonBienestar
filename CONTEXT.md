@@ -1,5 +1,7 @@
 # Bene Stare
 
+Colores y reglas visuales: [PALETA.md](PALETA.md).
+
 Juego web en el que cada hábito que una persona quiere cambiar es una habitación de una casa, y la habitación refleja cómo viene esa persona. Hackatón UTN, temática bienestar.
 
 ## Hábitos y datos
@@ -28,6 +30,10 @@ _Avoid_: meta (en textos), target
 Qué parte del camino entre el punto de partida y el objetivo recorrió la persona, de 0 a 100 %.
 _Avoid_: avance, score, puntaje
 
+**Recomendación**:
+Un objetivo propuesto a partir del punto de partida: *De a poquito*, *A buen ritmo* o *Con todo*.
+_Avoid_: perfil, plan, nivel
+
 ## Habitación
 
 **Habitación**:
@@ -36,7 +42,7 @@ _Avoid_: sala (salvo "sala de gestión" y `SALAS` en el código), cuarto, room
 
 **Sala de gestión**:
 El lugar central, con la computadora donde se declara, se carga y se viaja a las habitaciones.
-_Avoid_: pasillo, lobby
+_Avoid_: pasillo, lobby, menú
 
 **Estado**:
 Cómo se ve una habitación según el progreso: 1 (mal), 2 (normal) o 3 (bien).

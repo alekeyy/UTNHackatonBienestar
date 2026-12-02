@@ -1,0 +1,102 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useHabitos } from './datos/useHabitos'
+import type { HabitoId } from './datos/useHabitos'
+import { SelectorEstado } from './debug/SelectorEstado'
+import { Mundo } from './mundo/Mundo'
+import type { VistaSala } from './mundo/Mundo'
+import { SALAS } from './mundo/salas'
+import type { Estado, Lugar } from './mundo/salas'
+import { Cita } from './ui/Cita'
+import { Computadora } from './ui/Computadora'
+import { Volver } from './ui/Volver'
+
+const VIAJE = 1100 // ms de cámara
+const TRANSICION = 2000 // ms mirando cómo cambia la habitación
+const debug = new URLSearchParams(location.search).get('debug') === '1'
+
+export function Juego() {
+  const habitos = useHabitos()
+  const [lugar, setLugar] = useState<Lugar>('gestion') // dónde está la persona
+  const [foco, setFoco] = useState<Lugar>('gestion') // a dónde mira la cámara
+  const [viajando, setViajando] = useState(false)
+  const [panel, setPanel] = useState(false)
+  const [cerca, setCerca] = useState(false)
+  const [cita, setCita] = useState<number | null>(null)
+  const [retenida, setRetenida] = useState<{ id: HabitoId; antes: VistaSala } | null>(null) // se muestra como estaba hasta que llega la cámara
+  const [forzado, setForzado] = useState<Partial<Record<HabitoId, Estado>>>({}) // solo debug
+
+  const timers = useRef<number[]>([])
+  const en = (ms: number, f: () => void) => void timers.current.push(window.setTimeout(f, ms))
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  const bloqueado = viajando || panel
+  const salas = Object.fromEntries(SALAS.map(({ id }) => [id, retenida?.id === id
+    ? retenida.antes
+    : { estado: forzado[id] ?? (habitos[id].estado as Estado), abierta: habitos[id].desbloqueada }])) as Record<HabitoId, VistaSala>
+
+  const onCerca = useCallback((c: boolean) => { setCerca(c); if (!c) setCita(null) }, [])
+
+  const ir = useCallback((l: Lugar) => {
+    document.body.style.cursor = ''
+    setPanel(false)
+    setCita(null)
+    setViajando(true)
+    setFoco(l)
+    en(VIAJE / 2, () => setLugar(l))
+    en(VIAJE, () => setViajando(false))
+  }, [])
+
+  // cambió una habitación: la cámara viaja, se ve la transición y vuelve
+  const mostrarCambio = useCallback((id: HabitoId, antes: { estado: number; desbloqueada: boolean }) => {
+    setRetenida({ id, antes: { estado: antes.estado as Estado, abierta: antes.desbloqueada } })
+    setPanel(false)
+    setViajando(true)
+    setFoco(id)
+    en(VIAJE, () => setRetenida(null))
+    en(VIAJE + TRANSICION, () => setFoco('gestion'))
+    en(VIAJE * 2 + TRANSICION, () => setViajando(false))
+  }, [])
+
+  const usar = useCallback(() => {
+    if (bloqueado) return
+    if (lugar === 'gestion') setPanel(true)
+    else setCita((c) => (c === null ? 0 : c + 1))
+  }, [bloqueado, lugar])
+
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (bloqueado || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.code === 'KeyE' && cerca) { e.preventDefault(); usar() }
+      if (e.code === 'Escape' && lugar !== 'gestion') ir('gestion')
+    }
+    window.addEventListener('keydown', f)
+    return () => window.removeEventListener('keydown', f)
+  }, [bloqueado, cerca, lugar, usar, ir])
+
+  const enSala = lugar !== 'gestion' && foco === lugar ? lugar : null
+  const titulo = foco === 'gestion' ? 'Sala de gestión' : `Habitación · ${habitos[foco].nombre}`
+
+  return (
+    <div className="juego">
+      <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar}
+        pildora={!enSala ? 'Usar computadora' : cita === null ? 'Leer cita' : 'Otra cita'}
+        cita={enSala && cita !== null ? <Cita id={enSala} estado={salas[enSala].estado} indice={cita} /> : null} />
+
+      <header className="cabecera">
+        <h1>{titulo}</h1>
+        {enSala && <Volver a="Sala de gestión" tecla="Esc" onClick={() => { if (!bloqueado) ir('gestion') }} />}
+      </header>
+      {foco !== 'gestion' && <p className="insignia">{salas[foco].abierta ? `Estado ${salas[foco].estado} de 3` : 'Cerrada'}</p>}
+      <footer className="ayuda">
+        <span><kbd>W A S D</kbd> o clic: moverte</span>
+        <span><kbd>E</kbd> {enSala ? 'leer cita' : 'usar computadora'}</span>
+      </footer>
+
+      {panel && <Computadora habitos={habitos} onCerrar={() => setPanel(false)} onIr={ir} onCambio={mostrarCambio} />}
+      {debug && enSala && (
+        <SelectorEstado estado={salas[enSala].estado} forzado={forzado[enSala] !== undefined}
+          onEstado={(e) => setForzado((f) => ({ ...f, [enSala]: e }))} />
+      )}
+    </div>
+  )
+}
