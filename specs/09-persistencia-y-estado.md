@@ -63,8 +63,36 @@ bloqueada(id)  = !habitos[id].desbloqueada
 ## 5. Pop-up de carga (`ModalDatos`)
 
 - Recibe `id` y usa el almacén directo: `registros` desde `almacen.serieParaCurva(id)`, guardar con `almacen.guardarRegistro(id, fecha, valor)` dentro de `try/catch`. El `message` de `ErrorDeDatos` se muestra tal cual (fecha futura, fuera de rango, decimal en Fumar).
-- **Primer día de una sala cerrada:** el almacén exige `configurarHabito` (partida y meta) antes del primer registro. Propuesta: en modo "Tu primer día" el modal muestra además un selector **"Tu meta"** (precargado: Fumar 0, Sueño 8 h, Celular 2 h) y usa como punto de partida el valor del día cargado. Al guardar: `configurarHabito(id, { puntoDePartida: valor, meta })` y después `guardarRegistro`. Si partida = meta, se muestra el error del almacén. El onboarding completo (P2.1) puede reemplazar esto después.
+- El primer día no pide nada más que el valor del día (ver §5b).
 - Chips de fecha: subir `CHIPS` de 4 a 5, así los 5 días de la carga en vivo de Fumar (`diasEnVivoFumar`: hace 4 días … hoy) se cargan sin usar "Otra fecha". Verificar que entren en una fila; si no, dos filas.
+
+## 5b. Primer día: bienvenida
+
+Decisión del equipo (2026-12-02):
+
+- **Una sala está cerrada solo si no tiene ningún día cargado.** No hay otro motivo de bloqueo: ni falta de meta ni falta de configuración.
+- **El primer día es una bienvenida.** Al guardar el primer valor la sala se abre y el modal pasa a una pantalla de bienvenida:
+  - Título: "¡Bienvenido a tu habitación de {hábito}!" y el valor cargado como **"Tu punto de partida"**.
+  - **Seguimiento** (gráfico de 7 días): una barra sola y el resto vacías, con "sin dato", no como días malos.
+  - **Mejora** (progreso y tendencia): campos vacíos ("—"), con el texto "Cargá {n} días más para ver cómo mejorás" (`n = MIN_DIAS_CURVA − diasCargados`).
+  - Invitación a seguir: chips **"Cargar ayer"** / **"Cargar anteayer"**, que cambian la fecha del modal en el mismo lugar. Cargar días pasados enseguida es la forma más rápida de llenar la curva.
+  - Botón secundario "Ver mi habitación", que cierra el modal.
+- Esa pantalla se muestra mientras `diasCargados < MIN_DIAS_CURVA` (3). Desde ahí el modal es el normal y los campos de mejora tienen valores.
+
+### Cambios en el módulo de datos para que esto funcione
+
+Hoy `guardarRegistro` falla si el hábito no tiene partida y meta. Cambia así:
+
+| Qué | Antes | Ahora |
+|---|---|---|
+| `guardarRegistro` en un hábito sin datos | Lanza "Primero definí tu punto de partida…" | Crea el hábito con `{ puntoDePartida: null, meta: null, registros }` y guarda |
+| Punto de partida | Obligatorio, guardado | Si es `null`, se **deriva**: el valor del día cargado **más viejo**. Si después se cargan días anteriores, la partida se corre sola |
+| Meta | Obligatoria, guardada | Si es `null`, se usa `metaSugerida` del catálogo: Fumar 0, Sueño 8 h, Celular 2 h |
+| `configurarHabito` | Necesario antes de cargar | Opcional: fija partida y/o meta explícitas (onboarding P2.1 o "ajustar meta" en el futuro) |
+| Partida = meta (p. ej. Fumar con primer día 0) | Error | Progreso 1 si el promedio está del lado de la meta, 0 si no. Sin división por cero |
+| Tests | — | Primer registro sin configurar, partida derivada y que se corre, meta sugerida, partida = meta |
+
+Con un solo día el promedio es igual a la partida, así que progreso = 0 y la sala está en **estado 1**. Es coherente con la idea ("así está tu habitación hoy; cambia a medida que vos cambiás") y la bienvenida lo cuenta en positivo: es el punto de partida, no un castigo. Si en la prueba se ve demasiado dura, la alternativa es mostrar estado 2 mientras dure la bienvenida; eso es solo un cambio en `estadoSala`.
 
 ## 6. Seed de demo y usuario nuevo
 
@@ -76,14 +104,14 @@ bloqueada(id)  = !habitos[id].desbloqueada
 
 | Archivo | Cambio |
 |---|---|
-| `app/src/datos/*` | Módulo de la rama + `instancia.ts`, `useHabitos.ts`, `borrarHabito` en `almacen.js` |
-| `app/tests/*` | Tests de la rama + test de `borrarHabito` |
+| `app/src/datos/*` | Módulo de la rama + `instancia.ts`, `useHabitos.ts`, `borrarHabito`; partida derivada y `metaSugerida` (§5b) en `catalogo.js`, `calculo.js`, `almacen.js` |
+| `app/tests/*` | Tests de la rama + `borrarHabito` + casos de §5b |
 | `app/tsconfig.app.json` | `allowJs: true` |
 | `app/src/demo/useSalas.ts` | Usa `useHabitos()`; `bloqueadas` y `estados` derivados; `reiniciar` → `borrarHabito` |
 | `app/src/demo/salas.ts` | Saca `nombre`/`unidad`/`datosIniciales` (vienen del catálogo) |
 | `app/src/demo/Carrusel.tsx`, `SalaIso.tsx` | `estados` por sala |
 | `app/src/App.tsx`, `debug/SelectorEstado.tsx` | Override por sala activa + botón "Datos" |
-| `app/src/demo/datos/ModalDatos.tsx` | Almacén directo, errores, meta en el primer día, cierre al cambiar de estado, 5 chips |
+| `app/src/demo/datos/ModalDatos.tsx` | Almacén directo, errores, pantalla de bienvenida (§5b), cierre al cambiar de estado, 5 chips |
 | `app/src/demo/datos/repositorio.ts`, `useRegistros.ts` | Se borran |
 
 ## Fuera de alcance
@@ -94,4 +122,4 @@ bloqueada(id)  = !habitos[id].desbloqueada
 ## Cómo se prueba
 
 - `npm test` en `app/`: módulo de datos + `borrarHabito`.
-- A mano: `?demo=1` → Fumar en 1, Sueño en 2, Celular en 3. Cargar 2 días en Fumar → el modal se cierra y la sala anima a 2. Recargar → sigue en 2. "Simular usuario nuevo" → candado; primer día con meta → se abre.
+- A mano: `?demo=1` → Fumar en 1, Sueño en 2, Celular en 3. Cargar 2 días en Fumar → el modal se cierra y la sala anima a 2. Recargar → sigue en 2. "Simular usuario nuevo" → candado; cargar el primer día → se abre con la bienvenida y la mejora vacía; cargar "ayer" y "anteayer" → aparecen progreso y tendencia.
