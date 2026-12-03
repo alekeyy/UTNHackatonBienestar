@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Juego } from './Juego'
-import { Entrada } from './ui/Entrada'
+import { Entrada } from './intro/Entrada'
 
 export default function App() {
   const [dentro, setDentro] = useState(false)

@@ -39,7 +39,7 @@ Todo bloque muestra **arriba clara, derecha media, izquierda oscura**. Las plata
 | Maceta | `#ae654b` | `#ae654b` | `#94533d` |
 | Monitor | `#22313a` | `#1b2a32` | `#162229` |
 
-Madera oscura `#9c7c59` y metal `#a9b5c4` reutilizan caras de la tabla. Humo: `#8fa6ad`. Sombra de la persona: `#000000` al 25 %.
+Madera oscura `#9c7c59` y metal `#a9b5c4` reutilizan caras de la tabla. Humo: `#8fa6ad`. Escalones de la intro: `#74a89c` (el menta del botón de volver al pasar el mouse). Violeta de los pensamientos de Sueño y de Morfeo: `#b3a1e6` (derivado). Sombra de la persona: `#000000` al 25 %.
 
 ## Lugares
 

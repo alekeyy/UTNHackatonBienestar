@@ -7,6 +7,7 @@ import type { VistaSala } from './mundo/Mundo'
 import { SALAS } from './mundo/salas'
 import type { Estado, Lugar } from './mundo/salas'
 import { AvisoGuardado } from './ui/AvisoGuardado'
+import { Ayuda } from './intro/Ayuda'
 import { Cita } from './ui/Cita'
 import { Computadora } from './ui/Computadora'
 import { Volver } from './ui/Volver'
@@ -21,6 +22,7 @@ export function Juego() {
   const [foco, setFoco] = useState<Lugar>('gestion') // a dónde mira la cámara
   const [viajando, setViajando] = useState(false)
   const [panel, setPanel] = useState(false)
+  const [ayuda, setAyuda] = useState(true) // al ingresar se da la bienvenida
   const [cerca, setCerca] = useState(false)
   const [cita, setCita] = useState<number | null>(null)
   const [retenida, setRetenida] = useState<{ id: HabitoId; antes: VistaSala } | null>(null) // se muestra como estaba hasta que llega la cámara
@@ -30,7 +32,7 @@ export function Juego() {
   const en = (ms: number, f: () => void) => void timers.current.push(window.setTimeout(f, ms))
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  const bloqueado = viajando || panel
+  const bloqueado = viajando || panel || ayuda
   const salas = Object.fromEntries(SALAS.map(({ id }) => [id, retenida?.id === id
     ? retenida.antes
     : { estado: forzado[id] ?? (habitos[id].estado as Estado), abierta: habitos[id].desbloqueada }])) as Record<HabitoId, VistaSala>
@@ -81,7 +83,7 @@ export function Juego() {
     <div className="juego">
       <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar}
         pildora={!enSala ? 'Usar computadora' : cita === null ? 'Leer cita' : 'Otra cita'}
-        cita={enSala && cita !== null ? <Cita id={enSala} estado={salas[enSala].estado} indice={cita} /> : null} />
+        cita={enSala && cita !== null ? <Cita id={enSala} habito={habitos[enSala]} indice={cita} /> : null} />
 
       <header className="cabecera">
         <h1>{titulo}</h1>
@@ -94,6 +96,8 @@ export function Juego() {
         <span><kbd>E</kbd> {enSala ? 'leer cita' : 'usar computadora'}</span>
       </footer>
 
+      {foco === 'gestion' && !bloqueado && <button className="boton abrir-ayuda" onClick={() => setAyuda(true)}>Ayuda</button>}
+      {ayuda && <Ayuda onCerrar={() => setAyuda(false)} />}
       {panel && <Computadora habitos={habitos} onCerrar={() => setPanel(false)} onIr={ir} onCambio={mostrarCambio} />}
       {debug && enSala && (
         <SelectorEstado estado={salas[enSala].estado} forzado={forzado[enSala] !== undefined}

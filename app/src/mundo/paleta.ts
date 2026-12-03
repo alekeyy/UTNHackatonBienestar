@@ -14,5 +14,5 @@ export const P = {
   torso: '#f2b366', piernas: '#3f5c71', piel: '#f1d3b3',
   // objetos (cara de arriba; las otras dos salen de la luz)
   madera: '#d9b68c', maderaOsc: '#9c7c59', hoja: '#5fa37e', maceta: '#ae654b', cama: '#dce4ea', tela: '#f5f1e8', vela: '#f7e3a1',
-  monitor: '#22313a', metal: '#a9b5c4', humo: '#8fa6ad', sombra: '#000000',
+  monitor: '#22313a', metal: '#a9b5c4', humo: '#8fa6ad', insomnio: '#b3a1e6', escalon: '#74a89c', sombra: '#000000',
 } as const

@@ -14,3 +14,4 @@ export * from './calculo.js';
 export * from './almacen.js';
 export * from './demo.js';
 export * from './recomendaciones.js';
+export * from './citas.js';

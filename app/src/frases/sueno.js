@@ -1,20 +1,23 @@
-// Textos de ejemplo: los definitivos (10 por estado, con fuente si llevan cifras) los escribe el dueño del hábito (spec 13).
+// Citas de Sueño (spec 16). `si` decide si se muestra; `d` sale de datos/citas.js.
+import { num, plural } from '../datos/citas.js';
+
+const consenso = {
+  nombre: 'Consenso AASM y Sleep Research Society, 2015',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/',
+};
+
 export default {
-  frases: {
-    1: [
-      { texto: () => 'Descansar también se aprende. ¿Qué te mantiene con los ojos abiertos?' },
-      { texto: () => 'Probá bajar la luz un rato antes. Un paso chico también cuenta.' },
-      { texto: () => 'Una mala noche no define la semana.' },
-    ],
-    2: [
-      { texto: () => 'Vas por buen camino. ¿Qué te ayudó a descansar esta semana?' },
-      { texto: () => 'Tu habitación está más tranquila. Vos también.' },
-      { texto: () => 'Lo que estás haciendo se nota. Seguí a tu ritmo.' },
-    ],
-    3: [
-      { texto: () => 'Mirá todo lo que recorriste. Este lugar lo armaste vos.' },
-      { texto: () => '¿Cómo arrancás el día cuando dormís bien?' },
-      { texto: () => 'Este descanso es tuyo.' },
-    ],
-  },
+  personaje: 'Morfeo',
+  citas: [
+    { texto: (d) => `Llevás ${plural(d.dias, 'noche anotada', 'noches anotadas')}.` },
+    { si: (d) => d.ganado > 0, texto: (d) => `Pasaste de ${num(d.partida)} h a ${num(d.hoy)} h por noche.` },
+    { si: (d) => d.ganado > 0, texto: (d) => `A este ritmo sumás ${num(d.ganado * 7)} h de sueño por semana.` },
+    { si: (d) => d.ganado > 0, texto: (d) => `En 30 noches serían ${num(d.ganado * 30)} h más de descanso.` },
+    { si: (d) => d.hoy < 7, texto: (d) => `Promediás ${num(d.hoy)} h. De 18 a 60 años se recomiendan 7 o más.`, fuente: consenso },
+    { si: (d) => d.hoy >= 7, texto: (d) => `Promediás ${num(d.hoy)} h, dentro de lo recomendado de 18 a 60 años.`, fuente: consenso },
+    { si: (d) => d.falta > 0, texto: (d) => `Te faltan ${num(d.falta)} h para tu meta. ¿Podés acostarte un poco antes?` },
+    { si: (d) => d.dias >= 3, texto: (d) => `Tu mejor noche reciente fue de ${num(d.mejor)} h. ¿Qué hiciste antes?` },
+    { si: (d) => d.enMeta > 0, texto: (d) => `Noches en la meta entre tus últimos registros: ${d.enMeta}.` },
+    { si: (d) => d.ganado <= 0, texto: (d) => `Hoy promediás ${num(d.hoy)} h. Una mala racha no define el camino.` },
+  ],
 };

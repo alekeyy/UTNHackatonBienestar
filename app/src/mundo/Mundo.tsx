@@ -6,7 +6,7 @@ import { Html, KeyboardControls } from '@react-three/drei'
 import type { Habito, HabitoId } from '../datos/useHabitos'
 import { Camara } from './Camara'
 import { Habitacion } from './Habitacion'
-import { OBJETOS } from './objetos'
+import { COMUNES } from './comunes'
 import { P } from './paleta'
 import { Persona } from './Persona'
 import type { Destino } from './Persona'
@@ -70,7 +70,7 @@ export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, 
 
         <group visible={foco === 'gestion' || lugar === 'gestion'}>
           <Plataforma piso={P.pisoGestion} onPiso={lugar === 'gestion' && !bloqueado ? ir : undefined} />
-          <group position={[COMPUTADORA.pos[0], 0, COMPUTADORA.pos[1]]}>{OBJETOS.computadora()}</group>
+          <group position={[COMPUTADORA.pos[0], 0, COMPUTADORA.pos[1]]}>{COMUNES.computadora()}</group>
         </group>
         {lugar === 'gestion' && presente}
 

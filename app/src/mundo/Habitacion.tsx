@@ -3,12 +3,13 @@ import type { ReactNode, RefObject } from 'react'
 import { Html } from '@react-three/drei'
 import { Color, MeshBasicMaterial } from 'three'
 import { Humo } from './Humo'
-import { OBJETOS } from './objetos'
+import { COMUNES } from './comunes'
+import { CONTENIDO } from './habitaciones'
 import { LADO } from './movimiento'
 import { P } from './paleta'
 import { useColor } from './animacion'
 import { Aparece, Plataforma } from './Plataforma'
-import { ESCALA_LEJOS } from './salas'
+import { ESCALA_LEJOS, PERSONAJE } from './salas'
 import type { Estado, Sala } from './salas'
 
 const PARED = 2.87
@@ -44,6 +45,7 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, ca
   onPiso: (x: number, z: number) => void; children?: ReactNode
 }) {
   const ver = enfocada && abierta
+  const { objetos, Personaje, Efecto } = CONTENIDO[sala.id]
   const piso = useMemo(() => (ver ? tono(sala.piso, estado) : sala.lejos), [ver, sala, estado])
   return (
     <group position={sala.pos} scale={ESCALA_LEJOS}>
@@ -51,14 +53,17 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, ca
 
       <Aparece escala={ver ? 1 : 0} soloY><Paredes sala={sala} estado={estado} /></Aparece>
       {sala.objetos.map((o, i) => (
-        <Aparece key={i} escala={ver ? (o.escala[estado] ?? 0) : 0} pos={o.pos} rotY={o.rotY}>{OBJETOS[o.id]()}</Aparece>
+        <Aparece key={i} escala={ver ? (o.escala[estado] ?? 0) : 0} pos={o.pos} rotY={o.rotY}>{objetos[o.id]()}</Aparece>
       ))}
+
+      <Aparece escala={ver ? 1 : 0} pos={[PERSONAJE.pos[0], 0, PERSONAJE.pos[1]]}><Personaje estado={estado} /></Aparece>
+      <Efecto estado={ver ? estado : 0} />
 
       <Aparece escala={abierta && !enfocada ? 1 : 0}>
         <mesh position={[-0.78, 0.62, 0.78]} material={GRIS}><boxGeometry args={[1.83, 1.25, 1.83]} /></mesh>
         <mesh position={[1.73, 1.15, -0.61]} material={GRIS}><boxGeometry args={[0.78, 2.3, 0.78]} /></mesh>
       </Aparece>
-      <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{OBJETOS.candado()}</Aparece>
+      <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>
       <Humo dimensiones={CAJA} nivel={abierta ? (enfocada ? sala.humo[estado] : 0) : 0.7} />
 
       {rotulo && (

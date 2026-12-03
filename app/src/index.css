@@ -22,11 +22,6 @@ kbd { font: inherit; padding: .2rem .6rem; border: 1px solid var(--borde); borde
 .boton.chico { padding: .4rem .95rem; }
 .boton.enlace { border-color: transparent; padding-inline: .6rem; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 4px; }
 
-/* entrada */
-.entrada { height: 100%; display: grid; place-content: center; justify-items: center; gap: 2.6rem; }
-.entrada h1 { font-size: clamp(2.8rem, 9vw, 4.5rem); font-weight: 500; line-height: 1; }
-.entrada .boton { min-width: 202px; border-color: var(--texto); }
-
 /* juego */
 .juego { position: fixed; inset: 0; animation: aparece .6s ease both; }
 @keyframes aparece { from { opacity: 0; } }
@@ -103,6 +98,7 @@ kbd { font: inherit; padding: .2rem .6rem; border: 1px solid var(--borde); borde
 .chip[aria-pressed='true'] { border-color: var(--acento); background: var(--acento); color: var(--fondo); font-weight: 600; }
 .chip i { position: absolute; top: -2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--torso); border: 2px solid var(--panel); }
 .acciones { display: flex; flex-wrap: wrap; gap: .7rem; }
+.acciones .nota { align-self: center; }
 .resumen { font-size: 1.25rem; }
 .nota { font-size: .9rem; color: var(--texto-suave); }
 .error { color: var(--torso); font-weight: 600; }
