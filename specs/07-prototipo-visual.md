@@ -1,5 +1,7 @@
 # Spec 07 — Prototipo visual: landing + una habitación
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 11, que mandan donde haya contradicción.
+
 Prioridad: **primero que todo**. Timebox: **~2 h**. Objetivo: validar con los ojos el stack, el estilo y la cámara antes de repartir el trabajo.
 
 Contexto: [00-diseno-original](00-diseno-original.md). Este spec reemplaza decisiones previas donde se contradigan (ver § Decisiones).

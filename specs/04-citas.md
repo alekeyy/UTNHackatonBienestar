@@ -1,5 +1,7 @@
 # Spec 04 — Citas con personaje
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 13, que mandan donde haya contradicción.
+
 Prioridad: **P1** (versión mínima). Fuente: [diseño original](00-diseno-original.md) § Citas.
 
 Un personaje generado con IA entrega una **tarjeta** calculada con los datos del usuario.

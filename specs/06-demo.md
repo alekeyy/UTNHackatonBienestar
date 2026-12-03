@@ -1,5 +1,7 @@
 # Spec 06 — Demo (3 minutos)
 
+> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 14, que mandan donde haya contradicción.
+
 Prioridad: seed de datos **P0**. Fuente: [diseño original](00-diseno-original.md) § Demo.
 
 ## Guión
