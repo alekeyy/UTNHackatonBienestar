@@ -13,6 +13,17 @@ export function datosVacios() {
   return { version: VERSION, habitos: {} };
 }
 
+/**
+ * Qué se ve al abrir la app: la intro solo para quien llega por primera vez y sin datos;
+ * quien ya tiene hábitos entra directo con un saludo.
+ * @param {boolean} introVista  @param {{configurado: boolean}[]} habitos  resultado de `almacen.resumen()`
+ * @returns {'intro' | 'saludo' | 'directo'}
+ */
+export function queVerAlEntrar(introVista, habitos) {
+  if (habitos.some((h) => h.configurado)) return 'saludo';
+  return introVista ? 'directo' : 'intro';
+}
+
 /** Storage en memoria para tests o cuando localStorage no está disponible. */
 export function crearStorageEnMemoria() {
   const m = new Map();

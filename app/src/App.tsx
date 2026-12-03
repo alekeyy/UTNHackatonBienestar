@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Juego } from './Juego'
 import { Entrada } from './intro/Entrada'
 import { almacen } from './datos/instancia'
+import { queVerAlEntrar } from './datos/index.js'
 import { musica } from './musica/motor'
 import { crearPreferenciaSilencio } from './musica/silencio.js'
 import { Silencio } from './ui/Silencio'
@@ -9,10 +10,11 @@ import { Silencio } from './ui/Silencio'
 const preferencia = crearPreferenciaSilencio()
 const estaEscribiendo = (e: KeyboardEvent) => e.target instanceof HTMLElement && (e.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName))
 
-// La intro y la bienvenida (Ayuda) se ven solo en la primera entrada; después se entra directo.
+// La intro y la Ayuda se ven solo en la primera entrada sin datos. Con hábitos cargados se entra directo, con un saludo.
 export default function App() {
-  const [primeraVez] = useState(() => !almacen.introVista())
-  const [dentro, setDentro] = useState(!primeraVez)
+  const [entrada] = useState(() => queVerAlEntrar(almacen.introVista(), almacen.resumen()))
+  const [dentro, setDentro] = useState(entrada !== 'intro')
+  useEffect(() => { if (entrada === 'saludo' && !almacen.introVista()) almacen.marcarIntroVista() }, [entrada]) // reiniciar los hábitos no la vuelve a mostrar
   const [silenciada, setSilenciada] = useState(() => preferencia.estaSilenciada())
 
   const alternarSilencio = useCallback(() => {
@@ -45,7 +47,7 @@ export default function App() {
   return (
     <>
       {dentro
-        ? <Juego ayudaInicial={primeraVez} />
+        ? <Juego ayudaInicial={entrada === 'intro'} saludo={entrada === 'saludo'} />
         : <Entrada onIngresar={() => { almacen.marcarIntroVista(); setDentro(true) }} />}
       <Silencio silenciada={silenciada} onCambiar={alternarSilencio} />
     </>
