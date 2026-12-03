@@ -125,9 +125,9 @@ kbd { font: inherit; padding: .2rem .6rem; border: 1px solid var(--borde); borde
   .rotulo { font-size: .75rem; }
 
   .cita-marco { inset: 0 auto auto 0 !important; transform: none !important; } /* drei la pega al personaje con estilos en línea */
-  .cita { top: 7rem; bottom: auto; left: 1rem; width: calc(100vw - 2rem); padding: 1rem 1.2rem; }
+  .cita { top: 7rem; bottom: auto; left: 1rem; width: calc(100vw - 2rem); padding: .7rem 1rem; line-height: 1.2; }
   .cita::after { content: none; }
-  .cita p { margin-top: .3rem; font-size: 1.1rem; }
+  .cita p { margin-top: .3rem; font-size: 1.1rem; line-height: 1.2; }
   .cita a { margin-top: .4rem; }
 
   .panel { width: calc(100vw - 1rem); max-width: 700px; max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); overscroll-behavior: contain; }
@@ -142,8 +142,8 @@ kbd { font: inherit; padding: .2rem .6rem; border: 1px solid var(--borde); borde
   .contador span { flex: 1 1 4rem; min-width: 0; }
 }
 @media (max-height: 480px) { /* acostado: la cita no puede tapar la habitación */
-  .cita { top: 3.2rem; left: calc(100vw - 17rem); width: 16rem; max-height: calc(100dvh - 10.5rem); overflow: auto; padding: .7rem 1rem; line-height: 1.2; }
-  .cita p { font-size: 1rem; line-height: 1.2; }
+  .cita { top: 3.2rem; left: calc(100vw - 17rem); width: 16rem; max-height: calc(100dvh - 10.5rem); overflow: auto; }
+  .cita p { font-size: 1rem; }
   .tarjeta { min-height: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
