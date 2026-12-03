@@ -108,7 +108,7 @@ Moverse: `WASD` o flechas, o clic en el piso.
 
 **Las specs viven en la rama `main`**, carpeta [`specs/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs). Las implementadas pasan a [`specs/done/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs/done).
 
-**Qué spec manda:** una spec más nueva manda sobre las anteriores donde se contradigan. En concreto: la 15 manda sobre las 10 a 14; las 10 a 14 mandan sobre las 00 a 09; entre las 00 a 09 manda el diseño original (00). Las implementadas (16 a 27) dicen al final qué cambian de las anteriores.
+**Qué spec manda:** una spec más nueva manda sobre las anteriores donde se contradigan. En concreto: la 15 manda sobre las 10 a 14; las 10 a 14 mandan sobre las 00 a 09; entre las 00 a 09 manda el diseño original (00). Las implementadas (16 a 27) dicen qué cambian de las anteriores.
 
 **Para empezar:** [10](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md) (cambios acordados), [14](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md) (plan) y [15](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md) (cómo se navega hoy).
 
@@ -118,6 +118,13 @@ Moverse: `WASD` o flechas, o clic en el piso.
 
 | Spec | Qué hace | PR |
 |---|---|---|
+| [01 Módulo de datos](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/01-modulo-datos.md) | Formato de datos, `localStorage`, estado, progreso y tendencia | — |
+| [03 Habitaciones](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/03-habitaciones.md) | Tres habitaciones con 3 estados visuales | — |
+| [06 Demo](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/06-demo.md) | Datos precargados con `?demo=1`. El guion de esa spec es viejo | — |
+| [09 Persistencia y estado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/09-persistencia-y-estado.md) | Estado 1/2/3 derivado de los datos | — |
+| [11 Entrada y mundo](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/11-entrada-y-mundo.md) | Mundo isométrico, controles, cámara | — |
+| [12 Computadora y datos](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/12-computadora-y-datos.md) | Declaración, carga, reinicio | — |
+| [13 Personajes y citas](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/13-personajes-y-citas.md) | Un personaje por habitación y 10 citas. El cuadro sigue en la 19 y las fuentes en la 30 | — |
 | [15 Navegación y recomendaciones](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md) | Viaje desde la computadora, objetivos recomendados, botón de volver. Manda sobre 10 a 14 | — |
 | [16 Contenido de habitaciones](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/16-contenido-de-habitaciones.md) | Personajes, 10 citas por habitación, efectos. Pendientes: guitarra, ventana de Fumar, luz que parpadea en Sueño | — |
 | [17 Intro y ayuda](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/17-intro-y-ayuda.md) | Intro de cuatro pantallas y Ayuda de la sala de gestión | — |
@@ -125,12 +132,11 @@ Moverse: `WASD` o flechas, o clic en el piso.
 | [20 Viaje por clic](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/20-viaje-por-clic.md) | Clic en una habitación abierta para viajar a ella | #4 |
 | [21 Día cargado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/21-dia-cargado-y-navegacion.md) | La computadora muestra el día ya cargado y permite modificarlo | #5 |
 | [25 Intro solo al entrar](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/25-intro-solo-al-entrar.md) | La intro y la Ayuda solo en la primera entrada | #7 |
-| [26 Música por estado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/26-musica-por-estado.md) | Loop de piano que sigue el estado, con botón de silencio | #8 |
-| [27 Entrar caminando](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/27-entrar-caminando.md) | Entrar y volver caminando, con resalte y fundido. Reemplaza "solo por clic" de la 20 | #9 |
+| [26 Música por estado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/26-musica-por-estado.md) | Loop de piano que sigue el estado, con botón de silencio | #8 |
+| [27 Entrar caminando](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/27-entrar-caminando.md) | Entrar y volver caminando, con resalte y fundido. Reemplaza "solo por clic" de la 20 | #9 |
+| [28 Limpieza de specs](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/28-limpieza-de-specs.md) | Borra las specs 02, 04, 07, 08 y PRIORIDADES | — |
 
-26 y 27 están implementadas pero todavía no se movieron a `done/`.
-
-### Borradores (sin implementar)
+### Sin implementar
 
 | Spec | Tema | Prioridad |
 |---|---|---|
@@ -141,26 +147,16 @@ Moverse: `WASD` o flechas, o clic en el piso.
 | [22 Paleta por estado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/22-paleta-por-estado.md) | Más diferencia de color entre estados | P1 |
 | [23 Camino entre estados](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/23-camino-entre-estados.md) | Regla de objetos por estado en cada habitación | P1 |
 | [24 Diagrama de arquitectura](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/24-diagrama-arquitectura.md) | Diagrama Mermaid en este README | P2 |
+| [29 Versión móvil](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/29-version-movil.md) | Que todo entre en un teléfono. Lista para implementar | P0 |
+| [30 Fuentes de las citas](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/30-fuentes-de-las-citas.md) | Fuente para las citas que no la tienen. Viene de la 13 | P1 |
 
 ### Base del diseño
 
 | Spec | Contenido |
 |---|---|
-| [PRIORIDADES](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/PRIORIDADES.md) | Backlog P0/P1/P2 y orden de corte |
 | [00 Diseño original](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/00-diseno-original.md) | Diseño acordado en la sesión de grill |
-| [01 Módulo de datos](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/01-modulo-datos.md) | Formato de datos, `localStorage`, estado, progreso y tendencia |
-| [02 Flujo de pantallas](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/02-flujo-pantallas.md) | Onboarding, pasillo, habitación, carga de días |
-| [03 Habitaciones](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/03-habitaciones.md) | Contrato de habitación, 3 estados visuales |
-| [04 Citas](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/04-citas.md) | Personaje, tarjetas con conversiones y fuentes |
 | [05 Retención](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/05-retencion.md) | Trofeo, galería, sin rachas |
-| [06 Demo](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/06-demo.md) | Guion de 3 min y datos precargados |
-| [07 Prototipo visual](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/07-prototipo-visual.md) | Landing y transición de estados |
-| [08 Diseño isométrico](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/08-diseno-isometrico.md) | Habitaciones isométricas, candado, humo |
-| [09 Persistencia y estado](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/09-persistencia-y-estado.md) | Estado 1/2/3 derivado de los datos |
 | [10 Cambios del grill](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md) | **Bene Stare: cambios acordados** (manda sobre 00 a 09) |
-| [11 Entrada y mundo](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/11-entrada-y-mundo.md) | Mundo isométrico, controles, cámara |
-| [12 Computadora y datos](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/12-computadora-y-datos.md) | Declaración, carga, reinicio |
-| [13 Personajes y cuadro](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/13-personajes-y-cuadro.md) | Personajes, frases, cuadro de monitoreo |
 | [14 Plan de implementación](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo |
 
 Lo marcado como *propuesta* en una spec (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
