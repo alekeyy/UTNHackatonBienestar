@@ -18,7 +18,15 @@ const VIAJE = 1100 // ms de cámara
 const TRANSICION = 2000 // ms mirando cómo cambia la habitación
 const debug = new URLSearchParams(location.search).get('debug') === '1'
 
-export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
+const SALUDO = 3200 // ms que se ve el saludo de vuelta (igual que su animación en index.css)
+
+export function Juego({ ayudaInicial, saludo: saludoInicial }: { ayudaInicial: boolean; saludo: boolean }) {
+  const [saludo, setSaludo] = useState(saludoInicial)
+  useEffect(() => {
+    if (!saludo) return
+    const t = window.setTimeout(() => setSaludo(false), SALUDO)
+    return () => clearTimeout(t)
+  }, [saludo])
   const habitos = useHabitos()
   const [lugar, setLugar] = useState<Lugar>('gestion') // dónde está la persona
   const [foco, setFoco] = useState<Lugar>('gestion') // a dónde mira la cámara
@@ -100,6 +108,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
         {enSala && <Volver a="Sala de gestión" tecla="Esc" onClick={() => { if (!bloqueado) ir('gestion') }} />}
         {!panel && <AvisoGuardado />}
       </header>
+      {saludo && <p className="saludo" role="status">¡Te veo de vuelta! Vayamos a por esos hábitos.</p>}
       {foco !== 'gestion' && <p className="insignia">{salas[foco].abierta ? `Estado ${salas[foco].estado} de 3` : 'Cerrada'}</p>}
       <footer className="ayuda">
         <span><kbd>W A S D</kbd> o clic: moverte</span>

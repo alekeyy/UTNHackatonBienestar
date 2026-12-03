@@ -8,6 +8,7 @@ import {
   ErrorDeDatos,
   sumarDias,
   deFechaISO,
+  queVerAlEntrar,
 } from '../src/datos/index.js';
 
 const HOY = '2026-12-02';
@@ -305,4 +306,13 @@ test('datos de antes del campo nuevo se leen como intro no vista, sin copia de r
   storage.setItem(CLAVE_STORAGE, viejo);
   assert.equal(nuevo(storage).introVista(), false);
   assert.equal(storage.getItem(CLAVE_RESPALDO), null);
+});
+
+test('queVerAlEntrar: intro solo la primera vez y sin datos; con datos, saludo', () => {
+  const sin = [{ configurado: false }, { configurado: false }];
+  const con = [{ configurado: false }, { configurado: true }];
+  assert.equal(queVerAlEntrar(false, sin), 'intro');
+  assert.equal(queVerAlEntrar(true, sin), 'directo');
+  assert.equal(queVerAlEntrar(false, con), 'saludo'); // p. ej. ?demo=1 en un navegador nuevo
+  assert.equal(queVerAlEntrar(true, con), 'saludo');
 });
