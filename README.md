@@ -4,7 +4,7 @@ Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la ha
 
 **Las specs viven en la rama `main`** (fuente de verdad, en [`specs/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs)). Este repo no las tiene.
 
-**Empezá por [10-cambios-grill-2026-12-02.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
+**Empezá por [10-cambios-grill-2026-12-02.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
 
 Glosario en [`CONTEXT.md`](CONTEXT.md).
 
@@ -26,6 +26,10 @@ Glosario en [`CONTEXT.md`](CONTEXT.md).
 | [12-computadora-y-datos.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/12-computadora-y-datos.md) | Declaración, carga, reinicio, localStorage | P0 |
 | [13-personajes-y-cuadro.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/13-personajes-y-cuadro.md) | Personajes, frases, cuadro de monitoreo | P1 |
 | [14-plan-implementacion.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo | — |
-| [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado |
+| [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado, en [done/](specs/done/) |
 
 Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
+
+## Specs terminadas
+
+Las specs ya implementadas están en [specs/done/](specs/done/): [15](specs/done/15-navegacion-y-recomendaciones.md), [16](specs/done/16-contenido-de-habitaciones.md), [17](specs/done/17-intro-y-ayuda.md) y [18](specs/done/18-habitaciones-desacopladas.md).
