@@ -1,7 +1,6 @@
-# Spec 21 — Día ya cargado en la computadora — PROPUESTA REFINADA
+# Spec 21 — Día ya cargado en la computadora — IMPLEMENTADA
 
-> **Propuesta refinada, pendiente de OK del equipo.** No implementar hasta aprobarla.
-> Alcance: solo la parte 1. La navegación con bloque isométrico queda fuera por ahora (ver "Fuera de alcance").
+> **Estado: implementada** (PR #5, parte 1). La navegación con bloque isométrico queda fuera de alcance (ver "Fuera de alcance").
 
 Prioridad: **P1** (mejora la demo: se ve el estado del día antes de volver a cargarlo).
 
