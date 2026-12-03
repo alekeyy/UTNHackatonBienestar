@@ -18,7 +18,7 @@ Abrí en el navegador la dirección que aparece en la terminal (normalmente <htt
 
 ## Por dónde empezar con las specs
 
-**Las specs viven en la rama `main`** (fuente de verdad, en [`specs/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs)). Este repo no las tiene.
+**Las specs viven en la rama `main`** (fuente de verdad, en [`specs/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs)).
 
 **Empezá por [10-cambios-grill-2026-12-02.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
 
@@ -48,4 +48,4 @@ Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el
 
 ## Specs terminadas
 
-Las specs ya implementadas están en [specs/done/](specs/done/): [15](specs/done/15-navegacion-y-recomendaciones.md), [16](specs/done/16-contenido-de-habitaciones.md), [17](specs/done/17-intro-y-ayuda.md), [18](specs/done/18-habitaciones-desacopladas.md) y [20](specs/done/20-viaje-por-clic.md).
+Las specs ya implementadas están en [specs/done/](specs/done/): [15](specs/done/15-navegacion-y-recomendaciones.md), [16](specs/done/16-contenido-de-habitaciones.md), [17](specs/done/17-intro-y-ayuda.md), [18](specs/done/18-habitaciones-desacopladas.md), [20](specs/done/20-viaje-por-clic.md), [21](specs/done/21-dia-cargado-y-navegacion.md) y [25](specs/done/25-intro-solo-al-entrar.md).
