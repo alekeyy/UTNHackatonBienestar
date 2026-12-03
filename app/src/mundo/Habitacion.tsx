@@ -1,13 +1,16 @@
-import { useMemo } from 'react'
-import type { ReactNode, RefObject } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import type { Dispatch, ReactNode, RefObject, SetStateAction } from 'react'
+import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { Color, MeshBasicMaterial } from 'three'
+import type { Group } from 'three'
+import type { HabitoId } from '../datos/useHabitos'
 import { Humo } from './Humo'
 import { COMUNES } from './comunes'
 import { CONTENIDO } from './habitaciones'
 import { LADO } from './movimiento'
 import { P } from './paleta'
-import { useColor } from './animacion'
+import { amortiguar, useColor } from './animacion'
 import { Aparece, Plataforma } from './Plataforma'
 import { ESCALA_LEJOS, PERSONAJE } from './salas'
 import type { Estado, Sala } from './salas'
@@ -15,6 +18,8 @@ import type { Estado, Sala } from './salas'
 const PARED = 2.87
 const M = LADO / 2
 const CAJA = { ancho: LADO, alto: PARED, profundidad: LADO }
+const SUBIDA = 0.35 // m locales que sube una habitación resaltada (spec 27)
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Estado 1 oscuro y apagado, estado 3 claro y vivo, mismo matiz: se distinguen también en escala de grises.
 const tono = (hex: string, e: Estado) => {
@@ -38,18 +43,48 @@ function Paredes({ sala, estado }: { sala: Sala; estado: Estado }) {
   )
 }
 
+// Zona de clic en la posición de reposo: no sube con la losa, así el mouse no pierde la habitación al resaltarse.
+function ZonaEntrada({ id, onElegir, setSobre }: {
+  id: HabitoId; onElegir: () => void; setSobre: Dispatch<SetStateAction<HabitoId | null>>
+}) {
+  useEffect(() => () => { setSobre((s) => (s === id ? null : s)); document.body.style.cursor = '' }, [id, setSobre])
+  return (
+    <mesh position={[0, -0.445, 0]}
+      onClick={(e) => { if (e.delta > 6) return; e.stopPropagation(); onElegir() }}
+      onPointerOver={() => { document.body.style.cursor = 'pointer'; setSobre(id) }}
+      onPointerOut={() => { document.body.style.cursor = ''; setSobre(null) }}>
+      <boxGeometry args={[LADO, 0.89, LADO]} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+    </mesh>
+  )
+}
+
 // Una habitación: a lo lejos es una losa apagada con dos bloques; enfocada levanta las paredes y sus objetos.
-export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, capa, onPiso, onElegir, children }: {
-  sala: Sala; nombre: string; estado: Estado; abierta: boolean; enfocada: boolean; rotulo: boolean
+// Spec 27: resaltada (cerca o con el mouse encima) cambia de color y sube; onElegir solo existe si se puede elegir.
+export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada, rotulo, capa, onPiso, onElegir, onSobre, children }: {
+  sala: Sala; nombre: string; estado: Estado; abierta: boolean; enfocada: boolean; resaltada: boolean; rotulo: boolean
   capa: RefObject<HTMLDivElement>
-  onPiso: (x: number, z: number) => void; onElegir?: () => void; children?: ReactNode
+  onPiso: (x: number, z: number) => void; onElegir?: () => void; onSobre: Dispatch<SetStateAction<HabitoId | null>>; children?: ReactNode
 }) {
   const ver = enfocada && abierta
   const { objetos, Personaje, Efecto } = CONTENIDO[sala.id]
-  const piso = useMemo(() => (ver ? tono(sala.piso, estado) : sala.lejos), [ver, sala, estado])
+  const piso = useMemo(() => (ver || resaltada ? tono(sala.piso, estado) : sala.lejos), [ver, resaltada, sala, estado])
+  const subir = useRef<Group>(null)
+  const altura = useRef(0)
+  useFrame((_, dt) => {
+    altura.current = amortiguar(altura.current, resaltada && !quieto ? SUBIDA : 0, dt)
+    subir.current?.position.setY(altura.current)
+  })
   return (
     <group position={sala.pos} scale={ESCALA_LEJOS}>
-      <Plataforma piso={piso} lejos={!enfocada} onPiso={ver ? onPiso : undefined} onElegir={onElegir} />
+      <group ref={subir}>
+        <Plataforma piso={piso} lejos={!enfocada} resaltada={resaltada} onPiso={ver ? onPiso : undefined} />
+        <Aparece escala={abierta && !enfocada ? 1 : 0}>
+          <mesh position={[-0.78, 0.62, 0.78]} material={GRIS}><boxGeometry args={[1.83, 1.25, 1.83]} /></mesh>
+          <mesh position={[1.73, 1.15, -0.61]} material={GRIS}><boxGeometry args={[0.78, 2.3, 0.78]} /></mesh>
+        </Aparece>
+      </group>
+      {onElegir && <ZonaEntrada id={sala.id} onElegir={onElegir} setSobre={onSobre} />}
 
       <Aparece escala={ver ? 1 : 0} soloY><Paredes sala={sala} estado={estado} /></Aparece>
       {sala.objetos.map((o, i) => (
@@ -59,10 +94,6 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, ca
       <Aparece escala={ver ? 1 : 0} pos={[PERSONAJE.pos[0], 0, PERSONAJE.pos[1]]}><Personaje estado={estado} /></Aparece>
       <Efecto estado={ver ? estado : 0} />
 
-      <Aparece escala={abierta && !enfocada ? 1 : 0}>
-        <mesh position={[-0.78, 0.62, 0.78]} material={GRIS}><boxGeometry args={[1.83, 1.25, 1.83]} /></mesh>
-        <mesh position={[1.73, 1.15, -0.61]} material={GRIS}><boxGeometry args={[0.78, 2.3, 0.78]} /></mesh>
-      </Aparece>
       <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>
       <Humo dimensiones={CAJA} nivel={abierta ? (enfocada ? sala.humo[estado] : 0) : 0.7} />
 

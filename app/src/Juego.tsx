@@ -100,6 +100,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
       <footer className="ayuda">
         <span><kbd>W A S D</kbd> o clic: moverte</span>
         <span><kbd>E</kbd> {enSala ? 'leer cita' : 'usar computadora'}</span>
+        {lugar === 'gestion' && foco === 'gestion' && Object.values(salas).some((s) => s.abierta) && <span>acercate a una habitación para entrar</span>}
       </footer>
 
       {foco === 'gestion' && !bloqueado && <button className="boton abrir-ayuda" onClick={() => setAyuda(true)}>Ayuda</button>}

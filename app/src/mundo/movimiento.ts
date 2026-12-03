@@ -29,3 +29,24 @@ export function mover(x: number, z: number, dx: number, dz: number, obs: Obstacu
 // Spec 20: solo desde la sala de gestión se elige una habitación abierta, y no con un pop-up o un viaje en curso.
 export const puedeElegirHabitacion = ({ abierta, lugar, bloqueado }: { abierta: boolean; lugar: Lugar; bloqueado: boolean }) =>
   abierta && lugar === 'gestion' && !bloqueado
+
+// Spec 27: al acercarse a una habitación se resalta; al llegar a su punto de entrada, viaja.
+export const ALCANCE_RESALTE = 1.2 // m
+export const ALCANCE_LLEGAR = 0.45 // m
+export interface ZonaEntrada<T> { id: T; x: number; z: number }
+export interface Cercania<T> { id: T; llego: boolean }
+
+/** Borde caminable más cercano a una posición de habitación: la esquina, o la mitad de un borde. */
+export const puntoDeEntrada = (x: number, z: number): [number, number] => [recortar(x), recortar(z)]
+
+/** La zona más cercana dentro del alcance de resalte, o null. `llego`: ya está en el punto de entrada. */
+export function zonaCercana<T>(x: number, z: number, zonas: ZonaEntrada<T>[]): Cercania<T> | null {
+  let mejor: ZonaEntrada<T> | null = null
+  let distancia = ALCANCE_RESALTE
+  for (const zona of zonas) {
+    const d = Math.hypot(x - zona.x, z - zona.z)
+    if (d < distancia) { distancia = d; mejor = zona }
+  }
+  if (!mejor) return null
+  return { id: mejor.id, llego: distancia < ALCANCE_LLEGAR }
+}

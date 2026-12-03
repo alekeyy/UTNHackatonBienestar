@@ -1,4 +1,5 @@
-import type { Obstaculo } from './movimiento'
+import { puntoDeEntrada } from './movimiento.ts'
+import type { Obstaculo, ZonaEntrada } from './movimiento.ts'
 import { SALA as celular } from './habitaciones/celular/sala.ts'
 import { SALA as fumar } from './habitaciones/fumar/sala.ts'
 import { SALA as sueno } from './habitaciones/sueno/sala.ts'
@@ -11,6 +12,12 @@ export const ESCALA_LEJOS = 0.426
 export const SALAS: Sala[] = [fumar, celular, sueno]
 
 export const salaDe = (id: HabitoId) => SALAS.find((s) => s.id === id)!
+
+// Spec 27: punto donde la persona llega para entrar a cada habitación, sobre el borde de la sala de gestión.
+export const ZONAS: ZonaEntrada<HabitoId>[] = SALAS.map((s) => {
+  const [x, z] = puntoDeEntrada(s.pos[0], s.pos[2])
+  return { id: s.id, x, z }
+})
 
 // Con qué se interactúa en cada lugar. `punto`: dónde se para la persona. `alto`: altura del cartel.
 export interface Interactivo { pos: [number, number]; punto: [number, number]; alcance: number; alto: number }

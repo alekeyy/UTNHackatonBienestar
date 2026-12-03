@@ -3,9 +3,10 @@ import type { RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useKeyboardControls } from '@react-three/drei'
 import type { Group } from 'three'
+import type { HabitoId } from '../datos/useHabitos'
 import { Caja } from './formas'
-import { direccion, mover } from './movimiento'
-import type { Obstaculo } from './movimiento'
+import { direccion, mover, zonaCercana } from './movimiento'
+import type { Cercania, Obstaculo, ZonaEntrada } from './movimiento'
 import { P } from './paleta'
 import type { Interactivo } from './salas'
 
@@ -13,9 +14,10 @@ export interface Destino { x: number; z: number; usar: boolean } // usar: al lle
 const VELOCIDAD = 3.2 // m/s
 
 // Persona minimalista: torso y cabeza cúbicos, dos piernas. No gira: es simétrica, como en la maqueta.
-export function Persona({ inicio, obstaculos, objeto, bloqueado, destinoRef, onCerca, onUsar }: {
+export function Persona({ inicio, obstaculos, objeto, bloqueado, destinoRef, onCerca, onUsar, zonas = [], onZona }: {
   inicio: [number, number]; obstaculos: Obstaculo[]; objeto: Interactivo; bloqueado: boolean
   destinoRef: RefObject<Destino | null>; onCerca: (c: boolean) => void; onUsar: () => void
+  zonas?: ZonaEntrada<HabitoId>[]; onZona?: (z: Cercania<HabitoId> | null) => void // spec 27
 }) {
   const [, teclas] = useKeyboardControls()
   const raiz = useRef<Group>(null)
@@ -24,7 +26,10 @@ export function Persona({ inicio, obstaculos, objeto, bloqueado, destinoRef, onC
   const pos = useRef<[number, number]>([...inicio])
   const fase = useRef(0)
   const cerca = useRef(false)
-  useEffect(() => () => { destinoRef.current = null; onCerca(false) }, [destinoRef, onCerca]) // al irse de la habitación
+  const zona = useRef<Cercania<HabitoId> | null>(null)
+  const alZona = useRef(onZona)
+  useEffect(() => { alZona.current = onZona }, [onZona])
+  useEffect(() => () => { destinoRef.current = null; onCerca(false); alZona.current?.(null) }, [destinoRef, onCerca]) // al irse de la habitación
 
   useFrame((_, dt) => {
     dt = Math.min(dt, 0.05)
@@ -50,6 +55,9 @@ export function Persona({ inicio, obstaculos, objeto, bloqueado, destinoRef, onC
 
     const c = Math.hypot(pos.current[0] - objeto.pos[0], pos.current[1] - objeto.pos[1]) < objeto.alcance
     if (c !== cerca.current) { cerca.current = c; onCerca(c) }
+
+    const z = zonaCercana(pos.current[0], pos.current[1], zonas)
+    if (z?.id !== zona.current?.id || z?.llego !== zona.current?.llego) { zona.current = z; alZona.current?.(z) }
 
     // llegó, o quedó trabado contra un objeto
     // shortcut: línea recta sin pathfinding, alcanza con una habitación de pocos muebles

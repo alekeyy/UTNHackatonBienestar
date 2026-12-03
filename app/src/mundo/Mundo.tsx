@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
@@ -9,10 +9,11 @@ import { Habitacion } from './Habitacion'
 import { COMUNES } from './comunes'
 import { P } from './paleta'
 import { puedeElegirHabitacion } from './movimiento'
+import type { Cercania } from './movimiento'
 import { Persona } from './Persona'
 import type { Destino } from './Persona'
 import { Plataforma } from './Plataforma'
-import { COMPUTADORA, SALAS, interactivo, obstaculos } from './salas'
+import { COMPUTADORA, SALAS, ZONAS, interactivo, obstaculos } from './salas'
 import type { Estado, Lugar } from './salas'
 
 const TECLAS = [
@@ -35,6 +36,11 @@ export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, 
   // capa propia para rótulos y carteles: en el contenedor del Canvas, drei pierde nodos al conectar los eventos
   const capa = useRef<HTMLDivElement>(null!)
   const objeto = interactivo(lugar)
+  const [sobre, setSobre] = useState<HabitoId | null>(null) // habitación con el mouse encima (spec 27)
+  const [zonaCerca, setZonaCerca] = useState<Cercania<HabitoId> | null>(null) // habitación a la que la persona se acerca
+  const elegible = (id: HabitoId) => puedeElegirHabitacion({ abierta: salas[id].abierta, lugar, bloqueado })
+  // llegar al punto de entrada viaja, si la habitación se puede elegir; acercarse solo resalta
+  const alZona = (z: Cercania<HabitoId> | null) => { setZonaCerca(z); if (z?.llego && elegible(z.id)) onElegir(z.id) }
   const ir = (x: number, z: number) => { destino.current = { x, z, usar: false } }
   const usar = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()
@@ -46,7 +52,8 @@ export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, 
   const presente = (
     <>
       <Persona key={lugar} inicio={lugar === 'gestion' ? [0.2, 0.9] : [1.2, 1.3]} obstaculos={obstaculos(lugar, estado)} objeto={objeto}
-        bloqueado={bloqueado} destinoRef={destino} onCerca={onCerca} onUsar={onUsar} />
+        bloqueado={bloqueado} destinoRef={destino} onCerca={onCerca} onUsar={onUsar}
+        zonas={lugar === 'gestion' ? ZONAS : []} onZona={alZona} />
       {/* zona de clic del objeto, más generosa que su dibujo */}
       <mesh position={[objeto.pos[0], 0.8, objeto.pos[1]]} onClick={usar} onPointerOver={cursor('pointer')} onPointerOut={cursor('')}>
         <boxGeometry args={lugar === 'gestion' ? [1.7, 1.6, 1.7] : [0.8, 1.7, 0.8]} />
@@ -77,8 +84,9 @@ export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, 
 
         {SALAS.map((s) => (
           <Habitacion key={s.id} sala={s} nombre={habitos[s.id].nombre} estado={salas[s.id].estado} abierta={salas[s.id].abierta}
-            enfocada={foco === s.id} capa={capa} rotulo={foco === 'gestion' && lugar === 'gestion'} onPiso={ir}
-            onElegir={puedeElegirHabitacion({ abierta: salas[s.id].abierta, lugar, bloqueado }) ? () => onElegir(s.id) : undefined}>
+            enfocada={foco === s.id} resaltada={elegible(s.id) && (zonaCerca?.id === s.id || sobre === s.id)}
+            capa={capa} rotulo={foco === 'gestion' && lugar === 'gestion'} onPiso={ir} onSobre={setSobre}
+            onElegir={elegible(s.id) ? () => onElegir(s.id) : undefined}>
             {lugar === s.id && presente}
           </Habitacion>
         ))}
