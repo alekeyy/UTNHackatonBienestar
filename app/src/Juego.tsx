@@ -11,6 +11,8 @@ import { Ayuda } from './intro/Ayuda'
 import { Cita } from './ui/Cita'
 import { Computadora } from './ui/Computadora'
 import { Volver } from './ui/Volver'
+import { musica } from './musica/motor'
+import { estadoMusical } from './musica/patrones.js'
 
 const VIAJE = 1100 // ms de cámara
 const TRANSICION = 2000 // ms mirando cómo cambia la habitación
@@ -36,6 +38,10 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
   const salas = Object.fromEntries(SALAS.map(({ id }) => [id, retenida?.id === id
     ? retenida.antes
     : { estado: forzado[id] ?? (habitos[id].estado as Estado), abierta: habitos[id].desbloqueada }])) as Record<HabitoId, VistaSala>
+
+  // La música sigue a la habitación que se ve: con la retenida, cambia recién cuando cambia la habitación.
+  const estadoDeLaMusica = estadoMusical(foco, foco === 'gestion' ? undefined : salas[foco]) as Estado
+  useEffect(() => musica.cambiarEstado(estadoDeLaMusica), [estadoDeLaMusica])
 
   const onCerca = useCallback((c: boolean) => { setCerca(c); if (!c) setCita(null) }, [])
 
