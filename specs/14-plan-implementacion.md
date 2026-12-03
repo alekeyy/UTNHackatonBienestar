@@ -1,6 +1,6 @@
 # Spec 14 — Plan de implementación
 
-Reemplaza el orden de [PRIORIDADES](PRIORIDADES.md).
+Reemplaza el orden de PRIORIDADES (borrada, spec 28).
 
 | # | Tarea | Prioridad | Depende de | Spec |
 |---|---|---|---|---|

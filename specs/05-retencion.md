@@ -26,3 +26,6 @@ Tesis: que el usuario siga cargando datos **después** de lograr su meta, para s
 - Polvo en la habitación por falta de carga.
 - Alertas de recaída a través del personaje, con acompañamiento profesional.
 - Cuentas para no depender del navegador.
+- Sumar hábitos fuera de los tres del catálogo (venía de PRIORIDADES).
+- Citas con actividades alternativas, como «con ese tiempo podrías haber leído N libros» (venía de la 04).
+- Modelos 3D hechos en Blender en lugar de bloques (venía de la 08).

@@ -30,7 +30,7 @@ Decisiones del 2026-12-02, posteriores a las specs 10 a 14. **Manda sobre ellas 
 
 - Botón de volver: bloque isométrico de tres caras con flecha sobre el eje de 30°; sube al pasar el mouse y baja al apretar. Versión chica dentro de la computadora.
 - Contador: − y + (mantener apretado repite) o escribir. Se usa para promedio, objetivo y carga diaria.
-- Colores: [`../PALETA.md`](../PALETA.md).
+- Colores: [`../PALETA.md`](../../PALETA.md).
 
 ## Pendiente
 

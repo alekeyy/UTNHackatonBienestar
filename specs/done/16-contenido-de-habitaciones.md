@@ -4,7 +4,7 @@ Estado: personajes, citas (10 por habitación) y efectos **implementados**. Vent
 
 Precio del cigarrillo acordado: **US$7 el atado de 20** (reemplaza la referencia en pesos de la sección 3).
 
-Usa los términos de [CONTEXT.md](../CONTEXT.md) y los colores de [PALETA.md](../PALETA.md): bloques de pocas cajas, sin texturas ni sombras suaves.
+Usa los términos de [CONTEXT.md](../../CONTEXT.md) y los colores de [PALETA.md](../../PALETA.md): bloques de pocas cajas, sin texturas ni sombras suaves.
 
 **Cambia la spec 13:** 10 citas por habitación, calculadas con los datos de la persona, en lugar de 10 por mood (30).
 

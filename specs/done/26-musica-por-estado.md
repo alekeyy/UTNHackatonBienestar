@@ -1,4 +1,6 @@
-# Spec 26 — Música que sigue el estado, con botón de silencio
+# Spec 26 — Música que sigue el estado, con botón de silencio — IMPLEMENTADA
+
+> **Estado: implementada** (PR #8, rama `spec/musica-por-estado`).
 
 Prioridad: **P2** (suma clima a la demo; se corta si falta tiempo).
 

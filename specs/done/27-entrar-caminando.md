@@ -1,4 +1,6 @@
-# Spec 27 — Entrar y volver caminando, con resalte y fundido
+# Spec 27 — Entrar y volver caminando, con resalte y fundido — IMPLEMENTADA
+
+> **Estado: implementada** (PR #9, rama `spec/entrar-caminando`).
 
 Prioridad: **P1** (es la forma más natural de moverse, y hoy falta la señal de que se puede entrar).
 
