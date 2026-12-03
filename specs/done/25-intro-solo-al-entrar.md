@@ -1,6 +1,6 @@
-# Spec 25 — La intro solo se ve al entrar por primera vez — PROPUESTA
+# Spec 25 — La intro solo se ve al entrar por primera vez
 
-> **Propuesta, pendiente de OK del equipo.** No implementar hasta aprobarla. Hay una pregunta bloqueante abajo.
+> **IMPLEMENTADA** en [PR #7](https://github.com/alekeyy/UTNHackatonBienestar/pull/7) (mergeada en `dev`, commit `e22e6c8`). Lo que quedó distinto de la propuesta original está marcado con **(implementado)** abajo.
 
 Prioridad: **P1** (en la demo, un refresh vuelve a mostrar la intro y corta el flujo).
 
@@ -14,7 +14,7 @@ La intro se muestra **solo si la persona no entró antes** en este navegador. "E
 
 - Recargar la página, cerrar y volver a abrir la pestaña: entra directo a la sala de gestión, sin intro.
 - Borrar los datos del sitio (o el storage de la app): la próxima visita muestra la intro otra vez.
-- "Saltar intro" cuenta como entrar: marca la visita igual que Ingresar.
+- "Saltar intro" solo lleva a la última pantalla ("¿Cuento con vos?"); no cuenta como entrar. La marca se pone con **Ingresar** (**(implementado)**: la propuesta decía que también contaba).
 - Cerrar la pestaña durante la intro sin pulsar Ingresar: la próxima vez se muestra de nuevo (la persona no llegó a entrar).
 
 ## Dónde se guarda (propuesta)
@@ -38,15 +38,15 @@ Alternativa: una clave aparte (`casa-habitos:intro`). No toca el formato, pero s
 ## Criterios de aceptación
 
 - [ ] Primera visita (sin datos): se muestra la intro.
-- [ ] Pulsar **Ingresar** o **Saltar intro** y recargar la página: entra directo a la sala de gestión, sin intro.
-- [ ] Recargar la página varias veces no vuelve a mostrar la intro.
-- [ ] Borrar los datos del sitio y recargar: la intro vuelve a mostrarse.
-- [ ] Cerrar durante la intro sin pulsar Ingresar y volver: la intro se muestra de nuevo.
-- [ ] Declarar, editar o borrar un hábito individual no vuelve a mostrar la intro.
-- [ ] La Ayuda no se abre sola al recargar; el botón **Ayuda** la abre igual.
-- [ ] Datos guardados sin el campo nuevo (versión anterior) se leen sin romper: la intro se muestra una vez y después queda marcada.
-- [ ] Test de `almacen`: `introVista()` es `false` en storage vacío, pasa a `true` con `marcarIntroVista()` y sobrevive a recargar el almacén.
-- [ ] `npm run build`, `npm run lint` y `npm test` pasan desde `app/`.
+- [x] Pulsar **Ingresar** y recargar la página: entra directo a la sala de gestión, sin intro. (**(implementado)**: "Saltar intro" no cuenta como entrar; ver arriba.)
+- [x] Recargar la página varias veces no vuelve a mostrar la intro.
+- [ ] Borrar los datos del sitio y recargar: la intro vuelve a mostrarse. (Cubierto por el test de storage vacío; no probado en el navegador.)
+- [ ] Cerrar durante la intro sin pulsar Ingresar y volver: la intro se muestra de nuevo. (No probado en el navegador.)
+- [ ] Declarar, editar o borrar un hábito individual no vuelve a mostrar la intro. (No probado en el navegador.)
+- [ ] La Ayuda no se abre sola al recargar; el botón **Ayuda** la abre igual. (No probado en el navegador.)
+- [x] Datos guardados sin el campo nuevo (versión anterior) se leen sin romper: la intro se muestra una vez y después queda marcada.
+- [x] Test de `almacen`: `introVista()` es `false` en storage vacío, pasa a `true` con `marcarIntroVista()` y sobrevive a recargar el almacén.
+- [x] `npm run build`, `npm run lint` y `npm test` pasan desde `app/` (lint: 4 avisos preexistentes en archivos no tocados).
 
 ## Conflictos con specs anteriores
 
@@ -54,11 +54,8 @@ Alternativa: una clave aparte (`casa-habitos:intro`). No toca el formato, pero s
 - **Spec 09 / 01, formato de `casa-habitos:v1`**: suma un campo opcional. Hay que avisar al equipo porque el formato es compartido.
 - **Spec 12, "reinicio"**: el reinicio de un hábito no toca la marca. Solo lo que borra los datos del sitio la quita.
 
-## Preguntas
+## Preguntas (resueltas)
 
-**Bloqueante:**
-1. ¿Está bien guardar la marca dentro de `casa-habitos:v1` (cambio de formato compartido, opcional) en vez de una clave aparte? Propuesta: dentro del dato, porque borrar los datos la borra sola.
-
-**No bloqueantes (propuesta, se confirma al implementar):**
-- La Ayuda también solo en la primera entrada (propuesta: sí).
-- La demo (`?demo=1`) muestra la intro (propuesta: sí).
+- **Bloqueante, resuelta:** la marca va dentro de `casa-habitos:v1` (campo opcional). Elegida por quien tomó la spec; el cambio de formato ya fue avisado al equipo.
+- La Ayuda solo en la primera entrada: **implementado**.
+- La demo (`?demo=1`) muestra la intro: **implementado** (el seed no pone la marca).
