@@ -2,7 +2,7 @@
 
 Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la habitación refleja la evolución del usuario (estado 1 mal / 2 normal / 3 bien).
 
-**Empezá por [10-cambios-grill-2026-12-02.md](specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md). Para tocar una habitación: [18-habitaciones-desacopladas.md](specs/18-habitaciones-desacopladas.md). Colores: [`PALETA.md`](PALETA.md).
+**Empezá por [10-cambios-grill-2026-12-02.md](specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md). Para tocar una habitación: [18-habitaciones-desacopladas.md](specs/done/18-habitaciones-desacopladas.md). Colores: [`PALETA.md`](PALETA.md).
 
 Glosario en [`CONTEXT.md`](CONTEXT.md).
 
@@ -27,6 +27,6 @@ Glosario en [`CONTEXT.md`](CONTEXT.md).
 | [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado |
 | [16-contenido-de-habitaciones.md](specs/16-contenido-de-habitaciones.md) | Estética, personajes, citas y efectos por habitación | Implementado en parte |
 | [17-intro-y-ayuda.md](specs/17-intro-y-ayuda.md) | Intro de cuatro escenas y ayuda | Implementado |
-| [18-habitaciones-desacopladas.md](specs/18-habitaciones-desacopladas.md) | Dónde está cada habitación y qué se comparte | Implementado |
+| [18-habitaciones-desacopladas.md](specs/done/18-habitaciones-desacopladas.md) | Dónde está cada habitación y qué se comparte | Implementado |
 
 Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
