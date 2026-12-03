@@ -8,7 +8,7 @@ Tesis: que el usuario siga cargando datos **después** de lograr su meta, para s
 
 - **Sin rachas** (castigan al que falla un día y generan abandono).
 - Días sin dato no cuentan como malos.
-- Estado 3 se mantiene aunque se deje de cargar (ver [01-modulo-datos](01-modulo-datos.md)).
+- Estado 3 se mantiene aunque se deje de cargar (ver [01-modulo-datos](done/01-modulo-datos.md)).
 
 ## Trofeo (P1)
 

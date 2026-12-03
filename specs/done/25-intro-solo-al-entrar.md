@@ -33,7 +33,7 @@ Alternativa: una clave aparte (`casa-habitos:intro`). No toca el formato, pero s
 2. `App.tsx`: al arrancar, si `almacen.introVista()` es `true`, renderiza `<Juego />` directo. Si no, muestra `<Entrada />`. Al pulsar **Ingresar** llama `marcarIntroVista()` antes de pasar a `<Juego />`.
 3. `intro/Entrada.tsx`: sin cambios de texto ni escenas. Solo recibe el mismo `onIngresar`.
 4. `Juego.tsx`: la Ayuda deja de abrirse sola en cada montaje. Propuesta: se abre solo en la primera entrada (misma marca), y el botón **Ayuda** de la sala de gestión sigue abriéndola cuando se quiera. Ver pregunta.
-5. `?demo=1` (`datos/demo.js`): el seed de demo no pone la marca, así que la demo muestra la intro una vez por reset. Esto mantiene el guion de [06-demo](../06-demo.md). Si el equipo prefiere saltarla en la demo, es una línea en el seed.
+5. `?demo=1` (`datos/demo.js`): el seed de demo no pone la marca, así que la demo muestra la intro una vez por reset. Esto mantiene el guion de [06-demo](06-demo.md). Si el equipo prefiere saltarla en la demo, es una línea en el seed.
 
 ## Criterios de aceptación
 

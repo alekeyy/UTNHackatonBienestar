@@ -40,7 +40,7 @@ El producto pasa a llamarse **Bene Stare**. Se reemplaza la intro de la casa y e
 | Onboarding opcional (02) y primer día sin configurar (09 §5b) | Declaración obligatoria en la computadora | 12 |
 | Meta sugerida y punto de partida derivado (09 §5b) | No existen | 12 |
 | Personaje compartido y tarjetas (04) | Un personaje por habitación con 30 frases | 13 |
-| Curva dentro de la habitación como panel (02) | Cuadro en la pared | 13 |
+| Curva dentro de la habitación como panel (02) | Cuadro en la pared | 19 |
 
 ## Qué sigue vigente
 

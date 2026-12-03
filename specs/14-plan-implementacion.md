@@ -11,9 +11,9 @@ Reemplaza el orden de PRIORIDADES (borrada, spec 28).
 | T5 | Estado por habitación desde los datos, niebla y candado | P0 | T1, T3 | 11, 12 |
 | T6 | Viaje de cámara y transición | P0 | T4, T5 | 11 |
 | T7 | Seed de demo con `?demo=1` | P0 | T1 | 06 |
-| T8 | Cuadro de monitoreo | P1 | T1, T3 | 13 |
-| T9 | Personajes y pop-up de frases | P1 | T3 | 13 |
-| T10 | 30 frases y fuentes por hábito (cada dueño) | P1 | — | 13 |
+| T8 | Cuadro de monitoreo | P1 | T1, T3 | 19 |
+| T9 | Personajes y citas (**hecha**) | P1 | T3 | 13 |
+| T10 | 10 citas por habitación (**hecha**); faltan fuentes | P1 | — | 13, 30 |
 | T11 | Trofeo | P1 | T5 | 05 |
 | T12 | Galería | P2 | T1 | 05 |
 

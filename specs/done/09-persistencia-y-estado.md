@@ -1,6 +1,8 @@
-# Spec 09 — Persistencia y estado de las habitaciones
+# Spec 09 — Persistencia y estado de las habitaciones — IMPLEMENTADA
 
-> **Actualizado (2026-12-02):** ver [spec 10](10-cambios-grill-2026-12-02.md) y la spec 12 (§5b no se implementa), que mandan donde haya contradicción.
+> **Estado: implementada** en `dev`. **Qué quedó distinto:** se hizo lo que se guarda y cómo se conecta con React. La bienvenida (§5b), el carrusel y cargar la demo sola cuando no hay datos no se hicieron.
+
+> **Actualizado (2026-12-02):** ver [spec 10](../10-cambios-grill-2026-12-02.md) y la spec 12 (§5b no se implementa), que mandan donde haya contradicción.
 
 Estado: **diseño**, sin implementar. Une el módulo de datos de la rama `claude/determined-lovelace-p8wk3x` (`src/datos/`, con tests) con la app de `dev` (`app/`, carrusel isométrico). Cubre P0.1, P0.2, P0.8 y P0.9 de PRIORIDADES (borrada, spec 28).
 

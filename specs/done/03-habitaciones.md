@@ -1,6 +1,8 @@
-# Spec 03 — Habitaciones y estados visuales
+# Spec 03 — Habitaciones y estados visuales — IMPLEMENTADA
 
-Prioridad: **P0** (3 habitaciones + 3 estados + transición). Fuente: [diseño original](00-diseno-original.md) § Idea, Pendientes.
+> **Estado: implementada** en `dev`. **Qué quedó distinto:** el contrato `crearHabitacion` no existe: cada habitación está en su carpeta ([spec 18](18-habitaciones-desacopladas.md)). La luz es la misma en todas. Faltan objetos que pide la [spec 16](16-contenido-de-habitaciones.md), como la guitarra.
+
+Prioridad: **P0** (3 habitaciones + 3 estados + transición). Fuente: [diseño original](../00-diseno-original.md) § Idea, Pendientes.
 
 Cada integrante es dueño de una habitación. Todas comparten la misma interfaz: reciben `estado` (1/2/3) del módulo compartido y lo representan.
 

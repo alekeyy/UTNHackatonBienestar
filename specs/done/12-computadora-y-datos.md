@@ -1,6 +1,8 @@
-# Spec 12 — Computadora, carga y persistencia
+# Spec 12 — Computadora, carga y persistencia — IMPLEMENTADA
 
-Prioridad: **P0**. Contexto: [10-cambios](10-cambios-grill-2026-12-02.md).
+> **Estado: implementada** en `dev`. **Qué quedó distinto:** se sumaron los objetivos recomendados ([spec 15](15-navegacion-y-recomendaciones.md)) y el día ya cargado ([spec 21](21-dia-cargado-y-navegacion.md)).
+
+Prioridad: **P0**. Contexto: [10-cambios](../10-cambios-grill-2026-12-02.md).
 
 ## Flujo del pop-up
 

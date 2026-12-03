@@ -1,6 +1,8 @@
-# Spec 11 — Entrada y mundo isométrico
+# Spec 11 — Entrada y mundo isométrico — IMPLEMENTADA
 
-Prioridad: **P0**. Contexto: [10-cambios](10-cambios-grill-2026-12-02.md).
+> **Estado: implementada** en `dev`. **Qué quedó distinto:** no hay puentes: se viaja como dicen las specs [15](15-navegacion-y-recomendaciones.md), [20](20-viaje-por-clic.md) y [27](27-entrar-caminando.md). La entrada es la intro de la [17](17-intro-y-ayuda.md). La cámara queda fija en cada lugar. El rendimiento no se midió.
+
+Prioridad: **P0**. Contexto: [10-cambios](../10-cambios-grill-2026-12-02.md).
 
 ## Entrada
 

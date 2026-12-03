@@ -3,11 +3,9 @@
 > **BORRADOR: falta refinar.** No implementar todavía. Se corrige cuando se tome esta spec.
 >
 > Para revisar al refinar:
-> - Las preguntas 1, 3 y 4 ya las responde la spec 13.
-> - Son los últimos 7 días cargados: no hay huecos que dibujar.
 > - Depende de la spec 18.
 
-Prioridad: **P1**. Tarea: **T8** de la spec 14 (depende de T1 y T3, ya hechos). Contexto: specs 10, 13 y 15.
+Prioridad: **P1**. Tarea: **T8** de la spec 14 (depende de T1 y T3, ya hechos). Contexto: specs 10 y 15. Viene de la [spec 13](done/13-personajes-y-citas.md): es la parte que no se hizo.
 
 ## Qué es
 
@@ -48,14 +46,13 @@ Un cuadro en la pared de cada habitación con el monitoreo de ese hábito. Hoy n
 - [ ] El cálculo de las barras tiene al menos un test en `app/tests/`.
 - [ ] `npm run build`, `npm run lint` y `npm test` pasan desde `app/`.
 
-## Preguntas para el equipo
+## Preguntas (resueltas por la spec 13)
 
-1. ¿El cuadro va en la pared (3D, en la habitación) o es un panel que se abre desde la computadora? Spec 13 dice pared; spec 15 saca el gráfico de la computadora. Propongo pared.
-2. ¿Los días sin dato dentro de los 7 se muestran como hueco o se omiten y se estira el gráfico? Propongo hueco, para que se vea que el día no se cargó.
-3. ¿Las líneas de referencia (declarado y objetivo) van en el gráfico o solo en los números? Propongo ambas.
-4. Pendiente de la spec 10 (supuesto 3): ¿el cuadro muestra exactamente esos tres números o agregamos el progreso en %? Propongo no agregar el %: sería una métrica nueva.
-5. ¿Es T8 lo próximo, o prefieren T9 (personajes y pop-up) primero? T8 es el que sigue en el plan.
+1. **Dónde va:** en la pared de cada habitación.
+2. **Huecos:** no hay. Son los últimos 7 días cargados, no los últimos 7 del calendario.
+3. **Líneas:** el promedio declarado y el objetivo van en el gráfico.
+4. **Números:** declarado, cargado y objetivo. Sin porcentaje.
 
 ## Fuera de alcance
 
-Personajes y pop-up de frases (T9), las 30 frases (T10), trofeo (T11) y galería (T12).
+Trofeo (T11) y galería (T12).
