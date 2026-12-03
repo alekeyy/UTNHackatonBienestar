@@ -8,6 +8,7 @@ import { Camara } from './Camara'
 import { Habitacion } from './Habitacion'
 import { COMUNES } from './comunes'
 import { P } from './paleta'
+import { puedeElegirHabitacion } from './movimiento'
 import { Persona } from './Persona'
 import type { Destino } from './Persona'
 import { Plataforma } from './Plataforma'
@@ -25,9 +26,9 @@ export type VistaSala = { estado: Estado; abierta: boolean }
 
 // El mundo entero en un solo Canvas, sin tone mapping para respetar la paleta. Una sola luz para todos los objetos:
 // ambiente + direccional ajustadas para que cada bloque muestre las tres caras de la maqueta.
-export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, onUsar, pildora, cita }: {
+export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, onUsar, onElegir, pildora, cita }: {
   lugar: Lugar; foco: Lugar; salas: Record<HabitoId, VistaSala>; habitos: Record<HabitoId, Habito>
-  bloqueado: boolean; cerca: boolean; onCerca: (c: boolean) => void; onUsar: () => void
+  bloqueado: boolean; cerca: boolean; onCerca: (c: boolean) => void; onUsar: () => void; onElegir: (id: HabitoId) => void
   pildora: string; cita: ReactNode
 }) {
   const destino = useRef<Destino | null>(null)
@@ -76,7 +77,8 @@ export function Mundo({ lugar, foco, salas, habitos, bloqueado, cerca, onCerca, 
 
         {SALAS.map((s) => (
           <Habitacion key={s.id} sala={s} nombre={habitos[s.id].nombre} estado={salas[s.id].estado} abierta={salas[s.id].abierta}
-            enfocada={foco === s.id} capa={capa} rotulo={foco === 'gestion' && lugar === 'gestion'} onPiso={ir}>
+            enfocada={foco === s.id} capa={capa} rotulo={foco === 'gestion' && lugar === 'gestion'} onPiso={ir}
+            onElegir={puedeElegirHabitacion({ abierta: salas[s.id].abierta, lugar, bloqueado }) ? () => onElegir(s.id) : undefined}>
             {lugar === s.id && presente}
           </Habitacion>
         ))}

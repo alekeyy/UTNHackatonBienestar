@@ -39,17 +39,17 @@ function Paredes({ sala, estado }: { sala: Sala; estado: Estado }) {
 }
 
 // Una habitación: a lo lejos es una losa apagada con dos bloques; enfocada levanta las paredes y sus objetos.
-export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, capa, onPiso, children }: {
+export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, capa, onPiso, onElegir, children }: {
   sala: Sala; nombre: string; estado: Estado; abierta: boolean; enfocada: boolean; rotulo: boolean
   capa: RefObject<HTMLDivElement>
-  onPiso: (x: number, z: number) => void; children?: ReactNode
+  onPiso: (x: number, z: number) => void; onElegir?: () => void; children?: ReactNode
 }) {
   const ver = enfocada && abierta
   const { objetos, Personaje, Efecto } = CONTENIDO[sala.id]
   const piso = useMemo(() => (ver ? tono(sala.piso, estado) : sala.lejos), [ver, sala, estado])
   return (
     <group position={sala.pos} scale={ESCALA_LEJOS}>
-      <Plataforma piso={piso} lejos={!enfocada} onPiso={ver ? onPiso : undefined} />
+      <Plataforma piso={piso} lejos={!enfocada} onPiso={ver ? onPiso : undefined} onElegir={onElegir} />
 
       <Aparece escala={ver ? 1 : 0} soloY><Paredes sala={sala} estado={estado} /></Aparece>
       {sala.objetos.map((o, i) => (
