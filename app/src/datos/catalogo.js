@@ -53,7 +53,8 @@ export class ErrorDeDatos extends Error {
 /** Valida un valor diario para un hábito. Devuelve el número o lanza ErrorDeDatos. */
 export function validarValor(id, valor) {
   const h = obtenerHabito(id);
-  const n = typeof valor === 'string' ? Number(valor.replace(',', '.')) : valor;
+  const texto = typeof valor === 'string' ? valor.trim().replace(',', '.') : null;
+  const n = texto === null ? valor : texto === '' ? NaN : Number(texto); // Number('') daría 0
   if (typeof n !== 'number' || !Number.isFinite(n)) {
     throw new ErrorDeDatos('Ingresá un número.');
   }

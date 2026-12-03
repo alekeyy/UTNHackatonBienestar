@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { almacen } from '../datos/instancia'
 import { recomendar, sumarDias, validarConfiguracion } from '../datos/index.js'
 import type { Habito, HabitoId } from '../datos/useHabitos'
+import { AvisoGuardado } from './AvisoGuardado'
 import { Contador } from './Contador'
 import { IconoHabito } from './Iconos'
 import { Volver } from './Volver'
@@ -30,6 +31,7 @@ export function Computadora({ habitos, onCerrar, onIr, onCambio }: {
     <dialog ref={ref} className="panel" aria-labelledby="titulo-panel" onCancel={(e) => { e.preventDefault(); onCerrar() }}
       onClick={(e) => { if (e.target === e.currentTarget) onCerrar() }}>
       <div className="panel-cuerpo">
+        <AvisoGuardado />
         {!habito ? (
           <>
             <h2 id="titulo-panel">¿Qué hábito querés tratar?</h2>
@@ -144,7 +146,7 @@ function Carga({ habito, onIr, onCambio }: {
       const r = almacen.guardarRegistro(id, fecha, valor)
       setEdicion(null)
       setError('')
-      setAviso('¡Listo! Día guardado.')
+      setAviso(almacen.sePierdeAlRecargar() ? '' : '¡Listo! Día guardado.')
       if (r.cambioDeEstado) onCambio(r.antes)
     } catch (e) { setError(mensaje(e)); setAviso('') }
   }
