@@ -12,7 +12,7 @@ import { LADO } from './movimiento'
 import { P } from './paleta'
 import { amortiguar, useColor } from './animacion'
 import { Aparece, Plataforma } from './Plataforma'
-import { ESCALA_LEJOS, PERSONAJE } from './salas'
+import { ESCALA_LEJOS, PERSONAJE, salidaDe } from './salas'
 import type { Estado, Sala } from './salas'
 
 const PARED = 2.87
@@ -64,7 +64,8 @@ function ZonaEntrada({ id, onElegir, setSobre }: {
 // Baldosa de la esquina de salida: lleva a la sala de gestión. Se enciende y sube al acercarse.
 const BALDOSA = 1 // m
 const [bd, bi] = [P.losaDer, P.losaIzq].map((color) => new MeshBasicMaterial({ color }))
-function Baldosa({ resaltada }: { resaltada: boolean }) {
+function Baldosa({ id, resaltada }: { id: HabitoId; resaltada: boolean }) {
+  const { x, z } = salidaDe(id)
   const arriba = useColor(resaltada ? P.tela : P.acento)
   const g = useRef<Group>(null)
   const alto = useRef(0.05)
@@ -73,7 +74,7 @@ function Baldosa({ resaltada }: { resaltada: boolean }) {
     g.current?.scale.setY(alto.current)
   })
   return (
-    <group ref={g} position={[M - BALDOSA / 2, 0, M - BALDOSA / 2]}>
+    <group ref={g} position={[Math.sign(x) * (M - BALDOSA / 2), 0, Math.sign(z) * (M - BALDOSA / 2)]}>
       <mesh position={[0, 0.5, 0]} material={[bd, bd, arriba, bi, bi, bi]}><boxGeometry args={[BALDOSA, 1, BALDOSA]} /></mesh>
     </group>
   )
@@ -116,7 +117,7 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada,
       ))}
 
       <Aparece escala={ver ? 1 : 0} pos={[PERSONAJE.pos[0], 0, PERSONAJE.pos[1]]}><Personaje estado={estado} /></Aparece>
-      <Aparece escala={ver ? 1 : 0}><Baldosa resaltada={salidaResaltada} /></Aparece>
+      <Aparece escala={ver ? 1 : 0}><Baldosa id={sala.id} resaltada={salidaResaltada} /></Aparece>
       <Efecto estado={ver ? estado : 0} />
 
       <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>

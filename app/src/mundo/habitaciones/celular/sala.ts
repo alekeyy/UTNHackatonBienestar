@@ -17,6 +17,6 @@ export const SALA: Sala = {
     { id: 'taza', pos: [-0.4, T, -2.3], escala: { 2: 1, 3: 1 } },
     { id: 'estante', pos: [-2.6, 0, -1.9], escala: { 3: 1 }, solido: [0.25, 0.65] },
     { id: 'planta', pos: [1.86, 0, -2.4], escala: { 1: 0.6, 2: 1, 3: 1.4 }, solido: [0.25, 0.25] },
-    { id: 'planta', pos: [-2.5, 0, 2.5], escala: { 3: 1 }, solido: [0.25, 0.25] },
+    { id: 'planta', pos: [2.5, 0, 2.5], escala: { 3: 1 }, solido: [0.25, 0.25] },
   ],
 }

@@ -19,14 +19,17 @@ export const ZONAS: ZonaEntrada<HabitoId>[] = SALAS.map((s) => {
   return { id: s.id, x, z }
 })
 
-// Esquina de abajo en la pantalla: la única sin paredes. Es la misma en las tres habitaciones.
-const [sx, sz] = puntoDeEntrada(LADO, LADO)
-export const SALIDA: ZonaEntrada<Lugar> = { id: 'gestion', x: sx, z: sz }
-export const zonasDe = (l: Lugar): ZonaEntrada<Lugar>[] => (l === 'gestion' ? ZONAS : [SALIDA])
+/** Salida de una habitación: la esquina que mira a la sala de gestión (abajo en Fumar, izquierda en Pantalla, derecha en Sueño). */
+export function salidaDe(id: HabitoId): ZonaEntrada<Lugar> {
+  const { pos } = salaDe(id)
+  const [x, z] = puntoDeEntrada(-Math.sign(pos[0]) * LADO, -Math.sign(pos[2]) * LADO)
+  return { id: 'gestion', x, z }
+}
+export const zonasDe = (l: Lugar): ZonaEntrada<Lugar>[] => (l === 'gestion' ? ZONAS : [salidaDe(l)])
 
 /** Dónde aparece la persona al llegar a un lugar. `ultima`: la última habitación visitada. */
 export function inicioEn(l: Lugar, ultima: HabitoId | null): [number, number] {
-  if (l !== 'gestion') return [1.2, 1.3]
+  if (l !== 'gestion') return puntoDeRegreso(salidaDe(l))
   return ultima ? puntoDeRegreso(ZONAS.find((z) => z.id === ultima)!) : [0.2, 0.9]
 }
 

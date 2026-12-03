@@ -16,7 +16,7 @@ export const SALA: Sala = {
     { id: 'ventanaAmanecer', pos: [-1.37, 1.3, -2.97], escala: { 3: 1 } },
     { id: 'despertadorSonando', pos: [-0.4, 0, -2.3], escala: { 1: 1 }, solido: [0.36, 0.2] },
     { id: 'despertador', pos: [-0.4, 0, -2.3], escala: { 2: 1, 3: 1 }, solido: [0.25, 0.15] },
-    { id: 'planta', pos: [1.86, 0, -2.4], escala: { 1: 0.6, 2: 1, 3: 1.4 }, solido: [0.25, 0.25] },
+    { id: 'planta', pos: [1.3, 0, -2.5], escala: { 1: 0.6, 2: 1, 3: 1.4 }, solido: [0.25, 0.25] },
     { id: 'planta', pos: [-2.5, 0, 2.5], escala: { 3: 1 }, solido: [0.25, 0.25] },
   ],
 }
