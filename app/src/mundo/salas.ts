@@ -1,4 +1,4 @@
-import { puntoDeEntrada } from './movimiento.ts'
+import { LADO, puntoDeEntrada, puntoDeRegreso } from './movimiento.ts'
 import type { Obstaculo, ZonaEntrada } from './movimiento.ts'
 import { SALA as celular } from './habitaciones/celular/sala.ts'
 import { SALA as fumar } from './habitaciones/fumar/sala.ts'
@@ -18,6 +18,17 @@ export const ZONAS: ZonaEntrada<HabitoId>[] = SALAS.map((s) => {
   const [x, z] = puntoDeEntrada(s.pos[0], s.pos[2])
   return { id: s.id, x, z }
 })
+
+// Esquina de abajo en la pantalla: la única sin paredes. Es la misma en las tres habitaciones.
+const [sx, sz] = puntoDeEntrada(LADO, LADO)
+export const SALIDA: ZonaEntrada<Lugar> = { id: 'gestion', x: sx, z: sz }
+export const zonasDe = (l: Lugar): ZonaEntrada<Lugar>[] => (l === 'gestion' ? ZONAS : [SALIDA])
+
+/** Dónde aparece la persona al llegar a un lugar. `ultima`: la última habitación visitada. */
+export function inicioEn(l: Lugar, ultima: HabitoId | null): [number, number] {
+  if (l !== 'gestion') return [1.2, 1.3]
+  return ultima ? puntoDeRegreso(ZONAS.find((z) => z.id === ultima)!) : [0.2, 0.9]
+}
 
 // Con qué se interactúa en cada lugar. `punto`: dónde se para la persona. `alto`: altura del cartel.
 export interface Interactivo { pos: [number, number]; punto: [number, number]; alcance: number; alto: number }

@@ -61,10 +61,28 @@ function ZonaEntrada({ id, onElegir, setSobre }: {
   )
 }
 
+// Baldosa de la esquina de salida: lleva a la sala de gestión. Se enciende y sube al acercarse.
+const BALDOSA = 1 // m
+const [bd, bi] = [P.losaDer, P.losaIzq].map((color) => new MeshBasicMaterial({ color }))
+function Baldosa({ resaltada }: { resaltada: boolean }) {
+  const arriba = useColor(resaltada ? P.tela : P.acento)
+  const g = useRef<Group>(null)
+  const alto = useRef(0.05)
+  useFrame((_, dt) => {
+    alto.current = amortiguar(alto.current, resaltada && !quieto ? 0.18 : 0.05, dt)
+    g.current?.scale.setY(alto.current)
+  })
+  return (
+    <group ref={g} position={[M - BALDOSA / 2, 0, M - BALDOSA / 2]}>
+      <mesh position={[0, 0.5, 0]} material={[bd, bd, arriba, bi, bi, bi]}><boxGeometry args={[BALDOSA, 1, BALDOSA]} /></mesh>
+    </group>
+  )
+}
+
 // Una habitación: a lo lejos es una losa apagada con dos bloques; enfocada levanta las paredes y sus objetos.
 // Spec 27: resaltada (cerca o con el mouse encima) cambia de color y sube; onElegir solo existe si se puede elegir.
-export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada, rotulo, capa, onPiso, onElegir, onSobre, children }: {
-  sala: Sala; nombre: string; estado: Estado; abierta: boolean; enfocada: boolean; resaltada: boolean; rotulo: boolean
+export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada, salidaResaltada, rotulo, capa, onPiso, onElegir, onSobre, children }: {
+  sala: Sala; nombre: string; estado: Estado; abierta: boolean; enfocada: boolean; resaltada: boolean; salidaResaltada: boolean; rotulo: boolean
   capa: RefObject<HTMLDivElement>
   onPiso: (x: number, z: number) => void; onElegir?: () => void; onSobre: Dispatch<SetStateAction<HabitoId | null>>; children?: ReactNode
 }) {
@@ -98,6 +116,7 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada,
       ))}
 
       <Aparece escala={ver ? 1 : 0} pos={[PERSONAJE.pos[0], 0, PERSONAJE.pos[1]]}><Personaje estado={estado} /></Aparece>
+      <Aparece escala={ver ? 1 : 0}><Baldosa resaltada={salidaResaltada} /></Aparece>
       <Efecto estado={ver ? estado : 0} />
 
       <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>

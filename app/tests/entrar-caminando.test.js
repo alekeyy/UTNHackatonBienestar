@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { puntoDeEntrada, zonaCercana } from '../src/mundo/movimiento.ts';
-import { ZONAS } from '../src/mundo/salas.ts';
+import { mover, puntoDeEntrada, zonaCercana } from '../src/mundo/movimiento.ts';
+import { SALIDA, ZONAS, inicioEn, obstaculos, zonasDe } from '../src/mundo/salas.ts';
 
 const redondo = (p) => p.map((v) => Math.round(v * 1000) / 1000);
 
@@ -30,6 +30,28 @@ test('si hay dos zonas en alcance, gana la más cercana', () => {
   assert.deepEqual(zonaCercana(0.9, 0, zonas), { id: 'b', llego: false });
 });
 
+test('al volver se aparece fuera de toda zona y sin chocar con la computadora', () => {
+  for (const { id } of ZONAS) {
+    const [x, z] = inicioEn('gestion', id);
+    assert.equal(zonaCercana(x, z, ZONAS), null, id);
+    const [o] = obstaculos('gestion', 1);
+    assert.ok(Math.abs(x - o.x) > o.ax + 0.28 || Math.abs(z - o.z) > o.az + 0.28, id);
+  }
+});
+
+test('la salida está en la esquina de abajo, se llega caminando y no al aparecer', () => {
+  assert.deepEqual(redondo([SALIDA.x, SALIDA.z]), [2.72, 2.72]);
+  assert.deepEqual(zonasDe('gestion'), ZONAS);
+  for (const id of ['fumar', 'celular', 'sueno']) {
+    assert.equal(zonaCercana(...inicioEn(id, null), zonasDe(id)), null);
+    for (const estado of [1, 2, 3]) {
+      let p = inicioEn(id, null);
+      for (let i = 0; i < 100; i++) p = mover(...p, 0.03, 0.03, obstaculos(id, estado));
+      assert.deepEqual(zonaCercana(...p, zonasDe(id)), { id: 'gestion', llego: true }, `${id} ${estado}`);
+    }
+  }
+});
+
 test('la persona al aparecer en la sala de gestión no está en ninguna zona', () => {
-  assert.equal(zonaCercana(0.2, 0.9, ZONAS), null);
+  assert.equal(zonaCercana(...inicioEn('gestion', null), ZONAS), null);
 });

@@ -39,6 +39,12 @@ export interface Cercania<T> { id: T; llego: boolean }
 /** Borde caminable más cercano a una posición de habitación: la esquina, o la mitad de un borde. */
 export const puntoDeEntrada = (x: number, z: number): [number, number] => [recortar(x), recortar(z)]
 
+/** Dónde aparece la persona al volver: frente a la entrada, 1,5 m hacia el centro (fuera del alcance de resalte). */
+export function puntoDeRegreso({ x, z }: { x: number; z: number }): [number, number] {
+  const queda = 1 - 1.5 / Math.hypot(x, z)
+  return [x * queda, z * queda]
+}
+
 /** La zona más cercana dentro del alcance de resalte, o null. `llego`: ya está en el punto de entrada. */
 export function zonaCercana<T>(x: number, z: number, zonas: ZonaEntrada<T>[]): Cercania<T> | null {
   let mejor: ZonaEntrada<T> | null = null
