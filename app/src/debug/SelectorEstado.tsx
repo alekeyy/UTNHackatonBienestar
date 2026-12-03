@@ -1,37 +1,15 @@
-import { useEffect } from 'react'
-import { useControls } from 'leva'
-import type { Estado } from '../habitacion/tipos'
+import type { Estado } from '../mundo/salas'
 
-export function useAjustes() {
-  return useControls('Ajustes', {
-    velocidad: { value: 2.5, min: 0.5, max: 8, label: 'transición' },
-    caminata: { value: 3, min: 1, max: 8, label: 'm/s' },
-    brillo: { value: 1, min: 0.3, max: 3, label: 'luz ×' },
-  })
-}
-
-export function SelectorEstado({ estado, onEstado, onSalir }: {
-  estado: Estado
-  onEstado: (e: Estado) => void
-  onSalir: () => void
+// Herramienta de debug (?debug=1): fija el estado visual de la habitación actual sin tocar los datos.
+export function SelectorEstado({ estado, forzado, onEstado }: {
+  estado: Estado; forzado: boolean; onEstado: (e: Estado | undefined) => void
 }) {
-  useEffect(() => {
-    const f = (e: KeyboardEvent) => {
-      if (e.key === '1' || e.key === '2' || e.key === '3') onEstado(Number(e.key) as Estado)
-      if (e.code === 'KeyL') onSalir()
-    }
-    window.addEventListener('keydown', f)
-    return () => window.removeEventListener('keydown', f)
-  }, [onEstado, onSalir])
-
   return (
-    <div className="hud" style={{ top: 12, left: 12 }}>
-      Estado:{' '}
+    <div className="debug">
       {([1, 2, 3] as const).map((n) => (
-        <button key={n} className={n === estado ? 'on' : ''} onClick={() => onEstado(n)}>{n}</button>
+        <button key={n} className="chip" aria-pressed={forzado && n === estado} onClick={() => onEstado(n)}>{n}</button>
       ))}
-      <button onClick={onSalir}>← Landing (L)</button>
-      <div style={{ marginTop: 6, opacity: 0.8 }}>Click: mirar · WASD: caminar · Esc: soltar mouse · 1/2/3: estado</div>
+      <button className="chip" aria-pressed={!forzado} onClick={() => onEstado(undefined)}>Datos</button>
     </div>
   )
 }

@@ -1,62 +1,55 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { Landing } from './landing/Landing'
-import { Habitacion } from './habitacion/Habitacion'
-import { PrimeraPersona, TeclasMovimiento } from './habitacion/PrimeraPersona'
-import { SelectorEstado, useAjustes } from './debug/SelectorEstado'
-import { fumar } from './habitaciones/fumar'
-import type { Estado } from './habitacion/tipos'
+import { useCallback, useEffect, useState } from 'react'
+import { Juego } from './Juego'
+import { Entrada } from './intro/Entrada'
+import { almacen } from './datos/instancia'
+import { queVerAlEntrar } from './datos/index.js'
+import { musica } from './musica/motor'
+import { crearPreferenciaSilencio } from './musica/silencio.js'
+import { Silencio } from './ui/Silencio'
 
-function Sala({ estado, onEstado, onSalir }: { estado: Estado; onEstado: (e: Estado) => void; onSalir: () => void }) {
-  const { velocidad, caminata, brillo } = useAjustes()
-  const { ancho, profundidad } = fumar.dimensiones
-  return (
-    <div style={{ position: 'fixed', inset: 0 }}>
-      <TeclasMovimiento>
-        <Canvas camera={{ position: [0, 1.6, 1.8], rotation: [0, 0, 0], fov: 70 }}>
-          <Habitacion config={fumar} estado={estado} velocidad={velocidad} brillo={brillo} />
-          <PrimeraPersona ancho={ancho} profundidad={profundidad} velocidad={caminata} />
-        </Canvas>
-      </TeclasMovimiento>
-      <SelectorEstado estado={estado} onEstado={onEstado} onSalir={onSalir} />
-    </div>
-  )
-}
+const preferencia = crearPreferenciaSilencio()
+const estaEscribiendo = (e: KeyboardEvent) => e.target instanceof HTMLElement && (e.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName))
 
-// atajo de debug: abrir con #sala1, #sala2 o #sala3 salta directo a la habitación
-const atajo = /^#sala([123])?$/.exec(location.hash)
-
+// La intro y la Ayuda se ven solo en la primera entrada sin datos. Con hábitos cargados se entra directo, con un saludo.
 export default function App() {
-  const [vista, setVista] = useState<'landing' | 'habitacion'>(atajo ? 'habitacion' : 'landing')
-  const [entrando, setEntrando] = useState(false)
-  const [negro, setNegro] = useState(false)
-  const [estado, setEstado] = useState<Estado>((Number(atajo?.[1]) || 1) as Estado)
-  const timers = useRef<number[]>([])
-  const en = (ms: number, f: () => void) => void timers.current.push(window.setTimeout(f, ms))
-  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  const [entrada] = useState(() => queVerAlEntrar(almacen.introVista(), almacen.resumen()))
+  const [dentro, setDentro] = useState(entrada !== 'intro')
+  useEffect(() => { if (entrada === 'saludo' && !almacen.introVista()) almacen.marcarIntroVista() }, [entrada]) // reiniciar los hábitos no la vuelve a mostrar
+  const [silenciada, setSilenciada] = useState(() => preferencia.estaSilenciada())
 
-  // cámara a la puerta (~1 s) → fundido a negro → habitación → fundido de entrada
-  const entrar = useCallback(() => {
-    if (entrando) return
-    setEntrando(true)
-    en(1000, () => setNegro(true))
-    en(1600, () => { setVista('habitacion'); setEntrando(false) })
-    en(1800, () => setNegro(false))
-  }, [entrando])
+  const alternarSilencio = useCallback(() => {
+    const nueva = !silenciada
+    musica.silenciar(nueva)
+    if (!nueva) musica.arrancar() // el clic o la tecla ya son el gesto que pide el navegador
+    setSilenciada(nueva)
+  }, [silenciada])
 
-  const salir = useCallback(() => {
-    document.exitPointerLock?.()
-    setNegro(true)
-    en(600, () => { setVista('landing'); window.scrollTo(0, 0) })
-    en(800, () => setNegro(false))
-  }, [])
+  // El navegador no deja sonar nada hasta el primer gesto de la persona. En silencio, no se crea el audio.
+  useEffect(() => {
+    preferencia.guardarSilencio(silenciada)
+    musica.silenciar(silenciada)
+    if (silenciada) return
+    const arrancar = () => musica.arrancar()
+    window.addEventListener('pointerdown', arrancar, { once: true })
+    window.addEventListener('keydown', arrancar, { once: true })
+    return () => { window.removeEventListener('pointerdown', arrancar); window.removeEventListener('keydown', arrancar) }
+  }, [silenciada])
+
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (e.code !== 'KeyM' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || estaEscribiendo(e)) return
+      alternarSilencio()
+    }
+    window.addEventListener('keydown', f)
+    return () => window.removeEventListener('keydown', f)
+  }, [alternarSilencio])
 
   return (
     <>
-      {vista === 'landing'
-        ? <Landing entrando={entrando} onEntrar={entrar} />
-        : <Sala estado={estado} onEstado={setEstado} onSalir={salir} />}
-      <div className="negro" style={{ opacity: negro ? 1 : 0 }} />
+      {dentro
+        ? <Juego ayudaInicial={entrada === 'intro'} saludo={entrada === 'saludo'} />
+        : <Entrada onIngresar={() => { almacen.marcarIntroVista(); setDentro(true) }} />}
+      <Silencio silenciada={silenciada} onCambiar={alternarSilencio} />
     </>
   )
 }

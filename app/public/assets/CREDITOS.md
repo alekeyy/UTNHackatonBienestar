@@ -2,4 +2,5 @@
 
 | Asset | Fuente | Licencia |
 |---|---|---|
-| (prototipo: todo son primitivas de Three.js, sin assets externos) | — | — |
+| Objetos y plataformas: primitivas de Three.js | — | — |
+| `fonts/space-grotesk-latin-wght.woff2` (Space Grotesk, Florian Karsten) | Fontsource | SIL Open Font License 1.1 |

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bene Stare — Hackatón UTN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --oscuro: #14202A;
+  --oscuro2: #1D2D39;
+  --claro: #F2EFE8;
+  --menta: #9DE5D5;
+  --ambar: #E3A857;
+  --texto: #C3D6D2;
+  --tenue: #8FA7A6;
+  --tinta: #22303A;
+  --tinta-suave: #4A5A63;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--claro); }
+section { padding: 128px; background: var(--oscuro); display: flex; flex-direction: column; box-sizing: border-box; }
+section.alt { background: var(--oscuro2); }
+section.claro { background: var(--claro); color: var(--tinta); }
+section.acento { background: var(--menta); color: var(--tinta); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 600; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.4; color: var(--texto); }
+.claro p, .acento p { color: var(--tinta-suave); }
+.claro h2, .acento h2, .claro h3, .acento h3 { color: var(--tinta); }
+
+.ceja { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--menta); margin-bottom: 24px; }
+.claro .ceja { color: #2F7F70; }
+.acento .ceja { color: var(--tinta); }
+.chico { font-size: 24px; color: var(--tenue); }
+.claro .chico { color: var(--tinta-suave); }
+
+/* fila de tarjetas */
+.fila { display: flex; gap: 40px; margin-top: 64px; }
+.tarjeta { flex: 1; background: var(--oscuro2); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.alt .tarjeta { background: var(--oscuro); }
+.claro .tarjeta { background: #FFFDF8; border: 2px solid #DED8CC; }
+.tarjeta .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--menta); }
+.claro .tarjeta .num { color: #2F7F70; }
+.tarjeta p { font-size: 28px; }
+
+/* capturas */
+.captura { border-radius: 20px; object-fit: cover; }
+.pie-captura { font-size: 24px; color: var(--tenue); margin-top: 16px; }
+
+/* columnas texto + imagen */
+.dos { display: flex; gap: 72px; align-items: center; flex: 1; }
+.dos .texto { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+
+/* lista con viñetas suaves */
+.puntos { font-size: 32px; line-height: 1.45; color: var(--texto); padding-left: 36px; display: flex; flex-direction: column; gap: 20px; }
+.claro .puntos { color: var(--tinta-suave); }
+
+/* tabla de estado */
+.tabla { font-size: 28px; color: var(--texto); margin-top: 48px; width: 100%; }
+.claro .tabla { color: var(--tinta-suave); }
+
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.entra { animation: subir 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* vista para el navegador: cada slide de 1920×1080 se escala al ancho de la ventana */
+/* el visor de Slides no pone márgenes por defecto; el navegador sí */
+:where(.marco) :is(h1, h2, h3, p, ul, ol) { margin: 0; }
+html, body { margin: 0; background: #0B1218; }
+.deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 64px; }
+.marco { width: min(96vw, 1600px); aspect-ratio: 16 / 9; overflow: hidden; position: relative; border-radius: 12px; }
+.marco > section { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; transform: scale(var(--k, 0.5)); }
+.marco > section > aside { display: none; }
+.notas { width: min(96vw, 1600px); color: #8FA7A6; font: 16px/1.5 Inter, Arial, sans-serif; margin: -8px 0 16px; }
+</style>
+</head>
+<body>
+<main class="deck">
+<div class="marco"><section id="cover" class="portada" style="padding:0;" data-transition="fade">
+<img src="img/sala-de-gestion.jpg" alt="El mundo de Bene Stare: la sala de gestión con la computadora en el centro y, alrededor, Fumar con humo, Pantalla luminosa y Sueño en violeta, cada una con el color de su estado" style="position:absolute; left:860px; top:240px; width:1060px; height:596px; object-fit:cover; border-radius:0;">
+<div style="position:absolute; left:128px; top:300px; width:720px;">
+<p class="ceja entra" style="--i:0;">Hackatón UTN · Bienestar</p>
+<h1 class="entra" style="--i:1;">Bene Stare</h1>
+<p class="entra" style="--i:2; font-size:44px; line-height:1.25; color:#F2EFE8; margin-top:32px;">Tu casa cambia cuando vos cambiás.</p>
+<p class="entra" style="--i:3; margin-top:32px;">Un juego para seguir tus hábitos sin culpa.</p>
+</div>
+<p class="chico" style="position:absolute; left:128px; bottom:64px; width:1200px;">[Tu nombre] · [Integrante 2] · [Integrante 3]</p>
+<aside>Presentación: somos [equipo]. Bene Stare convierte el seguimiento de hábitos en una casa que se transforma. Hoy cubrimos tres hábitos: fumar, tiempo de pantalla y sueño.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Presentación: somos [equipo]. Bene Stare convierte el seguimiento de hábitos en una casa que se transforma. Hoy cubrimos tres hábitos: fumar, tiempo de pantalla y sueño.</p><div class="marco"><section id="problema" class="alt" style="justify-content:center;">
+<p class="ceja">El problema</p>
+<h2 class="entra" style="--i:0; max-width:1500px;">Las apps de hábitos te miden contra un ideal. Un mal día rompe la racha, y la motivación se va con ella.</h2>
+<p class="entra" style="--i:2; font-size:44px; line-height:1.3; color:#9DE5D5; margin-top:72px; max-width:1400px;">Bene Stare te compara solo con vos: con tu punto de partida.</p>
+<aside>El enfoque típico es culposo: rachas, días en rojo, números alarmistas. Nosotros partimos de otra idea: el progreso se mide contra tu propio punto de partida, y un día sin dato no cuenta como malo.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> El enfoque típico es culposo: rachas, días en rojo, números alarmistas. Nosotros partimos de otra idea: el progreso se mide contra tu propio punto de partida, y un día sin dato no cuenta como malo.</p><div class="marco"><section id="idea" class="claro">
+<p class="ceja">La idea</p>
+<h2>Cada hábito es una habitación</h2>
+<p style="margin-top:24px; max-width:1400px;">En el centro está la sala de gestión, con la computadora donde cargás tus datos. Alrededor, una habitación por hábito.</p>
+<div class="fila">
+<div class="tarjeta entra" style="--i:0;"><h3>Fumar</h3><p>Cigarrillos por día. Con acceso visible a ayuda profesional.</p></div>
+<div class="tarjeta entra" style="--i:1;"><h3>Pantalla</h3><p>Horas de pantalla por día.</p></div>
+<div class="tarjeta entra" style="--i:2;"><h3>Sueño</h3><p>Horas dormidas por día.</p></div>
+</div>
+<p class="chico" style="margin-top:48px;">Un número por día. Se puede cargar hacia atrás, nunca a futuro.</p>
+<aside>El catálogo es cerrado a propósito: tres hábitos bien resueltos. Cada habitación tiene su estética, su personaje y sus frases. Una habitación sin datos está cerrada, con niebla y candado, hasta que cargás tu primer día.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> El catálogo es cerrado a propósito: tres hábitos bien resueltos. Cada habitación tiene su estética, su personaje y sus frases. Una habitación sin datos está cerrada, con niebla y candado, hasta que cargás tu primer día.</p><div class="marco"><section id="estados">
+<p class="ceja">Tres estados</p>
+<h2>La habitación refleja tu progreso</h2>
+<div class="fila" style="margin-top:56px;">
+<div class="entra" style="--i:0; flex:1; display:flex; flex-direction:column;">
+<img class="captura" src="img/fumar-estado-1.jpg" alt="Habitación de Fumar en estado 1: cuarto oscuro lleno de humo, cenicero y atados sobre la mesa" style="width:528px; height:420px;">
+<h3 style="margin-top:24px;">Estado 1</h3>
+<p>Menos del 40% del camino. Humo y objetos del hábito.</p>
+</div>
+<div class="entra" style="--i:1; flex:1; display:flex; flex-direction:column;">
+<img class="captura" src="img/fumar-estado-2.jpg" alt="Habitación de Fumar en estado 2: menos humo y libros en lugar de cigarrillos" style="width:528px; height:420px;">
+<h3 style="margin-top:24px;">Estado 2</h3>
+<p>Del 40% al 80%. El humo baja, aparecen otras cosas.</p>
+</div>
+<div class="entra" style="--i:2; flex:1; display:flex; flex-direction:column;">
+<img class="captura" src="img/pantalla-estado-3.jpg" alt="Habitación de Pantalla en estado 3: cuarto luminoso con plantas, libros y biblioteca" style="width:528px; height:420px;">
+<h3 style="margin-top:24px;">Estado 3</h3>
+<p>Desde el 80%. Luz, plantas, vida.</p>
+</div>
+</div>
+<aside>El progreso es cuánto recorriste desde tu promedio inicial hasta tu objetivo, con el promedio de los últimos 7 días cargados. Para bajar de estado hay que caer 5 puntos bajo el corte: un mal día no te tira para atrás. El estado nunca se guarda, se calcula cada vez.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> El progreso es cuánto recorriste desde tu promedio inicial hasta tu objetivo, con el promedio de los últimos 7 días cargados. Para bajar de estado hay que caer 5 puntos bajo el corte: un mal día no te tira para atrás. El estado nunca se guarda, se calcula cada vez.</p><div class="marco"><section id="flujo" class="alt">
+<p class="ceja">Cómo funciona</p>
+<h2>Declarás, cargás y ves el cambio</h2>
+<div class="fila" style="margin-top:48px;">
+<div class="entra" style="--i:0; flex:1; display:flex; flex-direction:column;">
+<img class="captura" src="img/computadora-declarar.jpg" alt="Computadora: declaración de Sueño con tu promedio actual y tres objetivos recomendados" style="width:812px; height:360px;">
+<h3 style="margin-top:24px;">1 · Declarás</h3>
+<p>Tu promedio de hoy y un objetivo. Te sugerimos tres.</p>
+</div>
+<div class="entra" style="--i:1; flex:1; display:flex; flex-direction:column;">
+<img class="captura" src="img/computadora-cargar.jpg" alt="Computadora: carga diaria de Fumar con chips de fecha y contador de cigarrillos" style="width:812px; height:360px;">
+<h3 style="margin-top:24px;">2 · Cargás</h3>
+<p>Un número por día, hoy o días anteriores.</p>
+</div>
+</div>
+<p class="entra" style="--i:2; margin-top:40px; font-size:32px; color:#F2EFE8;"><b>3 · </b>Si tu habitación cambia de estado, la cámara viaja hasta ella y te muestra la transición.</p>
+<aside>Todo pasa en la computadora de la sala de gestión. La declaración no se cambia: si te equivocaste, reiniciás el hábito. Cuando un dato cambia el estado, la cámara vuela a la habitación, se ve la transición y vuelve.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Todo pasa en la computadora de la sala de gestión. La declaración no se cambia: si te equivocaste, reiniciás el hábito. Cuando un dato cambia el estado, la cámara vuela a la habitación, se ve la transición y vuelve.</p><div class="marco"><section id="sinculpa" class="claro">
+<p class="ceja">Diseño sin culpa</p>
+<h2>Reglas que cuidan a la persona</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:56px;">
+<div class="tarjeta entra" style="--i:0;"><h3>Un día sin dato es neutro</h3><p>No hay rachas ni conteos de días fallados.</p></div>
+<div class="tarjeta entra" style="--i:1;"><h3>Te comparás con vos</h3><p>El progreso va de tu promedio inicial a tu objetivo.</p></div>
+<div class="tarjeta entra" style="--i:2;"><h3>Objetivos a tu ritmo</h3><p>De a poquito, a buen ritmo o con todo.</p></div>
+<div class="tarjeta entra" style="--i:3;"><h3>Fumar, con cuidado</h3><p>Sin cifras alarmistas y con la línea de ayuda a mano.</p></div>
+</div>
+<aside>Un mal día no te baja de estado: hace falta caer 5 puntos bajo el corte. En Fumar mostramos la línea gratuita 0800-999-3040 del Ministerio de Salud.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Un mal día no te baja de estado: hace falta caer 5 puntos bajo el corte. En Fumar mostramos la línea gratuita 0800-999-3040 del Ministerio de Salud.</p><div class="marco"><section id="citas">
+<div class="dos">
+<div class="texto">
+<p class="ceja" style="margin-bottom:0;">Personajes</p>
+<h2>Cada habitación tiene alguien que te habla</h2>
+<p>Fénix en Fumar, Narciso en Pantalla y Morfeo en Sueño. Sus frases se arman con tus propios datos.</p>
+<p>Cuando hablan de dinero o de horas, citan la fuente.</p>
+</div>
+<img class="captura entra" src="img/pantalla-cita.jpg" alt="Narciso, el personaje de Pantalla, dice: Pasaste de 6 h a 2,4 h de pantalla por día" style="width:900px; height:640px;">
+</div>
+<aside>Al acercarte, el personaje te habla con una cita al azar; con la tecla E pedís otra, nunca la misma. Las frases solo aparecen si aplican a tus datos: por ejemplo, la de ahorro solo si mejoraste. En Sueño citamos el consenso de la AASM y la Sleep Research Society de 2015.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Al acercarte, el personaje te habla con una cita al azar; con la tecla E pedís otra, nunca la misma. Las frases solo aparecen si aplican a tus datos: por ejemplo, la de ahorro solo si mejoraste. En Sueño citamos el consenso de la AASM y la Sleep Research Society de 2015.</p><div class="marco"><section id="demo" class="acento" data-transition="fade">
+<p class="ceja">Demo en vivo · 3 minutos</p>
+<h2>Fumar, de estado 1 a estado 3</h2>
+<ol class="puntos" style="margin-top:56px; color:#22303A; font-size:36px; gap:28px;">
+<li>Entramos con un usuario de tres semanas de datos.</li>
+<li>Caminamos a Fumar: estado 1, humo, y Fénix nos habla.</li>
+<li>Volvemos a la computadora y cargamos los últimos días.</li>
+<li>Al segundo día pasa a estado 2. Al quinto, a estado 3.</li>
+</ol>
+<aside>Abrir la app con ?demo=1 antes de empezar: resetea al usuario precargado. Fumar arranca en estado 1 y le faltan los últimos 5 días. Cargar 2 cigarrillos en cada uno de esos días, del más viejo al más nuevo: con el 2.º día la cámara muestra el paso a estado 2 y con el 5.º, a estado 3. Para hablar con el personaje, hacer clic sobre él: es más seguro que caminar con WASD. Si algo falla, este deck tiene capturas de cada paso.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Abrir la app con ?demo=1 antes de empezar: resetea al usuario precargado. Fumar arranca en estado 1 y le faltan los últimos 5 días. Cargar 2 cigarrillos en cada uno de esos días, del más viejo al más nuevo: con el 2.º día la cámara muestra el paso a estado 2 y con el 5.º, a estado 3. Para hablar con el personaje, hacer clic sobre él: es más seguro que caminar con WASD. Si algo falla, este deck tiene capturas de cada paso.</p><div class="marco"><section id="tecnica" class="alt">
+<p class="ceja">Cómo está hecho</p>
+<h2>Liviano, sin servidor y probado</h2>
+<div class="fila">
+<div class="tarjeta entra" style="--i:0;"><p class="num">React + Three.js</p><p>Un mundo 3D low-poly con React Three Fiber, hecho con formas simples, sin modelos externos.</p></div>
+<div class="tarjeta entra" style="--i:1;"><p class="num">Sin red</p><p>Los datos viven en el navegador (localStorage). Nada sale de tu computadora.</p></div>
+<div class="tarjeta entra" style="--i:2;"><p class="num">80 tests</p><p>Cálculo de progreso, estados, guardado, citas, música y movimiento, en verde.</p></div>
+</div>
+<p class="chico" style="margin-top:48px;">Capas separadas: datos calcula y guarda, mundo dibuja, ui muestra, frases tiene los textos. Cada habitación vive en su propia carpeta.</p>
+<aside>El estado 1/2/3 nunca se guarda: se recalcula desde los días cargados, así editar un día viejo siempre da el mismo resultado. Lo único que se guarda como resultado es el trofeo, porque es permanente. Si el navegador no deja guardar, la app sigue en memoria y avisa.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> El estado 1/2/3 nunca se guarda: se recalcula desde los días cargados, así editar un día viejo siempre da el mismo resultado. Lo único que se guarda como resultado es el trofeo, porque es permanente. Si el navegador no deja guardar, la app sigue en memoria y avisa.</p><div class="marco"><section id="estado">
+<p class="ceja">Dónde estamos</p>
+<h2>Lo que ya funciona y lo que viene</h2>
+<div class="fila" style="margin-top:56px;">
+<div class="tarjeta entra" style="--i:0;">
+<h3 style="color:#9DE5D5;">Funciona hoy</h3>
+<ul class="puntos" style="font-size:28px; gap:12px;">
+<li>Intro y entrada</li>
+<li>Mundo con WASD y clic</li>
+<li>Declarar, cargar y reiniciar</li>
+<li>Estados con viaje de cámara</li>
+<li>Personajes con citas al azar</li>
+<li>Cada habitación con su color desde la sala</li>
+<li>Datos guardados y demo</li>
+<li>Música que sigue el estado</li>
+</ul>
+</div>
+<div class="tarjeta entra" style="--i:1;">
+<h3 style="color:#C3D6D2;">Próximo</h3>
+<ul class="puntos" style="font-size:28px; gap:12px;">
+<li>Cuadro con el gráfico de la semana</li>
+<li>Trofeo visible al llegar al objetivo</li>
+<li>Más días antes de llegar al estado 3</li>
+</ul>
+</div>
+</div>
+<aside>La música es un loop de piano generado en el navegador: cambia de tempo, armonía y densidad según el estado de la habitación que se ve. Se silencia con el botón o la tecla M.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> La música es un loop de piano generado en el navegador: cambia de tempo, armonía y densidad según el estado de la habitación que se ve. Se silencia con el botón o la tecla M.</p><div class="marco"><section id="sigue" class="claro">
+<p class="ceja">Visión</p>
+<h2>Después de la hackatón</h2>
+<div class="fila">
+<div class="tarjeta entra" style="--i:0;"><h3>Objetivos que crecen</h3><p>Al llegar a tu objetivo, ponerte uno nuevo sin perder tu historial.</p></div>
+<div class="tarjeta entra" style="--i:1;"><h3>Tu camino recorrido</h3><p>Una galería con cada vez que tu habitación cambió.</p></div>
+<div class="tarjeta entra" style="--i:2;"><h3>Acompañamiento</h3><p>Avisos amables ante una recaída y conexión con profesionales.</p></div>
+</div>
+<aside>Esto es visión, no está construido. Lo más cercano es la spec de objetivos que crecen: hoy, al llegar al objetivo, no queda nada por hacer.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Esto es visión, no está construido. Lo más cercano es la spec de objetivos que crecen: hoy, al llegar al objetivo, no queda nada por hacer.</p><div class="marco"><section id="cierre" style="justify-content:center;">
+<p class="ceja">Bene Stare</p>
+<h1 class="entra" style="--i:0; max-width:1500px;">Tu casa cambia cuando vos cambiás.</h1>
+<p class="entra" style="--i:1; font-size:44px; color:#9DE5D5; margin-top:64px;">Gracias. ¿Preguntas?</p>
+<p class="chico" style="position:absolute; left:128px; bottom:64px; width:1200px;">[Link a la demo o QR] · [Tu nombre] · [Integrante 2] · [Integrante 3]</p>
+<aside>Cerrar con la frase y abrir a preguntas. Tener la app abierta con ?demo=1 por si piden verla de nuevo.</aside>
+</section>
+</div><p class="notas"><b>Notas:</b> Cerrar con la frase y abrir a preguntas. Tener la app abierta con ?demo=1 por si piden verla de nuevo.</p>
+</main>
+<script>
+// escala cada slide al ancho de su marco
+const ajustar = () => document.querySelectorAll('.marco').forEach((m) => m.style.setProperty('--k', m.clientWidth / 1920))
+addEventListener('resize', ajustar); ajustar()
+</script>
+</body>
+</html>

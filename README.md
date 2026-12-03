@@ -2,6 +2,22 @@
 
 Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la habitación refleja la evolución del usuario (estado 1 mal / 2 normal / 3 bien).
 
+## Iniciar la aplicación
+
+Necesitás [Node.js](https://nodejs.org/) 22.12 o una versión más nueva.
+
+Desde la raíz del repo:
+
+```bash
+cd app
+npm ci         # instala las dependencias (la primera vez y cuando cambien)
+npm run dev    # inicia la aplicación
+```
+
+Abrí en el navegador la dirección que aparece en la terminal (normalmente <http://localhost:5173>). Para detener la aplicación: `Ctrl + C`.
+
+## Por dónde empezar con las specs
+
 **Las specs viven en la rama `main`** (fuente de verdad, en [`specs/`](https://github.com/alekeyy/UTNHackatonBienestar/tree/main/specs)). Este repo no las tiene.
 
 **Empezá por [10-cambios-grill-2026-12-02.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](https://github.com/alekeyy/UTNHackatonBienestar/blob/main/specs/done/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
