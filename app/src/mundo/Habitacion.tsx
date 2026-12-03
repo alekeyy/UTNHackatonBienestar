@@ -46,7 +46,8 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, ca
 }) {
   const ver = enfocada && abierta
   const { objetos, Personaje, Efecto } = CONTENIDO[sala.id]
-  const piso = useMemo(() => (ver ? tono(sala.piso, estado) : sala.lejos), [ver, sala, estado])
+  // abierta se ve con su color y su estado también desde la sala de gestión; cerrada, apagada
+  const piso = useMemo(() => (abierta ? tono(sala.piso, estado) : sala.lejos), [abierta, sala, estado])
   return (
     <group position={sala.pos} scale={ESCALA_LEJOS}>
       <Plataforma piso={piso} lejos={!enfocada} onPiso={ver ? onPiso : undefined} onElegir={onElegir} />
@@ -64,7 +65,7 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, rotulo, ca
         <mesh position={[1.73, 1.15, -0.61]} material={GRIS}><boxGeometry args={[0.78, 2.3, 0.78]} /></mesh>
       </Aparece>
       <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>
-      <Humo dimensiones={CAJA} nivel={abierta ? (enfocada ? sala.humo[estado] : 0) : 0.7} />
+      <Humo dimensiones={CAJA} nivel={abierta ? sala.humo[estado] : 0.7} />
 
       {rotulo && (
         <Html portal={capa} center position={[-M, 0.75, -M]} zIndexRange={[3, 0]} className="rotulo">
