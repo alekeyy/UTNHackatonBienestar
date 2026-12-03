@@ -1,4 +1,4 @@
-// Datos precargados para la demo de 3 minutos. Ver specs/06-demo.md.
+// Datos precargados para la demo de 3 minutos. Ver specs/06-demo.md (rama main).
 // Todo se genera RELATIVO a "hoy", así la demo funciona el día que sea.
 
 import { VERSION } from './almacen.js';

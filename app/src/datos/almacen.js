@@ -1,5 +1,5 @@
 // Persistencia en localStorage + API que usan las pantallas.
-// Ver specs/01-modulo-datos.md.
+// Ver specs/01-modulo-datos.md (rama main).
 
 import { IDS_HABITOS, obtenerHabito, validarValor, validarConfiguracion, ErrorDeDatos } from './catalogo.js';
 import { deFechaISO, hoyISO, validarFecha } from './fechas.js';

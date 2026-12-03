@@ -1,5 +1,5 @@
 // Cálculo puro de estado, progreso y tendencia. Sin localStorage ni DOM.
-// Ver specs/01-modulo-datos.md.
+// Ver specs/01-modulo-datos.md (rama main).
 //
 // El estado se deriva REPRODUCIENDO los días cargados en orden cronológico.
 // Así la zona de tolerancia (histéresis) es determinista aunque el usuario
