@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { crearAlmacen, crearStorageEnMemoria, cargarDemo, citasPara, datosDeCita, IDS_HABITOS } from '../src/datos/index.js';
+import { crearAlmacen, crearStorageEnMemoria, cargarDemo, citasPara, datosDeCita, elegirCita, IDS_HABITOS } from '../src/datos/index.js';
 import fumar from '../src/frases/fumar.js';
 import celular from '../src/frases/celular.js';
 import sueno from '../src/frases/sueno.js';
@@ -25,6 +25,19 @@ test('con la demo hay citas legibles en las tres habitaciones', () => {
     assert.ok(lista.length >= 3, id);
     sinBasura(lista);
   }
+});
+
+test('elegirCita: al azar, dentro del rango y sin repetir la que se ve', () => {
+  assert.equal(elegirCita(null, 5, () => 0), 0);
+  assert.equal(elegirCita(null, 5, () => 0.99), 4);
+  for (let actual = 0; actual < 5; actual++) {
+    for (const r of [0, 0.3, 0.6, 0.99]) {
+      const i = elegirCita(actual, 5, () => r);
+      assert.ok(i >= 0 && i < 5 && i !== actual, `${actual} -> ${i}`);
+    }
+  }
+  assert.equal(elegirCita(0, 1), 0); // una sola cita: no hay otra
+  assert.ok(elegirCita(7, 3, () => 0) < 3); // la lista se achicó desde la última vez
 });
 
 test('si empeoró no se felicita por lo ganado', () => {

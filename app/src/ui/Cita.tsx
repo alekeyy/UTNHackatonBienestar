@@ -1,7 +1,8 @@
 import fumar from '../frases/fumar.js'
 import celular from '../frases/celular.js'
 import sueno from '../frases/sueno.js'
-import { citasPara, datosDeCita } from '../datos/citas.js'
+import { useState } from 'react'
+import { citasPara, datosDeCita, elegirCita } from '../datos/citas.js'
 import type { Habito, HabitoId } from '../datos/useHabitos'
 
 type Datos = ReturnType<typeof datosDeCita>
@@ -12,11 +13,14 @@ interface Frases {
 }
 const FRASES: Record<HabitoId, Frases> = { fumar, celular, sueno }
 
-export function Cita({ id, habito, indice }: { id: HabitoId; habito: Habito; indice: number }) {
+// `pedido` sube cada vez que la persona pide otra cita: entonces se elige otra al azar, distinta de la que se ve.
+export function Cita({ id, habito, pedido }: { id: HabitoId; habito: Habito; pedido: number }) {
   const { personaje, citas, ayuda } = FRASES[id]
   const datos = datosDeCita(habito)
   const lista = citasPara(citas, datos)
-  const i = indice % lista.length // rota en orden, sin repetir hasta pasar por todas
+  const [vista, setVista] = useState(() => ({ pedido, indice: elegirCita(null, lista.length) }))
+  if (vista.pedido !== pedido) setVista({ pedido, indice: elegirCita(vista.indice, lista.length) })
+  const i = vista.indice % lista.length // la lista puede achicarse si cambian los datos
   const { texto, fuente } = lista[i]
   return (
     <div className="cita" role="status">

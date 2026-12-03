@@ -29,6 +29,8 @@ const tono = (hex: string, e: Estado) => {
   return `#${c.getHexString()}`
 }
 
+const aclarar = (hex: string) => `#${new Color(hex).offsetHSL(0, 0, 0.12).getHexString()}`
+
 const [gr, gi, gt] = [P.bloqueLejosDer, P.bloqueLejosIzq, P.bloqueLejos].map((color) => new MeshBasicMaterial({ color }))
 const GRIS = [gr, gr, gt, gt, gi, gi]
 
@@ -52,7 +54,7 @@ function ZonaEntrada({ id, onElegir, setSobre }: {
     <mesh position={[0, -0.445, 0]}
       onClick={(e) => { if (e.delta > 6) return; e.stopPropagation(); onElegir() }}
       onPointerOver={() => { document.body.style.cursor = 'pointer'; setSobre(id) }}
-      onPointerOut={() => { document.body.style.cursor = ''; setSobre(null) }}>
+      onPointerOut={() => { document.body.style.cursor = ''; setSobre((s) => (s === id ? null : s)) }}>
       <boxGeometry args={[LADO, 0.89, LADO]} />
       <meshBasicMaterial transparent opacity={0} depthWrite={false} />
     </mesh>
@@ -68,7 +70,11 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada,
 }) {
   const ver = enfocada && abierta
   const { objetos, Personaje, Efecto } = CONTENIDO[sala.id]
-  const piso = useMemo(() => (ver || resaltada ? tono(sala.piso, estado) : sala.lejos), [ver, resaltada, sala, estado])
+  // abierta se ve con su color y su estado también desde la sala de gestión; cerrada, apagada
+  const piso = useMemo(() => {
+    if (!abierta) return sala.lejos
+    return resaltada ? aclarar(tono(sala.piso, estado)) : tono(sala.piso, estado)
+  }, [abierta, resaltada, sala, estado])
   const subir = useRef<Group>(null)
   const altura = useRef(0)
   useFrame((_, dt) => {
@@ -95,7 +101,7 @@ export function Habitacion({ sala, nombre, estado, abierta, enfocada, resaltada,
       <Efecto estado={ver ? estado : 0} />
 
       <Aparece escala={abierta ? 0 : 1.2} rotY={Math.PI / 4}>{COMUNES.candado()}</Aparece>
-      <Humo dimensiones={CAJA} nivel={abierta ? (enfocada ? sala.humo[estado] : 0) : 0.7} />
+      <Humo dimensiones={CAJA} nivel={abierta ? sala.humo[estado] : 0.7} />
 
       {rotulo && (
         <Html portal={capa} center position={[-M, 0.75, -M]} zIndexRange={[3, 0]} className="rotulo">

@@ -4,7 +4,7 @@ import { ESTADO_NEUTRO, MUSICA_POR_ESTADO, PASOS, armarPatron, frecuenciaDeMidi 
 type Estado = 1 | 2 | 3
 type Nota = ReturnType<typeof armarPatron>[number]
 
-const VOLUMEN = 0.18 // bajo: es fondo
+const VOLUMEN = 0.12 // bajo: es fondo
 const ANTICIPACION = 0.12 // s de notas programadas por adelantado
 const DESLIZ = 3 // s que tardan tempo, filtro y reverb en llegar al estado nuevo
 

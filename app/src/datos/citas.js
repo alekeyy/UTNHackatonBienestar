@@ -31,3 +31,11 @@ export function datosDeCita(h) {
 
 /** Las citas que corresponden a estos datos, en orden. */
 export const citasPara = (lista, d) => lista.filter((c) => !c.si || c.si(d));
+
+/** Índice al azar entre 0 y total − 1. Si hay más de una, nunca repite `actual` (null = ninguna en pantalla). */
+export function elegirCita(actual, total, azar = Math.random) {
+  if (total <= 1) return 0;
+  if (actual === null) return Math.floor(azar() * total);
+  const salto = 1 + Math.floor(azar() * (total - 1)); // 1..total-1: nunca vuelve a la misma
+  return ((actual % total) + salto) % total;
+}

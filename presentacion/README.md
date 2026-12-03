@@ -10,13 +10,12 @@ Deck de 12 slides para presentar el proyecto en la hackatón, con notas para qui
 
 Completar en el deck:
 
-- `[Nombres del equipo]` (portada y cierre).
+- `[Tu nombre] · [Integrante 2] · [Integrante 3]` (portada y cierre).
 - `[Link a la demo o QR]` (cierre).
-- `[Spec extra] · [nombre]` (slide "Dónde estamos").
 
 ## Demo en vivo
 
-Abrir la app con `?demo=1`: Fumar arranca en estado 1 y le faltan los últimos 5 días. Cargar 2 cigarrillos en cada uno, del más viejo al más nuevo: con el 2.º día pasa a estado 2 y con el 5.º, a estado 3. Para hablar con un personaje, hacer clic sobre él.
+Abrir la app con `?demo=1`: Fumar arranca en estado 1 y le faltan los últimos 5 días. Cargar 2 cigarrillos en cada uno, del más viejo al más nuevo: con el 2.º día pasa a estado 2 y con el 5.º, a estado 3. Para escuchar a un personaje, hacer clic sobre él: al llegar dice una cita al azar, y con E dice otra.
 
 ## Archivos
 

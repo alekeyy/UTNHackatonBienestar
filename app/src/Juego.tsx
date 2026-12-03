@@ -26,7 +26,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
   const [panel, setPanel] = useState(false)
   const [ayuda, setAyuda] = useState(ayudaInicial) // solo en la primera entrada; después, con el botón Ayuda
   const [cerca, setCerca] = useState(false)
-  const [cita, setCita] = useState<number | null>(null)
+  const [cita, setCita] = useState<number | null>(null) // null = sin cita; cada número, un pedido de cita nueva
   const [retenida, setRetenida] = useState<{ id: HabitoId; antes: VistaSala } | null>(null) // se muestra como estaba hasta que llega la cámara
   const [forzado, setForzado] = useState<Partial<Record<HabitoId, Estado>>>({}) // solo debug
 
@@ -43,7 +43,8 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
   const estadoDeLaMusica = estadoMusical(foco, foco === 'gestion' ? undefined : salas[foco]) as Estado
   useEffect(() => musica.cambiarEstado(estadoDeLaMusica), [estadoDeLaMusica])
 
-  const onCerca = useCallback((c: boolean) => { setCerca(c); if (!c) setCita(null) }, [])
+  // al acercarse al personaje ya habla, sin apretar nada; al alejarse se calla
+  const onCerca = useCallback((c: boolean) => { setCerca(c); setCita(c ? 0 : null) }, [])
 
   const ir = useCallback((l: Lugar) => {
     document.body.style.cursor = ''
@@ -69,7 +70,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
   const usar = useCallback(() => {
     if (bloqueado) return
     if (lugar === 'gestion') setPanel(true)
-    else setCita((c) => (c === null ? 0 : c + 1))
+    else setCita((c) => (c ?? -1) + 1)
   }, [bloqueado, lugar])
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
     <div className="juego">
       <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar} onElegir={ir}
         pildora={!enSala ? 'Usar computadora' : cita === null ? 'Leer cita' : 'Otra cita'}
-        cita={enSala && cita !== null ? <Cita id={enSala} habito={habitos[enSala]} indice={cita} /> : null} />
+        cita={enSala && cita !== null ? <Cita id={enSala} habito={habitos[enSala]} pedido={cita} /> : null} />
 
       <header className="cabecera">
         <h1>{titulo}</h1>
@@ -99,7 +100,7 @@ export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
       {foco !== 'gestion' && <p className="insignia">{salas[foco].abierta ? `Estado ${salas[foco].estado} de 3` : 'Cerrada'}</p>}
       <footer className="ayuda">
         <span><kbd>W A S D</kbd> o clic: moverte</span>
-        <span><kbd>E</kbd> {enSala ? 'leer cita' : 'usar computadora'}</span>
+        <span><kbd>E</kbd> {enSala ? 'otra cita' : 'usar computadora'}</span>
         {lugar === 'gestion' && foco === 'gestion' && Object.values(salas).some((s) => s.abierta) && <span>acercate a una habitación para entrar</span>}
       </footer>
 
