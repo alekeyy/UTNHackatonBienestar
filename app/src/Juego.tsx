@@ -81,7 +81,7 @@ export function Juego() {
 
   return (
     <div className="juego">
-      <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar}
+      <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar} onElegir={ir}
         pildora={!enSala ? 'Usar computadora' : cita === null ? 'Leer cita' : 'Otra cita'}
         cita={enSala && cita !== null ? <Cita id={enSala} habito={habitos[enSala]} indice={cita} /> : null} />
 

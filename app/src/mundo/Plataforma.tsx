@@ -26,8 +26,8 @@ export function Aparece({ escala, soloY, pos, rotY = 0, children }: {
 const oculto = new MeshBasicMaterial({ color: P.fondo })
 
 // Losa isométrica: tres caras visibles (+x derecha, +y arriba, +z izquierda). `grosor` en metros locales.
-export function Plataforma({ piso, lejos = false, onPiso }: {
-  piso: string; lejos?: boolean; onPiso?: (x: number, z: number) => void
+export function Plataforma({ piso, lejos = false, onPiso, onElegir }: {
+  piso: string; lejos?: boolean; onPiso?: (x: number, z: number) => void; onElegir?: () => void
 }) {
   const arriba = useColor(piso)
   const izq = useColor(lejos ? P.losaLejosIzq : P.losaIzq)
@@ -45,8 +45,15 @@ export function Plataforma({ piso, lejos = false, onPiso }: {
     const l = e.object.parent!.worldToLocal(e.point.clone())
     onPiso(l.x, l.z)
   }
+  const elegir = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 6) return
+    e.stopPropagation()
+    onElegir?.()
+  }
+  const cursor = (c: string) => onElegir ? () => { document.body.style.cursor = c } : undefined
   return (
-    <mesh ref={losa} material={[der, oculto, arriba, oculto, izq, oculto]} onClick={onPiso ? clic : undefined}>
+    <mesh ref={losa} material={[der, oculto, arriba, oculto, izq, oculto]} onClick={onPiso ? clic : onElegir ? elegir : undefined}
+      onPointerOver={cursor('pointer')} onPointerOut={cursor('')}>
       <boxGeometry args={[LADO, 1, LADO]} />
     </mesh>
   )

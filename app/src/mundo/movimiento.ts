@@ -1,4 +1,6 @@
 // Movimiento sobre una plataforma cuadrada. Puro: se prueba en tests/movimiento.test.js.
+import type { Lugar } from './salas'
+
 export interface Obstaculo { x: number; z: number; ax: number; az: number } // centro y semiejes
 
 export const LADO = 6 // m, lado de toda plataforma
@@ -23,3 +25,7 @@ export function mover(x: number, z: number, dx: number, dz: number, obs: Obstacu
   const nz = choca(nx, recortar(z + dz), libres) ? z : recortar(z + dz)
   return [nx, nz]
 }
+
+// Spec 20: solo desde la sala de gestión se elige una habitación abierta, y no con un pop-up o un viaje en curso.
+export const puedeElegirHabitacion = ({ abierta, lugar, bloqueado }: { abierta: boolean; lugar: Lugar; bloqueado: boolean }) =>
+  abierta && lugar === 'gestion' && !bloqueado
