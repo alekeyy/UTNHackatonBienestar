@@ -32,4 +32,4 @@ Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el
 
 ## Specs terminadas
 
-Las specs ya implementadas están en [specs/done/](specs/done/): [15](specs/done/15-navegacion-y-recomendaciones.md), [16](specs/done/16-contenido-de-habitaciones.md), [17](specs/done/17-intro-y-ayuda.md) y [18](specs/done/18-habitaciones-desacopladas.md) y [20](specs/done/20-viaje-por-clic.md).
+Las specs ya implementadas están en [specs/done/](specs/done/): [15](specs/done/15-navegacion-y-recomendaciones.md), [16](specs/done/16-contenido-de-habitaciones.md), [17](specs/done/17-intro-y-ayuda.md), [18](specs/done/18-habitaciones-desacopladas.md) y [20](specs/done/20-viaje-por-clic.md).
