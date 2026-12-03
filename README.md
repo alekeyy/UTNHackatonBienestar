@@ -4,11 +4,38 @@ Juego web 3D en una casa isométrica: cada **hábito** que la persona quiere cam
 
 Glosario: [`CONTEXT.md`](CONTEXT.md). Colores: [`PALETA.md`](PALETA.md). Reglas para agentes: [`AGENTS.md`](AGENTS.md). Presentación de la hackatón: [`presentacion/`](presentacion/).
 
-## Iniciar la aplicación
+## Instalar y correr en tu computadora
 
-Necesitás [Node.js](https://nodejs.org/) 22.12 o una versión más nueva.
+Funciona en Windows, macOS y Linux. No hace falta conexión una vez instalado.
 
-Desde la raíz del repo:
+### 1. Instalar Node.js
+
+Necesitás [Node.js](https://nodejs.org/) **22.12 o más nuevo** (trae `npm`).
+
+| Sistema | Cómo |
+|---|---|
+| **Windows** | Descargá el instalador **LTS** (`.msi`) de [nodejs.org](https://nodejs.org/) y seguí el asistente con las opciones por defecto. Después abrí **PowerShell** o **Símbolo del sistema**. |
+| **macOS** | Descargá el instalador **LTS** (`.pkg`) de [nodejs.org](https://nodejs.org/), o con Homebrew: `brew install node`. Después abrí **Terminal**. |
+| **Linux** | Usá el instalador de [nodejs.org/download](https://nodejs.org/en/download) (tiene los comandos para tu distribución) o [nvm](https://github.com/nvm-sh/nvm): `nvm install --lts`. Los paquetes de `apt` suelen traer una versión vieja. |
+
+Comprobá la versión (tiene que decir `v22.12` o más):
+
+```bash
+node --version
+```
+
+### 2. Descargar el proyecto
+
+Con Git:
+
+```bash
+git clone https://github.com/alekeyy/UTNHackatonBienestar.git
+cd UTNHackatonBienestar
+```
+
+Sin Git: en la [página del repo](https://github.com/alekeyy/UTNHackatonBienestar), **Code › Download ZIP**, descomprimilo y abrí la terminal dentro de la carpeta.
+
+### 3. Instalar dependencias y arrancar
 
 ```bash
 cd app
@@ -16,9 +43,43 @@ npm ci         # instala las dependencias (la primera vez y cuando cambien)
 npm run dev    # inicia la aplicación
 ```
 
-Abrí en el navegador la dirección que aparece en la terminal (normalmente <http://localhost:5173>). Para detener la aplicación: `Ctrl + C`.
+La terminal muestra `Local: http://localhost:5173/`. Dejala abierta mientras jugás; para detener la aplicación: `Ctrl + C`.
 
-**Modo demo:** agregá `?demo=1` a la dirección (por ejemplo <http://localhost:5173/?demo=1>). Reinicia los datos a un usuario precargado: Fumar arranca en estado 1 y le faltan los últimos 5 días; cargando 2 cigarrillos por día pasa a estado 2 y después a 3. Guion completo en [`presentacion/README.md`](presentacion/README.md).
+### 4. Abrir en el navegador
+
+Escribí <http://localhost:5173> en la barra de direcciones. Sirve cualquier navegador actual con WebGL (el 3D):
+
+| Navegador | Notas |
+|---|---|
+| **Chrome** / **Edge** / **Brave** | Funcionan directo. Si el 3D no aparece, revisá que esté activa la **aceleración por hardware**: Configuración › Sistema. |
+| **Firefox** | Funciona directo. Aceleración por hardware: Configuración › General › Rendimiento. |
+| **Safari** (macOS) | Funciona directo con macOS actualizado. |
+
+Para tenerla a mano, agregala a favoritos (`Ctrl + D`, en Mac `Cmd + D`).
+
+Para tener en cuenta:
+
+- **Los datos quedan en cada navegador.** Lo que cargues en Chrome no aparece en Firefox ni en una ventana de incógnito, y se pierde si borrás los datos del sitio.
+- **La música** arranca después del primer clic o tecla: los navegadores no dejan sonar audio antes.
+- **Modo demo:** agregá `?demo=1` a la dirección (<http://localhost:5173/?demo=1>). Reinicia los datos a un usuario precargado: Fumar arranca en estado 1 y le faltan los últimos 5 días; cargando 2 cigarrillos por día pasa a estado 2 y después a 3. Guion completo en [`presentacion/README.md`](presentacion/README.md).
+
+### Si algo falla
+
+| Problema | Qué hacer |
+|---|---|
+| `node` o `npm` no se reconoce | Cerrá y volvé a abrir la terminal después de instalar Node. En Windows, si sigue, reiniciá. |
+| `npm ci` da error de versión o de motor | Actualizá Node a 22.12 o más (`node --version`). |
+| En Windows, PowerShell dice que los scripts están deshabilitados | Usá **Símbolo del sistema** (`cmd`) o corré una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
+| El puerto 5173 está ocupado | Vite usa el siguiente libre: abrí la dirección que muestra la terminal. |
+| La pantalla queda en blanco o sin 3D | Activá la aceleración por hardware o probá con otro navegador. |
+
+### Versión compilada (sin modo desarrollo)
+
+```bash
+cd app
+npm run build     # genera app/dist
+npm run preview   # la sirve en http://localhost:4173
+```
 
 ### Verificar antes de entregar
 
