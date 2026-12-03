@@ -135,16 +135,22 @@ function Carga({ habito, onIr, onCambio }: {
   const [aviso, setAviso] = useState('')
   const [error, setError] = useState('')
   const [reiniciando, setReiniciando] = useState(false)
+  const [modificando, setModificando] = useState(false)
 
   const guardado = almacen.obtenerRegistro(id, fecha)
   // sin dato ese día: arranca del último valor cargado, para llegar en pocos toques
   const valor = edicion ?? guardado ?? almacen.serieParaCurva(id).at(-1)?.valor ?? habito.puntoDePartida ?? 0
+  // día con dato: se muestra el valor guardado hasta tocar "Modificar" (spec 21)
+  const cargado = guardado !== null && !modificando
+  const cuando = fecha === hoy ? 'Hoy' : new Date(`${fecha}T12:00`).toLocaleDateString('es', { weekday: 'long' })
 
-  const elegir = (f: string) => { setFecha(f || hoy); setEdicion(null); setAviso(''); setError('') }
+  const elegir = (f: string) => { setFecha(f || hoy); setEdicion(null); setModificando(false); setAviso(''); setError('') }
+  const cancelar = () => { setEdicion(null); setModificando(false); setError('') }
   const guardar = () => {
     try {
       const r = almacen.guardarRegistro(id, fecha, valor)
       setEdicion(null)
+      setModificando(false)
       setError('')
       setAviso(almacen.sePierdeAlRecargar() ? '' : '¡Listo! Día guardado.')
       if (r.cambioDeEstado) onCambio(r.antes)
@@ -185,13 +191,26 @@ function Carga({ habito, onIr, onCambio }: {
         <input type="date" aria-label="Otra fecha" value={fecha} max={hoy} onChange={(e) => elegir(e.target.value)} />
       </div>
 
-      <Contador etiqueta={guardado === null ? 'Cuánto fue' : 'Editá el valor de ese día'} unidad={habito.unidad} valor={valor}
-        min={habito.min} max={habito.max} paso={paso(habito)} onCambio={(v) => { setEdicion(v); setAviso(''); setError('') }} />
-      {error && <p className="error" role="alert">{error}</p>}
-      <p className="ok" role="status">{aviso}</p>
-
+      {cargado ? (
+        <>
+          <p className="ok" role="status">{cuando} ya cargaste: {num(guardado)} {habito.unidad} ✓</p>
+          <div className="acciones">
+            <button className="boton" onClick={() => { setEdicion(guardado); setModificando(true); setAviso(''); setError('') }}>Modificar</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <Contador etiqueta={guardado === null ? 'Cuánto fue' : 'Editá el valor de ese día'} unidad={habito.unidad} valor={valor}
+            min={habito.min} max={habito.max} paso={paso(habito)} onCambio={(v) => { setEdicion(v); setAviso(''); setError('') }} />
+          {error && <p className="error" role="alert">{error}</p>}
+          <p className="ok" role="status">{aviso}</p>
+          <div className="acciones">
+            <button className="boton lleno" onClick={guardar}>{guardado === null ? 'Guardar' : 'Guardar cambios'}</button>
+            {guardado !== null && <button className="boton" onClick={cancelar}>Cancelar</button>}
+          </div>
+        </>
+      )}
       <div className="acciones">
-        <button className="boton lleno" onClick={guardar}>{guardado === null ? 'Guardar' : 'Guardar cambios'}</button>
         {habito.desbloqueada && <button className="boton" onClick={onIr}>Ir a la habitación</button>}
         <button className="boton enlace" onClick={() => setReiniciando(true)}>Reiniciar hábito</button>
       </div>
