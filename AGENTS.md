@@ -2,7 +2,7 @@
 
 ## Antes de empezar
 
-- **Qué construir:** leé `specs/README.md`. Ahí está qué spec manda.
+- **Qué construir:** leé el README (sección de specs). Las specs viven en la rama `main`, carpeta `specs/`, y ahí está qué spec manda.
 - **Cómo nombrar:** usá los términos de `CONTEXT.md`. Si una spec y `CONTEXT.md` usan palabras distintas, preguntá cuál va.
 - **Estado del repo:** corré `git status`. Varias personas y agentes trabajan a la vez: lo que no hiciste vos no se toca ni entra en tu commit.
 
@@ -46,7 +46,7 @@ Dónde está lo que más se repite (dentro de `app/src/`):
 
 Estos cambios se proponen y se aplican recién con el OK del equipo:
 
-- `AGENTS.md`, `CONTEXT.md`, `PALETA.md` y cualquier decisión de `specs/`.
+- `AGENTS.md`, `CONTEXT.md`, `PALETA.md` y cualquier decisión de specs (rama `main`).
 - Crear, mover o renombrar carpetas, y dónde va un archivo nuevo que no encaja en las existentes.
 - Contratos compartidos: los tipos `Sala` y `ObjetoSala`, la API de `crearAlmacen` y el formato de `casa-habitos:v1`.
 - Dependencias nuevas.

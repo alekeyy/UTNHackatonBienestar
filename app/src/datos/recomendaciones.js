@@ -1,4 +1,4 @@
-// Objetivos recomendados para quien no sabe cuál elegir. Ver specs/15-navegacion-y-recomendaciones.md.
+// Objetivos recomendados para quien no sabe cuál elegir. Ver specs/15-navegacion-y-recomendaciones.md (rama main).
 import { obtenerHabito, mejora } from './catalogo.js';
 
 const GRUPOS = [

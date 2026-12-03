@@ -1,4 +1,4 @@
-// Catálogo cerrado de hábitos. Ver specs/01-modulo-datos.md.
+// Catálogo cerrado de hábitos. Ver specs/01-modulo-datos.md (rama main).
 // `mejorEs` define hacia dónde tiene que ir la meta (spec 12).
 
 export const HABITOS = Object.freeze({
