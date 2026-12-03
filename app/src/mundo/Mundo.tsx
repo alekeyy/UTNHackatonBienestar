@@ -65,7 +65,7 @@ export function Mundo({ lugar, ultima, foco, salas, habitos, bloqueado, saliendo
           <button className="pildora" onClick={onUsar}><kbd>E</kbd> · {pildora}</button>
         </Html>
       )}
-      {cita && <Html portal={capa} position={[objeto.pos[0], 2.1, objeto.pos[1]]} zIndexRange={[6, 5]}>{cita}</Html>}
+      {cita && <Html portal={capa} wrapperClass="cita-marco" position={[objeto.pos[0], 2.1, objeto.pos[1]]} zIndexRange={[6, 5]}>{cita}</Html>}
     </>
   )
 
