@@ -67,6 +67,7 @@ function interpretar(crudo) {
       const h = limpiarHabito(id, d.habitos[id]);
       if (h) limpios.habitos[id] = h;
     }
+    if (d.introVista === true) limpios.introVista = true; // campo opcional: solo se guarda cuando es true
   } catch {
     // No es JSON o no tiene hábitos: se arranca vacío.
   }
@@ -235,6 +236,17 @@ export function crearAlmacen({ storage = storagePorDefecto(), hoy = () => hoyISO
       datos = datosVacios();
       escribir();
       oyentes.forEach((fn) => fn({ habito: null, reemplazo: true }));
+    },
+
+    /** true si la persona ya entró a la app en este navegador (se borra con los datos del sitio). */
+    introVista() {
+      return datos.introVista === true;
+    },
+
+    marcarIntroVista() {
+      refrescar();
+      datos.introVista = true;
+      escribir();
     },
 
     /** Trae lo que guardó otra pestaña y avisa. */

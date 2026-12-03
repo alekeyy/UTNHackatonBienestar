@@ -282,3 +282,27 @@ test('un valor vacío no cuenta como 0', () => {
   for (const v of ['', '  ']) assert.throws(() => a.guardarRegistro('fumar', HOY, v), ErrorDeDatos);
   assert.equal(a.calcularEstado('fumar').diasCargados, 0);
 });
+
+test('la intro se marca una vez y sobrevive a recargar la app', () => {
+  const storage = crearStorageEnMemoria();
+  const a = nuevo(storage);
+  assert.equal(a.introVista(), false);
+  a.marcarIntroVista();
+  assert.equal(a.introVista(), true);
+  assert.equal(nuevo(storage).introVista(), true);
+});
+
+test('sin datos guardados la intro no está vista; borrar el storage la vuelve a mostrar', () => {
+  const storage = crearStorageEnMemoria();
+  nuevo(storage).marcarIntroVista();
+  storage.removeItem(CLAVE_STORAGE);
+  assert.equal(nuevo(storage).introVista(), false);
+});
+
+test('datos de antes del campo nuevo se leen como intro no vista, sin copia de respaldo', () => {
+  const storage = crearStorageEnMemoria();
+  const viejo = JSON.stringify({ version: 1, habitos: {} });
+  storage.setItem(CLAVE_STORAGE, viejo);
+  assert.equal(nuevo(storage).introVista(), false);
+  assert.equal(storage.getItem(CLAVE_RESPALDO), null);
+});

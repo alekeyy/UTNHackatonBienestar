@@ -16,13 +16,13 @@ const VIAJE = 1100 // ms de cámara
 const TRANSICION = 2000 // ms mirando cómo cambia la habitación
 const debug = new URLSearchParams(location.search).get('debug') === '1'
 
-export function Juego() {
+export function Juego({ ayudaInicial }: { ayudaInicial: boolean }) {
   const habitos = useHabitos()
   const [lugar, setLugar] = useState<Lugar>('gestion') // dónde está la persona
   const [foco, setFoco] = useState<Lugar>('gestion') // a dónde mira la cámara
   const [viajando, setViajando] = useState(false)
   const [panel, setPanel] = useState(false)
-  const [ayuda, setAyuda] = useState(true) // al ingresar se da la bienvenida
+  const [ayuda, setAyuda] = useState(ayudaInicial) // solo en la primera entrada; después, con el botón Ayuda
   const [cerca, setCerca] = useState(false)
   const [cita, setCita] = useState<number | null>(null)
   const [retenida, setRetenida] = useState<{ id: HabitoId; antes: VistaSala } | null>(null) // se muestra como estaba hasta que llega la cámara
