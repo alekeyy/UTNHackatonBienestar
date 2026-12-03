@@ -30,7 +30,9 @@ export function Juego({ ayudaInicial, saludo: saludoInicial }: { ayudaInicial: b
   const habitos = useHabitos()
   const [lugar, setLugar] = useState<Lugar>('gestion') // dónde está la persona
   const [foco, setFoco] = useState<Lugar>('gestion') // a dónde mira la cámara
+  const [ultima, setUltima] = useState<HabitoId | null>(null) // última habitación visitada: se vuelve frente a su entrada
   const [viajando, setViajando] = useState(false)
+  const [saliendo, setSaliendo] = useState(false) // la persona se desvanece antes de cambiar de lugar
   const [panel, setPanel] = useState(false)
   const [ayuda, setAyuda] = useState(ayudaInicial) // solo en la primera entrada; después, con el botón Ayuda
   const [cerca, setCerca] = useState(false)
@@ -59,8 +61,9 @@ export function Juego({ ayudaInicial, saludo: saludoInicial }: { ayudaInicial: b
     setPanel(false)
     setCita(null)
     setViajando(true)
+    setSaliendo(true)
     setFoco(l)
-    en(VIAJE / 2, () => setLugar(l))
+    en(VIAJE / 2, () => { setLugar(l); setSaliendo(false); if (l !== 'gestion') setUltima(l) })
     en(VIAJE, () => setViajando(false))
   }, [])
 
@@ -96,7 +99,7 @@ export function Juego({ ayudaInicial, saludo: saludoInicial }: { ayudaInicial: b
 
   return (
     <div className="juego">
-      <Mundo lugar={lugar} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} cerca={cerca} onCerca={onCerca} onUsar={usar} onElegir={ir}
+      <Mundo lugar={lugar} ultima={ultima} foco={foco} salas={salas} habitos={habitos} bloqueado={bloqueado} saliendo={saliendo} cerca={cerca} onCerca={onCerca} onUsar={usar} onElegir={ir}
         pildora={!enSala ? 'Usar computadora' : cita === null ? 'Leer cita' : 'Otra cita'}
         cita={enSala && cita !== null ? <Cita id={enSala} habito={habitos[enSala]} pedido={cita} /> : null} />
 
@@ -110,6 +113,8 @@ export function Juego({ ayudaInicial, saludo: saludoInicial }: { ayudaInicial: b
       <footer className="ayuda">
         <span><kbd>W A S D</kbd> o clic: moverte</span>
         <span><kbd>E</kbd> {enSala ? 'otra cita' : 'usar computadora'}</span>
+        {lugar === 'gestion' && foco === 'gestion' && Object.values(salas).some((s) => s.abierta) && <span>acercate a una habitación para entrar</span>}
+        {enSala && <span>acercate a la baldosa para volver</span>}
       </footer>
 
       {foco === 'gestion' && !bloqueado && <button className="boton abrir-ayuda" onClick={() => setAyuda(true)}>Ayuda</button>}
