@@ -7,7 +7,7 @@
 .entrada-texto .boton { min-width: 202px; animation: sube .5s .8s ease both; }
 .entrada .saltar { position: absolute; right: 1.5rem; bottom: 1.2rem; }
 .bienvenida { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--fondo); color: inherit; }
-.bienvenida-texto { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); width: min(760px, 92vw); border: 1px solid var(--panel-borde); border-radius: 20px; background: var(--panel); gap: .9rem; padding: 1.4rem 1.6rem; }
+.bienvenida-texto { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); width: min(760px, 92vw); max-height: 92%; overflow: auto; border: 1px solid var(--panel-borde); border-radius: 20px; background: var(--panel); gap: .9rem; padding: 1.4rem 1.6rem; }
 .bienvenida h2 { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; font-weight: 500; }
 .bienvenida h2 i { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 6px; background: var(--torso); color: var(--fondo); font-style: normal; font-weight: 700; }
 .escrito { font-size: 1.15rem; line-height: 1.5; }
