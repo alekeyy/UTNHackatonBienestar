@@ -4,21 +4,16 @@ Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la ha
 
 **Empezá por [10-cambios-grill-2026-12-02.md](specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
 
-Glosario en [`CONTEXT.md`](CONTEXT.md).
+Palabras del proyecto: [CONTEXT.md](CONTEXT.md). Reglas para agentes: [AGENTS.md](AGENTS.md).
 
 | Archivo | Contenido | Prioridad |
 |---|---|---|
-| [PRIORIDADES.md](specs/PRIORIDADES.md) | Backlog P0/P1/P2, orden de corte, plan de 48 h | — |
-| [00-diseno-original.md](specs/00-diseno-original.md) | Diseño acordado en la sesión de grill (fuente de verdad) | — |
+| [00-diseno-original.md](specs/00-diseno-original.md) | Diseño original: idea, reglas de datos, retención | — |
 | [01-modulo-datos.md](specs/01-modulo-datos.md) | Formato de datos, localStorage, cálculo de estado/progreso/tendencia | P0 |
-| [02-flujo-pantallas.md](specs/02-flujo-pantallas.md) | Onboarding, pasillo, habitación, carga de días | P0 / P1 / P2 |
-| [03-habitaciones.md](specs/03-habitaciones.md) | Contrato de habitación, 3 estados visuales, transición | P0 |
-| [04-citas.md](specs/04-citas.md) | Personaje, tarjetas con conversiones y fuentes | P1 |
+| [03-habitaciones.md](specs/03-habitaciones.md) | Los 3 estados visuales de cada habitación y el tono de Fumar | P0 |
 | [05-retencion.md](specs/05-retencion.md) | Trofeo, galería, sin rachas, visión futura | P1 / P2 |
-| [06-demo.md](specs/06-demo.md) | Guión de 3 min y datos precargados | P0 |
-| [07-prototipo-visual.md](specs/07-prototipo-visual.md) | Prototipo: landing + habitación Fumar en primera persona + transición de estados. Decisiones del grill del 2026-12-02 | **Primero** |
-| [08-diseno-isometrico.md](specs/08-diseno-isometrico.md) | Diseño base propuesto: habitaciones isométricas en corte, carrusel con deslizamiento, candado sin datos, pop-up de carga, humo | Propuesta |
-| [09-persistencia-y-estado.md](specs/09-persistencia-y-estado.md) | Diseño: localStorage con el módulo de datos, estado 1/2/3 por habitación derivado de los datos, override de debug | Diseño |
+| [06-demo.md](specs/06-demo.md) | Datos precargados de demo | P0 |
+| [09-persistencia-y-estado.md](specs/09-persistencia-y-estado.md) | localStorage y conexión del módulo de datos con React | Diseño |
 | [10-cambios-grill-2026-12-02.md](specs/10-cambios-grill-2026-12-02.md) | **Bene Stare: cambios acordados** (manda sobre 00 a 09) | **Leer primero** |
 | [11-entrada-y-mundo.md](specs/11-entrada-y-mundo.md) | Entrada, mundo isométrico, controles, cámara | P0 |
 | [12-computadora-y-datos.md](specs/12-computadora-y-datos.md) | Declaración, carga, reinicio, localStorage | P0 |
@@ -26,4 +21,4 @@ Glosario en [`CONTEXT.md`](CONTEXT.md).
 | [14-plan-implementacion.md](specs/14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo | — |
 | [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado |
 
-Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
+La spec 15 manda sobre todas. Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
