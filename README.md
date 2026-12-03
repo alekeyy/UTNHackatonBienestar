@@ -4,8 +4,6 @@ Sitio web con un juego 3D en una casa: cada hábito tiene su habitación y la ha
 
 **Empezá por [10-cambios-grill-2026-12-02.md](specs/10-cambios-grill-2026-12-02.md)** y después [14-plan-implementacion.md](specs/14-plan-implementacion.md). Lo último decidido e implementado: [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md). Colores: [`PALETA.md`](PALETA.md).
 
-**Las specs se trabajan en la rama `main`, que es la fuente de verdad.** El código más nuevo está en `dev`.
-
 Glosario en [`CONTEXT.md`](CONTEXT.md).
 
 | Archivo | Contenido | Prioridad |
@@ -27,14 +25,5 @@ Glosario en [`CONTEXT.md`](CONTEXT.md).
 | [13-personajes-y-cuadro.md](specs/13-personajes-y-cuadro.md) | Personajes, frases, cuadro de monitoreo | P1 |
 | [14-plan-implementacion.md](specs/14-plan-implementacion.md) | Tareas, dependencias, riesgos y demo | — |
 | [15-navegacion-y-recomendaciones.md](specs/15-navegacion-y-recomendaciones.md) | Viaje por computadora, objetivos recomendados, botón de volver (manda sobre 10 a 14) | Implementado |
-| [16-ritmo-del-progreso.md](specs/16-ritmo-del-progreso.md) | Cuántos días cargados pide cada estado | **Borrador, falta refinar** |
-| [17-despues-del-objetivo.md](specs/17-despues-del-objetivo.md) | Objetivos nuevos, objetivo propio y trofeo visible | **Borrador, falta refinar** |
-| [18-varias-interacciones.md](specs/18-varias-interacciones.md) | Varios objetos interactivos por habitación | **Borrador, falta refinar** |
-| [19-cuadro-de-monitoreo.md](specs/19-cuadro-de-monitoreo.md) | Gráfico de los últimos 7 días cargados | **Borrador, falta refinar** |
-| [20-viaje-por-clic.md](specs/20-viaje-por-clic.md) | Ir a una habitación haciendo clic en ella | **Borrador, falta refinar** |
-| [21-dia-cargado-y-navegacion.md](specs/21-dia-cargado-y-navegacion.md) | Aviso de día ya cargado, edición y botones isométricos | **Borrador, falta refinar** |
-| [22-paleta-por-estado.md](specs/22-paleta-por-estado.md) | Colores de apagado a luminoso | **Borrador, falta refinar** |
-| [23-camino-entre-estados.md](specs/23-camino-entre-estados.md) | Qué objetos cambian en cada estado | **Borrador, falta refinar** |
-| [24-diagrama-arquitectura.md](specs/24-diagrama-arquitectura.md) | Diagrama Mermaid de la aplicación | **Borrador, falta refinar** |
 
-Las specs 16 a 24 son borradores: no mandan sobre ninguna hasta que se refinen. Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
+Las specs 10 a 14 mandan sobre las anteriores. Entre las specs 00 a 09, manda el diseño original. Lo marcado como *propuesta* (zona de tolerancia, tendencia) es una concreción de Claude: ajustarlo en equipo si hace falta.
