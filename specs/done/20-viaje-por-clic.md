@@ -1,11 +1,6 @@
-# Spec 20 — Viaje a una habitación con clic — BORRADOR
+# Spec 20 — Viaje a una habitación con clic — IMPLEMENTADA
 
-> **BORRADOR: falta refinar.** No implementar todavía. Se corrige cuando se tome esta spec.
->
-> Para revisar al refinar:
-> - El clic vale en toda la habitación, no solo en la losa.
-> - Habitación cerrada: mostrar "Cargá tu primer día" (spec 11, que sí contradice a este borrador).
-> - Falta una forma de elegir con teclado.
+> **Estado: implementada** (PR #4, rama `spec/20-viaje-por-clic`).
 
 Prioridad: **P0** (es la forma de moverse por el mundo, no un extra).
 
