@@ -1,0 +1,59 @@
+Slide 1
+Hackatón UTN · Bienestar Bene Stare Tu casa cambia cuando vos cambiás. Un juego para seguir tus hábitos sin culpa. [Tu nombre] · [Integrante 2] · [Integrante 3]
+
+Notas del orador: Presentación: somos [equipo]. Bene Stare convierte el seguimiento de hábitos en una casa que se transforma. Hoy cubrimos tres hábitos: fumar, tiempo de pantalla y sueño.
+
+Slide 2
+El problema Las apps de hábitos te miden contra un ideal. Un mal día rompe la racha, y la motivación se va con ella. Bene Stare te compara solo con vos: con tu punto de partida.
+
+Notas del orador: El enfoque típico es culposo: rachas, días en rojo, números alarmistas. Nosotros partimos de otra idea: el progreso se mide contra tu propio punto de partida, y un día sin dato no cuenta como malo.
+
+Slide 3
+La idea Cada hábito es una habitación En el centro está la sala de gestión, con la computadora donde cargás tus datos. Alrededor, una habitación por hábito. Fumar Cigarrillos por día. Con acceso visible a ayuda profesional. Pantalla Horas de pantalla por día. Sueño Horas dormidas por día. Un número por día. Se puede cargar hacia atrás, nunca a futuro.
+
+Notas del orador: El catálogo es cerrado a propósito: tres hábitos bien resueltos. Cada habitación tiene su estética, su personaje y sus frases. Una habitación sin datos está cerrada, con niebla y candado, hasta que cargás tu primer día.
+
+Slide 4
+Tres estados La habitación refleja tu progreso Estado 1 Menos del 40% del camino. Humo y objetos del hábito. Estado 2 Del 40% al 80%. El humo baja, aparecen otras cosas. Estado 3 Desde el 80%. Luz, plantas, vida.
+
+Notas del orador: El progreso es cuánto recorriste desde tu promedio inicial hasta tu objetivo, con el promedio de los últimos 7 días cargados. Para bajar de estado hay que caer 5 puntos bajo el corte: un mal día no te tira para atrás. El estado nunca se guarda, se calcula cada vez.
+
+Slide 5
+Cómo funciona Declarás, cargás y ves el cambio 1 · Declarás Tu promedio de hoy y un objetivo. Te sugerimos tres. 2 · Cargás Un número por día, hoy o días anteriores. 3 · Si tu habitación cambia de estado, la cámara viaja hasta ella y te muestra la transición.
+
+Notas del orador: Todo pasa en la computadora de la sala de gestión. La declaración no se cambia: si te equivocaste, reiniciás el hábito. Cuando un dato cambia el estado, la cámara vuela a la habitación, se ve la transición y vuelve.
+
+Slide 6
+Diseño sin culpa Reglas que cuidan a la persona Un día sin dato es neutro No hay rachas ni conteos de días fallados. Te comparás con vos El progreso va de tu promedio inicial a tu objetivo. Objetivos a tu ritmo De a poquito, a buen ritmo o con todo. Fumar, con cuidado Sin cifras alarmistas y con la línea de ayuda a mano.
+
+Notas del orador: Un mal día no te baja de estado: hace falta caer 5 puntos bajo el corte. En Fumar mostramos la línea gratuita 0800-999-3040 del Ministerio de Salud.
+
+Slide 7
+Personajes Cada habitación tiene alguien que te habla Fénix en Fumar, Narciso en Pantalla y Morfeo en Sueño. Sus frases se arman con tus propios datos. Cuando hablan de dinero o de horas, citan la fuente.
+
+Notas del orador: Al acercarte, el personaje te habla con una cita al azar; con la tecla E pedís otra, nunca la misma. Las frases solo aparecen si aplican a tus datos: por ejemplo, la de ahorro solo si mejoraste. En Sueño citamos el consenso de la AASM y la Sleep Research Society de 2015.
+
+Slide 8
+Demo en vivo · 3 minutos Fumar, de estado 1 a estado 3 Entramos con un usuario de tres semanas de datos. Caminamos a Fumar: estado 1, humo, y Fénix nos habla. Volvemos a la computadora y cargamos los últimos días. Al segundo día pasa a estado 2. Al quinto, a estado 3.
+
+Notas del orador: Abrir la app con ?demo=1 antes de empezar: resetea al usuario precargado. Fumar arranca en estado 1 y le faltan los últimos 5 días. Cargar 2 cigarrillos en cada uno de esos días, del más viejo al más nuevo: con el 2.º día la cámara muestra el paso a estado 2 y con el 5.º, a estado 3. Para hablar con el personaje, hacer clic sobre él: es más seguro que caminar con WASD. Si algo falla, este deck tiene capturas de cada paso.
+
+Slide 9
+Cómo está hecho Liviano, sin servidor y probado React + Three.js Un mundo 3D low-poly con React Three Fiber, hecho con formas simples, sin modelos externos. Sin red Los datos viven en el navegador (localStorage). Nada sale de tu computadora. 80 tests Cálculo de progreso, estados, guardado, citas, música y movimiento, en verde. Capas separadas: datos calcula y guarda, mundo dibuja, ui muestra, frases tiene los textos. Cada habitación vive en su propia carpeta.
+
+Notas del orador: El estado 1/2/3 nunca se guarda: se recalcula desde los días cargados, así editar un día viejo siempre da el mismo resultado. Lo único que se guarda como resultado es el trofeo, porque es permanente. Si el navegador no deja guardar, la app sigue en memoria y avisa.
+
+Slide 10
+Dónde estamos Lo que ya funciona y lo que viene Funciona hoy Intro y entrada Mundo con WASD y clic Declarar, cargar y reiniciar Estados con viaje de cámara Personajes con citas al azar Cada habitación con su color desde la sala Datos guardados y demo Música que sigue el estado Próximo Cuadro con el gráfico de la semana Trofeo visible al llegar al objetivo Más días antes de llegar al estado 3
+
+Notas del orador: La música es un loop de piano generado en el navegador: cambia de tempo, armonía y densidad según el estado de la habitación que se ve. Se silencia con el botón o la tecla M.
+
+Slide 11
+Visión Después de la hackatón Objetivos que crecen Al llegar a tu objetivo, ponerte uno nuevo sin perder tu historial. Tu camino recorrido Una galería con cada vez que tu habitación cambió. Acompañamiento Avisos amables ante una recaída y conexión con profesionales.
+
+Notas del orador: Esto es visión, no está construido. Lo más cercano es la spec de objetivos que crecen: hoy, al llegar al objetivo, no queda nada por hacer.
+
+Slide 12
+Bene Stare Tu casa cambia cuando vos cambiás. Gracias. ¿Preguntas? [Link a la demo o QR] · [Tu nombre] · [Integrante 2] · [Integrante 3]
+
+Notas del orador: Cerrar con la frase y abrir a preguntas. Tener la app abierta con ?demo=1 por si piden verla de nuevo.

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q01",
+      "question": "¿Qué versión de Node.js necesito para correr el proyecto?",
+      "expected_answer": "Node.js 22.12 o más nuevo.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "1. Instalar Node.js"]}
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "¿Qué comandos instalan las dependencias y arrancan la aplicación?",
+      "expected_answer": "Desde la carpeta app: npm ci para instalar las dependencias y npm run dev para iniciar la aplicación.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "3. Instalar dependencias y arrancar"]}
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "En Windows, PowerShell dice que los scripts están deshabilitados. ¿Qué hago?",
+      "expected_answer": "Usar Símbolo del sistema (cmd) o correr una vez Set-ExecutionPolicy -Scope CurrentUser RemoteSigned.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "Si algo falla"]}
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Si cargo datos en Chrome, ¿los veo en Firefox?",
+      "expected_answer": "No. Los datos quedan en cada navegador: lo cargado en Chrome no aparece en Firefox ni en una ventana de incógnito, y se pierde si se borran los datos del sitio.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "4. Abrir en el navegador"]}
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "¿Por qué no suena la música apenas abro la app?",
+      "expected_answer": "La música arranca después del primer clic o tecla, porque los navegadores no dejan sonar audio antes.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "4. Abrir en el navegador"]}
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "¿Cómo activo el modo demo y qué pasa con Fumar?",
+      "expected_answer": "Agregando ?demo=1 a la dirección. Reinicia los datos a un usuario precargado: Fumar arranca en estado 1 y le faltan los últimos 5 días; cargando 2 cigarrillos por día pasa a estado 2 y después a estado 3.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "4. Abrir en el navegador"]},
+        {"document": "presentacion/README.md", "location": ["Presentación — Bene Stare", "Demo en vivo"]}
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "¿Cómo se entra a una habitación?",
+      "expected_answer": "Caminando hacia ella (se resalta al acercarse), con un clic sobre ella o desde la computadora.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Cómo se juega"]}
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "¿Cómo vuelvo a la sala de gestión desde una habitación?",
+      "expected_answer": "Caminando hasta la baldosa de salida, con el botón Sala de gestión o con Esc.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Cómo se juega"]}
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "¿Qué objetivos recomendados ofrece la computadora?",
+      "expected_answer": "Tres recomendaciones: De a poquito, A buen ritmo y Con todo. También se puede poner el objetivo a mano.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Cómo se juega"]},
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Hábitos y datos"]}
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Si dos specs se contradicen, ¿cuál manda?",
+      "expected_answer": "La más nueva manda sobre las anteriores: la 15 sobre las 10 a 14, las 10 a 14 sobre las 00 a 09, y entre las 00 a 09 manda el diseño original (00).",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Specs"]}
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "¿Qué hace la spec 27 y en qué PR se implementó?",
+      "expected_answer": "Entrar y volver caminando, con resalte y fundido; reemplaza el \"solo por clic\" de la spec 20. Se implementó en el PR #9.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Specs", "Implementadas"]}
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "¿Qué prioridad tiene la spec 29 de versión móvil?",
+      "expected_answer": "P0. Figura como lista para implementar.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Specs", "Sin implementar"]}
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "¿Qué hay que correr para verificar el proyecto antes de entregar?",
+      "expected_answer": "Desde app/: npm run build, npm run lint (sin errores ni avisos) y npm test.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "Verificar antes de entregar"]}
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "¿Qué es un día sin dato?",
+      "expected_answer": "Un día sin registro. Es neutro: nunca cuenta como un día malo.",
+      "expected_sources": [
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Hábitos y datos"]},
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)"]}
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "¿Cómo se llama el objetivo en el código?",
+      "expected_answer": "meta.",
+      "expected_sources": [
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Hábitos y datos"]}
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "¿Cómo se llama el hábito de pantalla en el código?",
+      "expected_answer": "celular.",
+      "expected_sources": [
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Hábitos y datos"]}
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "¿Qué es una habitación cerrada?",
+      "expected_answer": "La habitación de un hábito que todavía no tiene ningún registro. Tiene humo y candado hasta que se carga el primer día.",
+      "expected_sources": [
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Habitación"]},
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Cómo se juega"]}
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "¿Qué es el perfil de demo?",
+      "expected_answer": "Una persona ficticia, con sus registros, puntos de partida y objetivos, que se carga para mostrar la app en la presentación.",
+      "expected_sources": [
+        {"document": "CONTEXT.md", "location": ["Bene Stare", "Demo"]}
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "¿Cuántas slides tiene la presentación?",
+      "expected_answer": "12 slides.",
+      "expected_sources": [
+        {"document": "presentacion/README.md", "location": ["Presentación — Bene Stare"]}
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "¿Qué hay que completar en el deck antes de presentar?",
+      "expected_answer": "Los nombres del equipo ([Tu nombre] · [Integrante 2] · [Integrante 3]) en la portada y el cierre, y el link a la demo o QR en el cierre.",
+      "expected_sources": [
+        {"document": "presentacion/README.md", "location": ["Presentación — Bene Stare", "Antes de presentar"]}
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "Which port does the compiled preview of the app use?",
+      "expected_answer": "Port 4173: npm run build, then npm run preview serves it at http://localhost:4173.",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora", "Versión compilada (sin modo desarrollo)"]}
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "Do I need an internet connection to use the app?",
+      "expected_answer": "No. It works without a connection once installed; the data stays in the browser (localStorage).",
+      "expected_sources": [
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)"]},
+        {"document": "README.md", "location": ["Bene Stare (Hackatón UTN, bienestar)", "Instalar y correr en tu computadora"]}
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "¿Cuál es la capital de Francia?",
+      "expected_answer": null,
+      "expected_sources": []
+    },
+    {
+      "id": "q24",
+      "question": "¿Cuánto cuesta la suscripción mensual de Bene Stare?",
+      "expected_answer": null,
+      "expected_sources": []
+    },
+    {
+      "id": "q25",
+      "question": "¿Quién ganó la hackatón?",
+      "expected_answer": null,
+      "expected_sources": []
+    },
+    {"id": "q26", "question": "¿Cómo se llamaba el proyecto antes del 2 de diciembre de 2026?", "expected_answer": "Casa de hábitos.", "expected_sources": [{"document": "docs-rag/sample-docs/bene-stare-base-de-conocimiento.pdf", "page": 1}]},
+    {"id": "q27", "question": "¿Dónde queda cada habitación en el mapa del juego?", "expected_answer": "La sala de gestión está en el centro. Fumar queda arriba, Pantalla a la derecha y Sueño abajo a la izquierda.", "expected_sources": [{"document": "docs-rag/sample-docs/bene-stare-base-de-conocimiento.pdf", "page": 2}]},
+    {"id": "q28", "question": "¿Cuántos estados tiene cada habitación y qué significa cada uno?", "expected_answer": "Tres: 1 (mal), 2 (normal) y 3 (bien).", "expected_sources": [{"document": "docs-rag/sample-docs/bene-stare-base-de-conocimiento.pdf", "page": 1}]},
+    {"id": "q29", "question": "¿Cómo se ve una habitación si todavía no cargaste ningún dato?", "expected_answer": "Está cerrada, con niebla y candado, hasta que cargás tu primer día.", "expected_sources": [{"document": "docs-rag/sample-docs/presentacion-texto-y-notas.txt"}]},
+    {"id": "q30", "question": "¿Por qué un día sin dato no cuenta como malo?", "expected_answer": "Porque el progreso se mide contra tu propio punto de partida, no contra un ideal de perfección.", "expected_sources": [{"document": "docs-rag/sample-docs/presentacion-texto-y-notas.txt"}]}
+  ]
+}
